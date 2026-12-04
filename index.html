@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Kodify Kids: 6–10 yoshli bolalar uchun matematika va ingliz tilini o'rgatadigan 3D o'yinlar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's game studio site, bright, toy-like, confident
+   IDEA a floating game island you can spin, with the game shelf right below it like a console store
+   PICTURE live 3D island: the Kodify kid in a do'ppi on a grassy floating isle, letter and number blocks orbiting
+   COLOUR Kodify purple #5A2DFF dominant, orange #FF6A1A accent, sun yellow #FFC531, sky and grass for the scene
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT laptop: copy left, island right in a full-width purple band; phone: copy, then island, then buttons */
+:root{color-scheme:light;--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--bg:#FFFFFF;--line:#E6E0FA}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Nunito',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(48px,7vw,96px)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--brand);color:#fff}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:21}
+nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px/1 'Baloo 2',sans-serif;text-decoration:none;color:#fff}
+.logo em{font-style:normal;color:var(--yel)}
+.kb{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.links{display:flex;gap:6px;flex-wrap:wrap}
+.logo{margin-right:auto}
+.links a{text-decoration:none;font-weight:800;padding:8px 12px;border-radius:999px}
+.links a:hover{background:rgba(255,255,255,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font:800 20px/1 'Baloo 2',sans-serif;padding:14px 24px;border-radius:18px;min-height:52px;border:0;cursor:pointer}
+.btn.org{background:var(--org);color:#fff;box-shadow:0 6px 0 #A93C05}
+.btn.wht{background:#fff;color:var(--deep);box-shadow:0 6px 0 rgba(0,0,0,.2)}
+.btn.pur{background:var(--brand);color:#fff;box-shadow:0 6px 0 var(--deep)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn.sm{font-size:17px;padding:10px 18px;min-height:44px}
+.hero{background:var(--brand);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:center;padding-block:clamp(24px,4vw,48px)}
+.hero h1{font-size:clamp(40px,6.2vw,76px)}
+.hero h1 b{color:var(--yel);font-weight:800}
+.hero p{font-size:clamp(17px,1.6vw,20px);font-weight:700;opacity:.92;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.facts span{background:rgba(255,255,255,.14);border-radius:14px;padding:8px 14px;font-weight:800;white-space:nowrap}
+.facts b{font:800 22px 'Baloo 2',sans-serif;color:var(--yel);margin-right:4px}
+.stage{position:relative;height:min(78vh,600px);min-height:400px;border-radius:32px;background:linear-gradient(#3B97F2,#9ED4FF 70%,#C9E9FF);overflow:hidden;box-shadow:inset 0 -8px 0 rgba(0,0,0,.08)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.stage canvas:active{cursor:grabbing}
+.hint{position:absolute;left:16px;bottom:14px;background:rgba(255,255,255,.88);color:var(--deep);border-radius:999px;padding:6px 14px;font-weight:800;font-size:14px;pointer-events:none}
+.sec-h{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.sec-h h2{font-size:clamp(34px,4.6vw,54px);color:var(--deep)}
+.sec-h p{margin:8px 0 0;color:var(--mut);font-weight:700;max-width:40em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{font:800 16px 'Nunito',sans-serif;background:var(--soft);color:var(--deep);border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.game{background:#fff;border:2px solid var(--line);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.game:hover{transform:translateY(-4px)}
+.thumb{aspect-ratio:16/10;background:var(--soft) center/cover no-repeat;position:relative}
+.thumb .badge{position:absolute;left:12px;top:12px;background:var(--yel);color:var(--ink);font-weight:800;font-size:13px;border-radius:999px;padding:4px 10px}
+.game .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.game h3{font-size:26px;color:var(--deep)}
+.game p{margin:0;color:var(--mut);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:13px;font-weight:800;background:var(--soft);color:var(--deep);border-radius:999px;padding:3px 10px}
+.game .btn{margin-top:auto;align-self:flex-start}
+.game.soon .thumb{display:grid;place-items:center;background:linear-gradient(#1B1450,#4A2BD0)}
+.game.soon .btn{background:#CFC8EE;box-shadow:none;cursor:default}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--soft);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.step .num{width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
+.step h3{font-size:24px;color:var(--deep)}
+.step p{margin:0;color:var(--mut);font-weight:700}
+.seasons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.sea{border-radius:24px;padding:20px;min-height:180px;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.sea h3{font-size:26px}
+.sea p{margin:0;font-weight:700}
+.s0{background:linear-gradient(#FFE1EE,#D4F5CC)}.s1{background:linear-gradient(#FFF3B8,#C4F0AE)}.s2{background:linear-gradient(#FFE2B8,#F6BE7A)}.s3{background:linear-gradient(#FFFFFF,#DCEBFA)}
+.parents{background:var(--deep);color:#fff}
+.parents .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.parents h2{font-size:clamp(34px,4.6vw,54px)}
+.parents ul{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.parents li{display:flex;gap:12px;font-weight:700;font-size:17px}
+.parents li svg{flex:none;margin-top:2px}
+.panel{background:#fff;color:var(--ink);border-radius:28px;padding:22px;box-shadow:0 14px 0 rgba(0,0,0,.25)}
+.panel h3{font-size:24px;color:var(--deep)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:16px;padding:12px}
+.kpi b{display:block;font:800 30px/1.1 'Baloo 2',sans-serif;color:var(--brand);white-space:nowrap}
+.kpi span{font-size:13px;font-weight:800;color:var(--mut)}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-weight:800;padding:6px 0}
+.bar i{display:block;height:14px;border-radius:999px;background:var(--soft);overflow:hidden}
+.bar i em{display:block;height:100%;border-radius:999px}
+.tg{background:#E8F4FD;border-radius:16px;padding:12px 14px;margin-top:12px;font-weight:700;font-size:15px}
+.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.plan{border:2px solid var(--line);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.plan.best{border-color:var(--brand);background:var(--soft)}
+.plan h3{font-size:24px;color:var(--deep)}
+.plan .pr{font:800 34px/1 'Baloo 2',sans-serif;color:var(--ink);white-space:nowrap}
+.plan .pr small{font:700 15px 'Nunito',sans-serif;color:var(--mut)}
+.plan p{margin:0;color:var(--mut);font-weight:700}
+.appband{background:var(--org);color:#fff}
+.appband .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.appband h2{font-size:clamp(30px,4vw,46px)}
+.appband p{margin:8px 0 0;font-weight:700;opacity:.95}
+.store{display:flex;gap:12px;flex-wrap:wrap}
+.store span{display:flex;align-items:center;gap:10px;background:#1D1442;color:#fff;border-radius:16px;padding:10px 18px;font-weight:800}
+.store small{display:block;font-size:12px;opacity:.75;font-weight:700}
+footer{background:#120B38;color:#CFC8EE}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:36px}
+footer b{color:#fff}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px}.copy{display:contents}.hero h1{order:1}.stage{order:2;height:330px;min-height:0}.hero p{order:3;margin:0}.cta{order:4}.facts{order:5;margin-top:0}.parents .wrap{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.links{display:none}.steps{grid-template-columns:minmax(0,1fr)}.prices{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.game{transition:none}}
+</style>
+
+<nav><div class="wrap">
+  <a class="logo" href="#top"><span class="kb"><svg width="28" height="28" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em></a>
+  <div class="links"><a href="#games">O'yinlar</a><a href="#how">Qanday ishlaydi</a><a href="#parents">Ota-onalar</a><a href="#prices">Narxlar</a></div>
+  <a class="btn org sm" href="#games">O'ynash</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="copy">
+    <h1>O'ynab o'rganamiz: <b>matematika</b> va <b>ingliz tili</b></h1>
+    <p>6–10 yoshli bolalar uchun 3D o'yinlar. To'g'ri javob qahramonni oldinga olib boradi, xato bo'lsa, yana urinib ko'ramiz. O'zbek va rus tillarida.</p>
+    <div class="cta"><a class="btn org" href="#games">O'yinlarni ko'rish</a><a class="btn wht" href="#parents">Ota-onalar uchun</a></div>
+    <div class="facts"><span><b>4</b>fasl</span><span><b>20</b>bosqich</span><span><b>3</b>o'yin</span><span><b>2</b>til</span></div>
+  </div>
+  <div class="stage" id="stage"><canvas id="cv" aria-label="Kodify oroli: aylantirsa bo'ladigan 3D sahna"></canvas><span class="hint">Orolni barmoq bilan aylantiring, kubiklarni bosing</span></div>
+</div></header>
+
+<section class="band" id="games"><div class="wrap">
+  <div class="sec-h"><div><h2>O'yinlar</h2><p>Bitta bosishda ochiladi, yuklab olish shart emas. Har bir o'yin bolani savol orqali oldinga yetaklaydi.</p></div>
+  <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div></div>
+  <div class="games" id="gameGrid"></div>
+  <p class="note">Sinf rejimi (ustoz lobby ochadi, o'quvchilar kod bilan kiradi) server ulangach to'liq ishlaydi; hozir botlar bilan mashq rejimi ochiq.</p>
+</div></section>
+
+<section class="band" id="how" style="background:var(--soft)"><div class="wrap">
+  <div class="sec-h"><div><h2>Qanday ishlaydi</h2><p>Uch qadam, ikki daqiqa.</p></div></div>
+  <div class="steps">
+    <div class="step" style="background:#fff"><span class="num">1</span><h3>Ro'yxatdan o'ting</h3><p>Ota-onaning telefon raqami va SMS kod. Hisob bitta, farzandlar bir nechta bo'lishi mumkin.</p></div>
+    <div class="step" style="background:#fff"><span class="num">2</span><h3>Yosh va tilni tanlang</h3><p>6–7 yoshga sanash va qo'shish, 8–10 yoshga ko'paytirish va inglizcha gaplar. O'zbek yoki rus tilida.</p></div>
+    <div class="step" style="background:#fff"><span class="num">3</span><h3>O'ynab o'rganing</h3><p>Qahramon tanlang, fasllar bo'ylab bosqichlarni o'ting, tangaga do'ppi, kepka yoki toj oling.</p></div>
+  </div>
+  <div class="seasons">
+    <div class="sea s0"><h3>Bahor</h3><p>Gullagan bog'lar, qo'shish va ayirish. Bepul.</p></div>
+    <div class="sea s1"><h3>Yoz</h3><p>Yashil o'tloq va daryo ko'prigi, inglizcha ranglar.</p></div>
+    <div class="sea s2"><h3>Kuz</h3><p>To'kilgan barglar, ko'paytirish jadvali.</p></div>
+    <div class="sea s3"><h3>Qish</h3><p>Qorli yo'llar va muzlagan daryo, ikki xonali sonlar.</p></div>
+  </div>
+</div></section>
+
+<section class="band parents" id="parents"><div class="wrap">
+  <div>
+    <h2>Ota-onalar hamma narsani ko'rib turadi</h2>
+    <ul>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC531"/><path d="M7 12l3.2 3L17 8.5" stroke="#22106E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Har bir fan bo'yicha to'g'ri javoblar foizi va o'ynagan vaqti</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC531"/><path d="M7 12l3.2 3L17 8.5" stroke="#22106E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Qaysi mavzuda qiynalayotganini o'yinning o'zi aytadi</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC531"/><path d="M7 12l3.2 3L17 8.5" stroke="#22106E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Haftalik hisobot Telegram orqali keladi</li>
+      <li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#FFC531"/><path d="M7 12l3.2 3L17 8.5" stroke="#22106E" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>Telefon ilovasi internetsiz ham ishlaydi</li>
+    </ul>
+  </div>
+  <div class="panel">
+    <h3>Madinaning haftasi</h3>
+    <div class="kpis"><div class="kpi"><b>82%</b><span>to'g'ri javob</span></div><div class="kpi"><b>96 daq</b><span>o'ynagan vaqti</span></div><div class="kpi"><b>7/20</b><span>bosqich</span></div></div>
+    <div class="bar"><span>Matematika</span><i><em style="width:88%;background:#5A2DFF"></em></i><span>88%</span></div>
+    <div class="bar"><span>Ingliz tili</span><i><em style="width:74%;background:#FF6A1A"></em></i><span>74%</span></div>
+    <div class="tg"><b>Telegram:</b> Madina bu hafta 7 bosqichni o'tdi. Ingliz tilida ranglarni yaxshi biladi, sonlarni takrorlash kerak.</div>
+    <p class="note" style="margin-top:10px">Namuna hisobot.</p>
+  </div>
+</div></section>
+
+<section class="band" id="prices"><div class="wrap">
+  <div class="sec-h"><div><h2>Narxlar</h2><p>Bahor fasli butunlay bepul. Qolganini o'zingizga qulay tarzda oching.</p></div></div>
+  <div class="prices">
+    <div class="plan"><h3>Bahor</h3><div class="pr">Bepul</div><p>5 ta bosqich, barcha qahramonlar, ota-ona paneli.</p></div>
+    <div class="plan"><h3>Bitta fasl</h3><div class="pr">15 000 <small>so'm</small></div><p>Yoz, kuz yoki qishdan bittasi.</p></div>
+    <div class="plan best"><h3>To'liq o'yin</h3><div class="pr">99 000 <small>so'm</small></div><p>Hamma fasllar va keyingi yangilanishlar.</p></div>
+    <div class="plan"><h3>Oilaviy</h3><div class="pr">149 000 <small>so'm</small></div><p>Bitta to'lov, 3 tagacha bola.</p></div>
+  </div>
+  <p class="note">To'lov Click, Payme va Uzum orqali.</p>
+</div></section>
+
+<section class="band appband"><div class="wrap">
+  <div><h2>Telefonda ham o'ynang</h2><p>Android ilovasi tayyorlanmoqda: internetsiz ishlaydi, inglizcha so'zlarni ovoz bilan o'qib beradi.</p></div>
+  <div class="store"><span><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.5v19l10-9.5z" fill="#34A853"/><path d="M4 2.5l13 7.4-3 2.6z" fill="#FBBC04"/><path d="M4 21.5l13-7.4-3-2.6z" fill="#EA4335"/><path d="M17 9.9l3.5 2-3.5 2.2-3-2.6z" fill="#4285F4"/></svg><span><small>Tez orada</small>Google Play</span></span></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><b>Kodify Kids</b><br>O'zbekiston bolalari uchun o'yin orqali ta'lim.</div>
+  <div>Telegram: @kodifykids<br>Telefon: +998 90 000 00 00<br><span style="font-size:13px">Aloqa ma'lumotlari namuna.</span></div>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+{
+/* ---------- games shelf ---------- */
+const GAMES=[
+ {id:"oyin",t:"Kodify oroli",d:"3D yugurish va ko'prik qurish. 4 fasl, 20 bosqich, Boss bosqichlari, do'kon va o'zbekcha qahramonlar.",tags:["Yakka","Matematika","Ingliz tili","6–10 yosh"],f:"solo",img:"thumbs/oyin.png",href:"games/oyin/index.html",badge:"Asosiy o'yin"},
+ {id:"poyga",t:"Sinf poygasi",d:"Ustoz savol yozadi, o'quvchilar uch yo'lakda poyga qiladi. To'g'ri javob tezlashtiradi, xato sekinlashtiradi.",tags:["Sinf bilan","Botlar bilan mashq","Har qanday fan"],f:"class",img:"thumbs/poyga.png",href:"games/poyga/index.html",badge:"Ustozlar uchun"},
+ {id:"minora",t:"Minora jangi",d:"Uzun savollar, 4 tagacha variant. To'g'ri javob uchun sandiq: g'isht, chaqmoq, muzlatish va qalqon.",tags:["Sinf bilan","IT savollari","8–10 yosh"],f:"class",img:"thumbs/minora.png",href:"games/minora/index.html",badge:"Yangi"},
+ {id:"kosmos",t:"Kosmik sayohat",d:"Raketani to'g'ri javoblar bilan yoqilg'ilab, sayyoradan sayyoraga uchamiz.",tags:["Yakka","Tez orada"],f:"solo",soon:true}];
+const grid=document.getElementById("gameGrid");
+function renderGames(f){grid.innerHTML=GAMES.filter(g=>f==="all"||g.f===f).map(g=>g.soon?`<article class="game soon"><div class="thumb"><svg width="120" height="120" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 6 9 15 7 24H17c-2-9 0-18 7-24z" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#5A2DFF"/><path d="M17 28l-6 7 7-1zM31 28l6 7-7-1z" fill="#FF6A1A"/><path d="M20 30h8l-4 12z" fill="#FFC531"/></svg></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><span class="btn sm">Tez orada</span></div></article>`:`<article class="game"><div class="thumb" style="background-image:url('${g.img}')"><span class="badge">${g.badge}</span></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><a class="btn pur sm" href="${g.href}">O'ynash</a></div></article>`).join("")}
+renderGames("all");
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGames(b.dataset.f)});
+
+/* ---------- 3D island ---------- */
+const stage=document.getElementById("stage"),cv=document.getElementById("cv");
+if(window.THREE){
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,1,.1,200);cam.position.set(0,5.2,13);cam.lookAt(0,1.6,0);
+scene.add(new THREE.HemisphereLight(0xffffff,0x6aa84f,.75));const sun=new THREE.DirectionalLight(0xfff1d6,1);sun.position.set(6,12,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7});scene.add(sun);
+const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.75},o||{}));
+const isl=new THREE.Group();scene.add(isl);
+const top=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4,.8,12),M(0x4CC45C,{flatShading:true}));top.receiveShadow=true;isl.add(top);
+const dirt=new THREE.Mesh(new THREE.ConeGeometry(4,5.5,12),M(0xB97A45,{flatShading:true}));dirt.rotation.x=Math.PI;dirt.position.y=-3.15;isl.add(dirt);
+for(let i=0;i<5;i++){const r=new THREE.Mesh(new THREE.DodecahedronGeometry(.6+Math.random()*.5,0),M(0x8B5A33,{flatShading:true}));const a=i/5*6.28;r.position.set(Math.cos(a)*2.6,-2.2-Math.random(),Math.sin(a)*2.6);isl.add(r)}
+const path=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.25,.82,24),M(0xF3D9A4));path.position.y=.01;isl.add(path);
+function tree(x,z,s,c){const g=new THREE.Group(),tr=new THREE.Mesh(new THREE.CylinderGeometry(.12,.17,.8,7),M(0x8D5A2B));tr.position.y=.4;g.add(tr);[[.8,1.1,1.1],[.6,.9,1.7],[.4,.7,2.2]].forEach(([rr,h,y])=>{const k=new THREE.Mesh(new THREE.ConeGeometry(rr,h,8),new THREE.MeshLambertMaterial({color:c,flatShading:true}));k.position.y=y;k.castShadow=true;g.add(k)});g.position.set(x,.4,z);g.scale.setScalar(s);isl.add(g)}
+[[-2.9,-1,1.1,0x0E7F2C],[-2.2,-2.6,.9,0xFF9EC7],[2.8,-1.6,1.2,0x139238],[2.4,1.9,.8,0xE8560A],[-2.6,1.9,.85,0x0A6B24],[.6,-3.2,.95,0x0E7F2C]].forEach(a=>tree(...a));
+[[-1.6,2.8,0xFF5FA2],[1.8,2.9,0xFFC531],[3.3,.4,0xffffff],[-3.4,.6,0xB388FF]].forEach(([x,z,c])=>{for(let i=0;i<5;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(.11,8,6),M(c));f.position.set(x+(Math.random()-.5)*.8,.48,z+(Math.random()-.5)*.8);isl.add(f)}});
+// floating blocks with letters and numbers
+const blocks=[];const labels=["A","7","+","B","×","3","C","="],cols=["#FF6A1A","#2F6BFF","#16A34A","#E83E8C","#FFC531","#9C27B0","#00A3A3","#E53935"];
+labels.forEach((l,i)=>{const c=document.createElement("canvas");c.width=c.height=128;const g=c.getContext("2d");g.fillStyle=cols[i];g.fillRect(0,0,128,128);g.fillStyle="rgba(255,255,255,.25)";g.fillRect(0,0,128,14);g.fillStyle="#fff";g.font="800 86px 'Baloo 2', sans-serif";g.textAlign="center";g.textBaseline="middle";g.fillText(l,64,72);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.9,.9,.9),new THREE.MeshStandardMaterial({map:tx,roughness:.5}));b.castShadow=true;const a=i/labels.length*6.28;b.userData={a,rad:5+(i%2)*.8,y:2+((i*37)%5)*.45,ph:Math.random()*6,jump:0};scene.add(b);blocks.push(b)});
+// clouds
+const clouds=[];for(let i=0;i<4;i++){const g=new THREE.Group();for(let j=0;j<4;j++){const s=new THREE.Mesh(new THREE.SphereGeometry(.7+Math.random()*.4,14,10),M(0xffffff,{roughness:1}));s.position.set(j*.9,Math.random()*.3,Math.random()*.3);g.add(s)}g.position.set(-9+i*6,5+Math.random()*2,-6-Math.random()*4);scene.add(g);clouds.push(g)}
+// character: Kenney Mini Characters (CC0), loaded from the game's model pack
+let mixer=null,acts={},cur=null,kid=null;
+function play(n,once){if(!acts[n])return;const a=acts[n];a.reset();a.setLoop(once?THREE.LoopOnce:THREE.LoopRepeat,once?1:Infinity);a.clampWhenFinished=!!once;a.play();if(cur&&cur!==a)cur.crossFadeTo(a,.25,false);cur=a}
+function doppi(){const c=document.createElement("canvas");c.width=512;c.height=64;const g=c.getContext("2d");g.fillStyle="#141414";g.fillRect(0,0,512,64);g.fillStyle="#fff";for(let i=0;i<8;i++){g.save();g.translate(32+i*64,33);g.rotate(-.6);g.beginPath();g.moveTo(0,-21);g.bezierCurveTo(15,-14,12,10,0,22);g.bezierCurveTo(-7,8,-9,-8,0,-21);g.fill();g.restore()}g.fillRect(0,0,512,5);g.fillRect(0,59,512,5);const tx=new THREE.CanvasTexture(c);tx.encoding=THREE.sRGBEncoding;const top=M(0x141414);const m=new THREE.Mesh(new THREE.CylinderGeometry(.18,.235,.095,4),[new THREE.MeshStandardMaterial({map:tx,roughness:.75}),top,top]);m.rotation.y=Math.PI/4;m.position.y=.345;return m}
+if(THREE.GLTFLoader){fetch("models/chars.json").then(r=>r.json()).then(j=>{const bin=atob(j["male-a"]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);new THREE.GLTFLoader().parse(u.buffer,"models/",g=>{kid=g.scene;kid.scale.setScalar(3.4);kid.position.set(0,.4,.3);kid.traverse(o=>{if(o.isMesh){o.castShadow=true;o.frustumCulled=false}});const hb=kid.getObjectByName("head");if(hb)hb.add(doppi());isl.add(kid);mixer=new THREE.AnimationMixer(kid);g.animations.forEach(a=>acts[a.name]=mixer.clipAction(a));mixer.addEventListener("finished",()=>play("idle"));play("idle")},()=>{})}).catch(()=>{})}
+// interaction
+let rotY=-.3,velY=0,drag=false,lx=0,mx=0,my=0;const ray=new THREE.Raycaster(),v2=new THREE.Vector2();let downAt=0;
+cv.addEventListener("pointerdown",e=>{drag=true;lx=e.clientX;downAt=Date.now();cv.setPointerCapture(e.pointerId)});
+cv.addEventListener("pointermove",e=>{const r=cv.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5;if(drag){velY=(e.clientX-lx)*.01;rotY+=velY;lx=e.clientX}});
+cv.addEventListener("pointerup",e=>{drag=false;if(Date.now()-downAt<250){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(v2,cam);const hit=ray.intersectObjects(blocks)[0];if(hit){hit.object.userData.jump=1;beep(500+blocks.indexOf(hit.object)*90)}else if(kid&&ray.intersectObject(kid,true).length){play(Math.random()<.5?"emote-yes":"jump",true);beep(880)}}});
+let AC=null;function beep(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.2);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.2)}catch(e){}}
+function size(){const w=stage.clientWidth,h=stage.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<520?50:38;cam.position.z=w<520?15:13;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(stage);size();
+let visible=true;const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting});io.observe(stage);
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;const clock=new THREE.Clock();let tt=0;
+(function loop(){requestAnimationFrame(loop);const dt=Math.min(clock.getDelta(),.05);if(!visible)return;tt+=dt;
+ if(!drag){velY*=.94;rotY+=velY+(reduce?0:dt*.12)}isl.rotation.y=rotY;isl.position.y=Math.sin(tt*.8)*.15;
+ blocks.forEach(b=>{const u=b.userData;const a=u.a+(reduce?0:tt*.25)+rotY*.3;b.position.set(Math.cos(a)*u.rad,u.y+Math.sin(tt*1.3+u.ph)*.25+Math.sin(u.jump*Math.PI)*1.6,Math.sin(a)*u.rad*.75);b.rotation.y+=dt*.6+u.jump*.3;b.rotation.x=Math.sin(tt+u.ph)*.25;if(u.jump>0)u.jump=Math.max(0,u.jump-dt*1.6)});
+ clouds.forEach((c,i)=>{c.position.x+=dt*(.3+i*.08);if(c.position.x>12)c.position.x=-12});
+ if(mixer)mixer.update(dt);cam.position.x+=(mx*2-cam.position.x)*.05;cam.position.y+=(5.2-my*1.5-cam.position.y)*.05;cam.lookAt(0,1.6,0);R.render(scene,cam)})();
+}
+}
+</script>
+
+</html>

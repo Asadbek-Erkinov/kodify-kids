@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>[hidden]{display:none!important}img{max-width:100%}</style>
+<title>Kodify Minora Jangi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a classroom quiz show where answers build towers
+   IDEA a building-block contest: every right answer earns bricks from a treasure chest
+   PICTURE the towers themselves, growing side by side on the teacher screen and beside each pupil
+   COLOUR deep night-blue ground with Kodify purple, orange, and four answer colours
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT one-screen app: question on top, answers as a 2x2 grid, towers below or beside */
+:root{color-scheme:dark;--bg:#1B1450;--bg2:#2B1580;--brand:#5A2DFF;--org:#FF6A1A;--yel:#FFC531;--ink:#1D1442;--mut:#5B5680;--soft:#F0ECFF;--a0:#E53935;--a1:#2F6BFF;--a2:#E39A00;--a3:#16A34A}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#4A2BD0,var(--bg) 60%);color:#fff;font:16px/1.45 'Nunito',system-ui,sans-serif;overflow:hidden}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.08;margin:0}
+.scr{position:fixed;inset:0;overflow:auto;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;align-items:center}
+.top{width:100%;max-width:1100px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 'Baloo 2',sans-serif}
+.logo em{font-style:normal;color:var(--yel)}
+.kb{width:38px;height:38px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+.sp{flex:1}
+.chip{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:8px 14px;font-weight:800;white-space:nowrap;min-height:40px}
+.card{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(18px,4vw,30px);width:100%;max-width:580px;box-shadow:0 12px 0 rgba(0,0,0,.25)}
+.card.wide{max-width:1100px}
+.card h1{font-size:clamp(28px,6vw,44px);color:#2B1580}
+.card p{color:var(--mut);font-weight:700;margin:8px 0 14px}
+.big{display:block;width:100%;background:var(--org);color:#fff;border-radius:20px;padding:14px 20px;font:800 21px/1.1 'Baloo 2',sans-serif;box-shadow:0 6px 0 #A93C05;min-height:56px;margin-top:12px}
+.big.alt{background:var(--brand);box-shadow:0 6px 0 #2B1580}
+.big.ghost{background:var(--soft);color:#2B1580;box-shadow:0 6px 0 #D2CAF5}
+.big:active{transform:translateY(3px);box-shadow:none}
+.big:disabled{opacity:.5;cursor:default}
+.role{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.role button{background:var(--soft);border-radius:22px;padding:16px 10px;color:#2B1580;font:800 20px/1.15 'Baloo 2',sans-serif;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px solid transparent}
+.role button:hover{border-color:var(--brand)}
+.role small{font:700 13px/1.3 'Nunito',sans-serif;color:var(--mut)}
+label{display:block;font-weight:800;margin:12px 0 6px}
+.inp,select{width:100%;font:800 20px/1.2 'Nunito',sans-serif;color:var(--ink);padding:12px 14px;border:3px solid #D9D4F0;border-radius:16px;background:#fff;min-height:54px}
+.inp.code{text-align:center;letter-spacing:.4em;font-size:34px}
+textarea{width:100%;min-height:300px;font:700 15px/1.55 'Nunito',sans-serif;color:var(--ink);padding:12px 14px;border:3px solid #D9D4F0;border-radius:16px;resize:vertical}
+.inp:focus,textarea:focus,select:focus{outline:none;border-color:var(--brand)}
+.hint{font-size:14px;color:var(--mut);font-weight:700;margin-top:6px;white-space:pre-line}
+.err{color:#C62828;font-weight:800;margin-top:8px}
+.cols{display:flex;gap:8px;flex-wrap:wrap}
+.cols button{width:44px;height:44px;border-radius:50%;box-shadow:inset 0 -4px 0 rgba(0,0,0,.2)}
+.cols button[aria-pressed=true]{outline:3px solid #2B1580;outline-offset:3px}
+.codebig{font:800 clamp(64px,14vw,120px)/1 'Baloo 2',sans-serif;color:var(--brand);letter-spacing:.08em;text-align:center;margin:6px 0}
+.players{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;justify-content:center}
+.pl{display:flex;align-items:center;gap:8px;background:var(--soft);color:var(--ink);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800}
+.dot{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 15px 'Baloo 2',sans-serif;flex:none}
+.empty{color:var(--mut);font-weight:700}
+/* question */
+.stage{width:100%;max-width:1100px;display:flex;flex-direction:column;gap:12px;flex:1}
+.qcard{background:#fff;color:var(--ink);border-radius:24px;padding:16px 20px;display:flex;gap:16px;align-items:center;box-shadow:0 8px 0 rgba(0,0,0,.25)}
+.qcard .qt{flex:1;font:800 clamp(20px,3.6vw,34px)/1.2 'Baloo 2',sans-serif;color:#2B1580;overflow-wrap:anywhere}
+.qmeta{font-weight:800;color:var(--mut);font-size:14px}
+.timer{width:64px;height:64px;flex:none;position:relative}
+.timer svg{width:64px;height:64px;transform:rotate(-90deg)}
+.timer b{position:absolute;inset:0;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif;color:#2B1580}
+.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ans{display:flex;align-items:center;gap:12px;border-radius:20px;padding:14px 16px;color:#fff;font:800 clamp(17px,2.6vw,24px)/1.2 'Baloo 2',sans-serif;text-align:left;min-height:80px;box-shadow:0 6px 0 rgba(0,0,0,.28);overflow-wrap:anywhere;position:relative}
+.ans svg{flex:none}
+.ans.a0{background:var(--a0)}.ans.a1{background:var(--a1)}.ans.a2{background:var(--a2)}.ans.a3{background:var(--a3)}
+.ans:disabled{cursor:default}
+.ans.dim{opacity:.35}
+.ans.pick{outline:5px solid #fff;outline-offset:2px}
+.ans.ok::after{content:"✓";position:absolute;right:14px;font-size:30px}
+.ans .cnt{margin-left:auto;background:rgba(0,0,0,.22);border-radius:999px;padding:2px 12px;font-size:18px}
+.info{text-align:center;font-weight:800;font-size:18px;min-height:28px}
+/* towers */
+.towers{display:flex;gap:clamp(8px,2vw,22px);align-items:flex-end;justify-content:center;min-height:240px;padding:10px 4px 0;overflow-x:auto}
+.tw{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:64px;flex:0 0 auto}
+.stack{display:flex;flex-direction:column-reverse;align-items:center;gap:2px;min-height:4px}
+.brick{width:52px;height:var(--bh,14px);border-radius:4px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.3);animation:drop .35s ease-out}
+.brick:nth-child(2n){transform:translateX(3px)}.brick:nth-child(3n){transform:translateX(-3px)}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}}
+.flag{width:4px;height:22px;background:#fff;position:relative;margin-bottom:-2px}
+.flag::after{content:"";position:absolute;left:4px;top:0;border-left:16px solid var(--org);border-top:7px solid transparent;border-bottom:7px solid transparent}
+.tw .cn{font:800 20px 'Baloo 2',sans-serif}
+.tw .nm{font-weight:800;font-size:14px;max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tw.me .nm{color:var(--yel)}
+.ground{height:10px;width:100%;max-width:1100px;border-radius:6px;background:linear-gradient(#5BC46A,#2E8B3E)}
+/* chests */
+.chests{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:6px}
+.chest{background:none;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:800;padding:6px;border-radius:18px}
+.chest:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.chest .lid{transition:transform .4s;transform-origin:10% 100%}
+.chest.open .lid{transform:rotate(-28deg) translateY(-6px)}
+.chest .prize{font:800 22px 'Baloo 2',sans-serif;min-height:30px;text-align:center}
+.chest.mine{background:rgba(255,197,49,.18)}
+.answers{position:relative}
+.answers.iced .ans{filter:saturate(.15) brightness(1.35)}
+.answers.iced::after{content:"";position:absolute;inset:-6px;border-radius:24px;background:repeating-linear-gradient(135deg,rgba(190,235,255,.55) 0 14px,rgba(255,255,255,.35) 14px 28px);border:3px solid #BFEFFF;pointer-events:none}
+.answers.fog .ans span{filter:blur(9px)}
+.answers.fog::after{content:"";position:absolute;inset:-10px;background:radial-gradient(closest-side,rgba(220,225,240,.85),rgba(220,225,240,0));pointer-events:none}
+.fbig{text-align:center;font:800 clamp(32px,7vw,56px)/1.05 'Baloo 2',sans-serif}
+.fbig.good{color:#7CF29A}.fbig.bad{color:#FF8A80}
+.targets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.targets button{background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:14px;align-items:start;width:100%;max-width:1000px;flex:1}
+.mytower{display:flex;flex-direction:column;align-items:center;gap:6px}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:16px;padding:10px 18px;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.35);z-index:30;max-width:calc(100% - 24px)}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:end;margin:18px 0 6px}
+.pod{text-align:center;color:var(--ink)}
+.pod .blk{border-radius:16px 16px 0 0;color:#fff;font:800 34px 'Baloo 2',sans-serif;display:grid;place-items:center}
+.pod .who{font-weight:800;margin-bottom:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid #ECE8FA;font-weight:800;align-items:center;color:var(--ink);text-align:left}
+.row.me{color:var(--brand)}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:12px}
+@media(max-width:700px){.answers{grid-template-columns:minmax(0,1fr)}.ans{min-height:64px}.pgrid{grid-template-columns:minmax(0,1fr) 96px}.brick{width:40px}.role button{min-height:130px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.brick{animation:none}.chest .lid{transition:none}}
+</style>
+
+<div class="scr" id="home">
+  <div class="top"><div class="logo"><span class="kb"><svg width="26" height="26" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em></div><div class="sp"></div><button class="chip" id="langBtn">UZ → RU</button></div>
+  <div class="card">
+    <h1 data-t="title"></h1>
+    <p data-t="sub"></p>
+    <div class="role">
+      <button id="asHost"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="8" width="36" height="24" rx="4" fill="#5A2DFF"/><path d="M14 20h20M14 26h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M24 32v8M16 42h16" stroke="#2B1580" stroke-width="3.5" stroke-linecap="round"/></svg><span data-t="host"></span><small data-t="hostS"></small></button>
+      <button id="asPlayer"><svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><rect x="12" y="34" width="24" height="8" rx="2" fill="#FF6A1A"/><rect x="14" y="25" width="20" height="8" rx="2" fill="#2F6BFF"/><rect x="16" y="16" width="16" height="8" rx="2" fill="#16A34A"/><path d="M24 4v11" stroke="#2B1580" stroke-width="2.5"/><path d="M24 4l9 3-9 3z" fill="#E53935"/></svg><span data-t="player"></span><small data-t="playerS"></small></button>
+    </div>
+    <button class="big ghost" id="asSolo" data-t="solo"></button>
+    <p class="note" id="connNote"></p>
+  </div>
+</div>
+
+<div class="scr" id="hostEdit" hidden>
+  <div class="top"><button class="chip" data-back="home" data-t="back"></button><div class="sp"></div></div>
+  <div class="card wide">
+    <h1 data-t="qTitle"></h1>
+    <p data-t="qSub"></p>
+    <label for="qs" data-t="qLabel"></label>
+    <textarea id="qs" spellcheck="false"></textarea>
+    <div class="hint" data-t="qHint"></div>
+    <label for="dur" data-t="durL"></label>
+    <select id="dur"><option value="20">20 s</option><option value="30" selected>30 s</option><option value="45">45 s</option><option value="60">60 s</option></select>
+    <div class="err" id="qErr" role="alert"></div>
+    <button class="big" id="openLobby" data-t="openLobby"></button>
+  </div>
+</div>
+
+<div class="scr" id="hostLobby" hidden>
+  <div class="top"><button class="chip" id="hostCancel" data-t="back"></button><div class="sp"></div><span class="chip" id="hostCount"></span></div>
+  <div class="card wide" style="text-align:center">
+    <p style="margin:0" data-t="codeIs"></p>
+    <div class="codebig" id="codeBig">0000</div>
+    <p style="margin:0" data-t="codeHow"></p>
+    <div class="players" id="lobbyPlayers"></div>
+    <button class="big" id="startGame" data-t="start"></button>
+  </div>
+</div>
+
+<div class="scr" id="hostGame" hidden>
+  <div class="top"><span class="chip" id="hCode"></span><span class="chip" id="hNum"></span><div class="sp"></div><span class="chip" id="hAnswered"></span></div>
+  <div class="stage">
+    <div class="qcard"><div class="qt" id="hQ"></div><div class="timer" id="hTimer"></div></div>
+    <div class="answers" id="hAns"></div>
+    <div class="towers" id="hTowers"></div>
+    <div class="ground" style="margin:0 auto"></div>
+    <button class="big alt" id="hNext" style="max-width:420px;margin:12px auto 0"></button>
+  </div>
+</div>
+
+<div class="scr" id="join" hidden>
+  <div class="top"><button class="chip" data-back="home" data-t="back"></button><div class="sp"></div></div>
+  <form class="card" id="joinForm">
+    <h1 data-t="joinT"></h1>
+    <label for="jcode" data-t="codeL"></label>
+    <input id="jcode" class="inp code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="0000">
+    <label for="jname" data-t="nameL"></label>
+    <input id="jname" class="inp" maxlength="16" autocomplete="off">
+    <label data-t="colorL"></label>
+    <div class="cols" id="cols"></div>
+    <div class="err" id="jErr" role="alert"></div>
+    <button class="big" type="submit" data-t="enter"></button>
+  </form>
+</div>
+
+<div class="scr" id="pGame" hidden>
+  <div class="top"><span class="chip" id="pCode"></span><span class="chip" id="pNum"></span><div class="sp"></div><button class="chip" id="pLeave" data-t="back"></button></div>
+  <div class="pgrid">
+    <div class="stage" id="pMain"></div>
+    <div class="mytower"><div id="pTower"></div><div class="ground"></div></div>
+  </div>
+</div>
+
+<div class="scr" id="results" hidden>
+  <div class="top"><div class="sp"></div></div>
+  <div class="card wide" style="text-align:center">
+    <h1 data-t="resT"></h1>
+    <div class="podium" id="podium"></div>
+    <div id="resList"></div>
+    <button class="big alt" id="resHome" data-t="home"></button>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const T={
+uz:{title:"Minora jangi",sub:"Ustoz savollarni beradi, o'quvchilar o'z qurilmasidan javob beradi. To'g'ri javob uchun sandiq ochib, minora quriladi. Eng baland minora yutadi!",host:"Men ustozman",hostS:"Savol yozaman, lobby ochaman",player:"Men o'quvchiman",playerS:"Kod bilan kiraman",solo:"Yolg'iz sinab ko'rish (botlar bilan)",back:"Orqaga",qTitle:"Savollarni yozing",qSub:"Har bir savol alohida blok: birinchi qatorda savol, keyingi qatorlarda 2 tadan 4 tagacha javob. To'g'ri javob oldiga * qo'ying. Savollar orasida bitta bo'sh qator qoldiring.",qLabel:"Savollar",qHint:"Namuna:\nHTML nima uchun kerak?\n*Veb-sahifa tuzilishini yaratish uchun\nRasm chizish uchun\nMusiqa yozish uchun",durL:"Har bir savolga vaqt",qErr0:"Kamida 1 ta to'g'ri yozilgan savol kerak",qErrB:"-savolda xato: 2–4 ta javob va bitta * belgili to'g'ri javob bo'lsin",openLobby:"Lobby ochish",codeIs:"O'yin kodi",codeHow:"O'quvchilar shu sahifani ochib, \"Men o'quvchiman\" ni bosib, shu kodni kiritsin.",start:"O'yinni boshlash",joinT:"O'yinga kirish",codeL:"Ustoz bergan kod",nameL:"Ismingiz",colorL:"Minorangiz rangi",enter:"Kirish",errCode:"4 xonali kodni kiriting",errName:"Ismingizni yozing",errHost:"Bu kodda ochiq o'yin topilmadi. Kodni tekshiring.",wait:"Siz lobbydasiz! Ustoz o'yinni boshlashini kuting.",players:"o'quvchi",noPlayers:"Hali hech kim kirmadi",answered:"javob berdi",qn:"Savol",reveal:"Javobni ko'rsatish",next:"Keyingi savol",finish:"Natijalar",sent:"Javob qabul qilindi! Boshqalarni kuting...",right:"To'g'ri!",wrong:"Xato",wrongS:"Minorangizdan 1 ta g'isht tushdi",late:"Vaqt tugadi",pick:"Sandiqlardan birini tanlang!",p1:"+1 g'isht",p2:"+2 g'isht",p3:"+3 g'isht",px2:"Ikki barobar!",pz:"Chaqmoq!",pzS:"Kimning minorasiga chaqmoq urasiz? 2 ta g'ishtini olasiz.",zapped:"chaqmoq urdi: −2 g'isht",ice:"Muzlatish!",cloud:"Bulut!",shield:"Qalqon!",iceS:"Kimning javoblarini 5 soniyaga muzlatasiz?",cloudS:"Kimning javoblarini bulut bilan yopasiz?",iced:"muzlatdi! Javoblar 5 soniya muzda",clouded:"bulut yubordi! Javoblar xira bo'ladi",shielded:"Qalqon sizni hujumdan himoya qildi!",shieldOn:"Qalqon tayyor: keyingi hujumdan himoya qiladi",fast:"Eng tez javob! +1 g'isht",streak3:"3 ta ketma-ket to'g'ri! Oltin g'isht +3",wind:"Shamol! Eng baland minoradan 1 ta g'isht uchib ketdi",sent2:"yuborildi",noTarget:"Hozircha boshqa o'yinchi yo'q, o'rniga +2 g'isht",waitNext:"Keyingi savolni kuting",resT:"Natijalar",home:"Bosh sahifa",bricks:"g'isht",you:"siz",noRoom:"Sinf rejimi bu oynada ulanmadi. Yolg'iz sinab ko'rsa bo'ladi.",roomOk:"Sinf rejimi tayyor. O'quvchilar kira olishi uchun sahifani ular bilan ulashing.",bot:"Bot"},
+ru:{title:"Битва башен",sub:"Учитель задаёт вопросы, ученики отвечают со своих устройств. За верный ответ открывают сундук и строят башню. Побеждает самая высокая!",host:"Я учитель",hostS:"Пишу вопросы, открываю лобби",player:"Я ученик",playerS:"Вхожу по коду",solo:"Попробовать одному (с ботами)",back:"Назад",qTitle:"Напишите вопросы",qSub:"Каждый вопрос — отдельный блок: в первой строке вопрос, ниже от 2 до 4 ответов. Перед верным ответом поставьте *. Между вопросами — пустая строка.",qLabel:"Вопросы",qHint:"Пример:\nДля чего нужен HTML?\n*Чтобы создать структуру веб-страницы\nЧтобы рисовать картинки\nЧтобы писать музыку",durL:"Время на каждый вопрос",qErr0:"Нужен хотя бы 1 правильно записанный вопрос",qErrB:"-й вопрос с ошибкой: нужно 2–4 ответа и один верный со *",openLobby:"Открыть лобби",codeIs:"Код игры",codeHow:"Ученики открывают эту страницу, нажимают «Я ученик» и вводят этот код.",start:"Начать игру",joinT:"Вход в игру",codeL:"Код от учителя",nameL:"Твоё имя",colorL:"Цвет твоей башни",enter:"Войти",errCode:"Введите 4-значный код",errName:"Напиши своё имя",errHost:"Открытая игра с этим кодом не найдена. Проверьте код.",wait:"Ты в лобби! Подожди, пока учитель начнёт.",players:"учеников",noPlayers:"Пока никто не вошёл",answered:"ответили",qn:"Вопрос",reveal:"Показать ответ",next:"Следующий вопрос",finish:"Результаты",sent:"Ответ принят! Ждём остальных...",right:"Верно!",wrong:"Неверно",wrongS:"С твоей башни упал 1 кирпич",late:"Время вышло",pick:"Выбери один из сундуков!",p1:"+1 кирпич",p2:"+2 кирпича",p3:"+3 кирпича",px2:"Вдвое больше!",pz:"Молния!",pzS:"В чью башню ударит молния? Ты заберёшь 2 кирпича.",zapped:"ударил молнией: −2 кирпича",ice:"Заморозка!",cloud:"Туча!",shield:"Щит!",iceS:"Чьи ответы заморозить на 5 секунд?",cloudS:"Чьи ответы закрыть тучей?",iced:"заморозил! Ответы 5 секунд во льду",clouded:"наслал тучу! Ответы будут мутными",shielded:"Щит защитил тебя от атаки!",shieldOn:"Щит готов: защитит от следующей атаки",fast:"Самый быстрый ответ! +1 кирпич",streak3:"3 верных подряд! Золотой кирпич +3",wind:"Ветер! С самой высокой башни сдуло 1 кирпич",sent2:"отправлено",noTarget:"Других игроков пока нет, вместо этого +2 кирпича",waitNext:"Жди следующий вопрос",resT:"Результаты",home:"На главную",bricks:"кирпичей",you:"ты",noRoom:"Классный режим в этом окне не подключился. Можно попробовать одному.",roomOk:"Классный режим готов. Поделитесь страницей с учениками, чтобы они могли войти.",bot:"Бот"}};
+const SAMPLE={uz:`HTML nima uchun kerak?
+*Veb-sahifa tuzilishini yaratish uchun
+Rasm chizish uchun
+Musiqa yozish uchun
+
+Kompyuterning "miyasi" deb qaysi qismiga aytiladi?
+Monitor
+*Protsessor
+Sichqoncha
+Klaviatura
+
+1 bayt necha bitdan iborat?
+4
+*8
+16
+10
+
+Python dasturida ekranga yozuv chiqaruvchi buyruq qaysi?
+*print()
+show()
+write()
+
+Internetda sayt manzili qanday ataladi?
+Parol
+*URL
+Fayl
+Papka
+
+Qaysi biri kirituvchi qurilma?
+Printer
+Karnay
+*Klaviatura
+Monitor`,ru:`Для чего нужен HTML?
+*Чтобы создать структуру веб-страницы
+Чтобы рисовать картинки
+Чтобы писать музыку
+
+Какую часть компьютера называют его «мозгом»?
+Монитор
+*Процессор
+Мышь
+Клавиатура
+
+Сколько битов в 1 байте?
+4
+*8
+16
+10
+
+Какая команда Python выводит текст на экран?
+*print()
+show()
+write()
+
+Как называется адрес сайта в интернете?
+Пароль
+*URL
+Файл
+Папка
+
+Какое из устройств — устройство ввода?
+Принтер
+Колонки
+*Клавиатура
+Монитор`};
+const COLS=["#FF6A1A","#2F6BFF","#16A34A","#E83E8C","#9C27B0","#00A3A3","#E53935","#8D5A2B"];
+const SHP=[`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z" fill="#fff"/></svg>`,`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l10 10-10 10L2 12z" fill="#fff"/></svg>`,`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#fff"/></svg>`,`<svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2" fill="#fff"/></svg>`];
+const CHEST=`<svg width="84" height="74" viewBox="0 0 84 74" aria-hidden="true"><rect x="8" y="32" width="68" height="38" rx="6" fill="#B5651D"/><rect x="8" y="44" width="68" height="6" fill="#7A3E0E"/><rect x="36" y="40" width="12" height="14" rx="3" fill="#FFC531"/><g class="lid"><path d="M8 34c0-16 10-26 34-26s34 10 34 26z" fill="#D07A2A"/><rect x="8" y="28" width="68" height="7" fill="#7A3E0E"/></g></svg>`;
+let lang="uz";try{lang=localStorage.getItem("kmj-lang")||"uz"}catch(e){}
+const t=k=>T[lang][k],$=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function show(id){document.querySelectorAll(".scr").forEach(s=>s.hidden=s.id!==id)}
+const TQ=[];function toast(s){TQ.push(s);if(!toast.busy)nextToast()}
+function nextToast(){const el=$("toast");if(!TQ.length){el.hidden=true;toast.busy=false;return}toast.busy=true;el.textContent=TQ.shift();el.hidden=false;setTimeout(nextToast,2300)}
+let AC=null;function beep(f,d,ty){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty||"triangle";o.frequency.value=f;g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function applyLang(){document.documentElement.lang=lang;document.querySelectorAll("[data-t]").forEach(el=>el.textContent=t(el.dataset.t));$("langBtn").textContent=lang==="uz"?"UZ → RU":"RU → UZ";$("connNote").textContent=room?t("roomOk"):t("noRoom");if(!$("qs").dataset.edited)$("qs").value=SAMPLE[lang]}
+
+/* ---------- questions ---------- */
+function parseQs(txt){const blocks=txt.replace(/\r/g,"").split(/\n\s*\n/).map(b=>b.split("\n").map(x=>x.trim()).filter(Boolean)).filter(b=>b.length);const out=[];for(let i=0;i<blocks.length;i++){const b=blocks[i],q=b[0],opts=b.slice(1);const ci=opts.findIndex(o=>o.startsWith("*"));if(opts.length<2||opts.length>4||ci<0||opts.filter(o=>o.startsWith("*")).length>1)return{err:(i+1)+t("qErrB")};out.push({t:q.slice(0,300),o:opts.map(o=>o.replace(/^\*\s*/,"").slice(0,90)),a:ci})}if(!out.length)return{err:t("qErr0")};return{out:out.slice(0,30)}}
+
+/* ---------- net: real room or local simulation ---------- */
+let room=null,rm=null,stopPeers=null,mode=null,code="",myName="",myCol=0;
+let QS=[],DUR=30,hst={phase:"lobby",qi:-1},hTimer=null,qStart=0;
+const sim={host:null,me:null,bots:[]};
+const net={
+ peers(){if(mode==="solo"){const L=[];if(sim.host)L.push({peer:"host",isMe:false,sameTab:false,presence:sim.host});L.push({peer:"me",isMe:true,sameTab:true,presence:sim.me||{}});sim.bots.forEach(b=>L.push({peer:b.peer,isMe:false,sameTab:false,presence:b.p}));return L}return rm?rm.peers():[]},
+ players(){return net.peers().filter(p=>p.presence&&p.presence.role==="player")},
+ host(){return net.peers().find(p=>p.presence&&p.presence.role==="host")||null},
+ me(){return net.peers().find(p=>p.isMe&&p.sameTab)||null},
+ async setMe(patch){if(mode==="solo"){sim.me=Object.assign({},sim.me,patch);changed();return}if(rm){try{await rm.presence(patch)}catch(e){}}},
+ async setHost(patch){Object.assign(hst,patch);if(mode==="solo"){sim.host=Object.assign({},sim.host,patch);changed();return}if(rm){try{await rm.presence(patch)}catch(e){}}}};
+async function enterRoom(c){await leaveRoom(true);rm=await room.join("tower-"+c);stopPeers=rm.onPeers(changed,()=>{})}
+async function leaveRoom(keep){if(stopPeers){stopPeers();stopPeers=null}if(rm){try{await rm.leave()}catch(e){}}rm=null;if(!keep)mode=null}
+let chTimer=0;function changed(){if(chTimer)return;chTimer=requestAnimationFrame(()=>{chTimer=0;if(mode==="host")hostRender();if(mode==="player"||mode==="solo")playerSync();if(mode==="solo")hostRender(true)})}
+
+/* ---------- towers ---------- */
+function towerHTML(p,me,scale){const b=Math.max(0,p.b|0),col=COLS[p.col|0]||COLS[0],bh=Math.max(4,Math.min(14,Math.floor((scale||200)/Math.max(10,b))));return `<div class="tw${me?" me":""}"><span class="cn">${b}</span>${p.sh?`<svg width="26" height="28" viewBox="0 0 24 26" aria-label="${t("shield")}"><path d="M12 1l10 4v7c0 6-4 11-10 13C6 23 2 18 2 12V5z" fill="#4FC3F7" stroke="#fff" stroke-width="1.6"/></svg>`:""}<div class="flag"></div><div class="stack" style="--bh:${bh}px">${Array.from({length:Math.min(b,80)},(_,i)=>`<i class="brick" style="background:${i%2?col:shade(col)};animation:none"></i>`).join("")}</div><span class="nm">${esc(p.name||"?")}${me?" ("+t("you")+")":""}</span></div>`}
+function shade(h){const n=parseInt(h.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(x*.82)));return "#"+[(n>>16)&255,(n>>8)&255,n&255].map(f).map(x=>x.toString(16).padStart(2,"0")).join("")}
+function ranked(list){return list.slice().sort((a,b)=>(b.b|0)-(a.b|0))}
+
+/* ---------- host ---------- */
+$("asHost").onclick=()=>{if(!room){$("connNote").textContent=t("noRoom");return}show("hostEdit")};
+$("qs").addEventListener("input",()=>{$("qs").dataset.edited=1});
+$("openLobby").onclick=async()=>{const res=parseQs($("qs").value);if(res.err){$("qErr").textContent=res.err;return}$("qErr").textContent="";QS=res.out;DUR=+$("dur").value;code=String(r(1000,9999));mode="host";hst={phase:"lobby",qi:-1};
+ try{await enterRoom(code);await rm.presence({role:"host",phase:"lobby",qi:-1,n:QS.length,ep:Date.now()})}catch(e){$("qErr").textContent=t("noRoom");mode=null;return}
+ $("codeBig").textContent=code;$("hCode").textContent=code;show("hostLobby");hostRender()};
+$("hostCancel").onclick=async()=>{clearInterval(hTimer);await leaveRoom();show("hostEdit")};
+$("startGame").onclick=()=>{show("hostGame");askQ(0)};
+function askQ(i){const q=QS[i];qStart=Date.now();net.setHost({phase:"q",qi:i,n:QS.length,q:{t:q.t,o:q.o},dur:DUR,ans:null});beep(523,.12);clearInterval(hTimer);hTimer=setInterval(hostTick,250);hostRender();if(mode==="solo")botsAsk(i)}
+function hostTick(){if(hst.phase!=="q")return;const left=DUR-(Date.now()-qStart)/1000;const ps=net.players();const all=ps.length&&ps.every(p=>p.presence.a&&p.presence.a.qi===hst.qi);if(left<=0||all)doReveal();else if(mode==="host")drawTimer($("hTimer"),left,DUR)}
+function doReveal(){clearInterval(hTimer);const q=QS[hst.qi];net.setHost({phase:"reveal",ans:q.a});beep(784,.2);hostRender();if(mode==="solo")botsReveal()}
+$("hNext").onclick=()=>{if(hst.phase==="q")return doReveal();if(hst.phase==="reveal"){if(hst.qi+1<QS.length)askQ(hst.qi+1);else hostEnd()}};
+function hostEnd(){clearInterval(hTimer);net.setHost({phase:"end"});if(mode==="host")showResults(net.players().map(p=>p.presence),null)}
+function drawTimer(el,left,dur){const f=Math.max(0,left/dur),C=2*Math.PI*28;el.innerHTML=`<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#ECE8FA" stroke-width="7"/><circle cx="32" cy="32" r="28" fill="none" stroke="${f>.3?"#5A2DFF":"#E53935"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-f)}"/></svg><b>${Math.ceil(Math.max(0,left))}</b>`}
+function hostRender(simOnly){if(mode==="solo")return;const ps=net.players();$("hostCount").textContent=ps.length+" "+t("players");
+ if(hst.phase==="lobby"){$("lobbyPlayers").innerHTML=ps.length?ps.map(p=>pill(p.presence)).join(""):`<span class="empty">${t("noPlayers")}</span>`;$("startGame").disabled=!ps.length;return}
+ if(hst.phase==="end")return;
+ const q=QS[hst.qi],rev=hst.phase==="reveal";$("hNum").textContent=`${t("qn")} ${hst.qi+1}/${QS.length}`;$("hQ").textContent=q.t;
+ const cnt=q.o.map((_,i)=>ps.filter(p=>p.presence.a&&p.presence.a.qi===hst.qi&&p.presence.a.c===i).length);
+ $("hAns").innerHTML=q.o.map((o,i)=>`<div class="ans a${i}${rev&&i!==q.a?" dim":""}${rev&&i===q.a?" ok":""}">${SHP[i]}<span>${esc(o)}</span>${rev?`<span class="cnt">${cnt[i]}</span>`:""}</div>`).join("");
+ const ans=ps.filter(p=>p.presence.a&&p.presence.a.qi===hst.qi).length;$("hAnswered").textContent=`${ans}/${ps.length} ${t("answered")}`;
+ if(rev)$("hTimer").innerHTML="";
+ $("hTowers").innerHTML=ranked(ps.map(p=>p.presence)).map(p=>towerHTML(p,false,Math.min(260,innerHeight*.3))).join("");
+ $("hNext").textContent=hst.phase==="q"?t("reveal"):hst.qi+1<QS.length?t("next"):t("finish")}
+function pill(pr){const c=COLS[pr.col|0]||COLS[0],n=String(pr.name||"?");return `<span class="pl"><span class="dot" style="background:${c}">${esc(n.slice(0,1).toUpperCase())}</span>${esc(n)}</span>`}
+
+/* ---------- player ---------- */
+$("cols").innerHTML=COLS.map((c,i)=>`<button type="button" data-col="${i}" aria-label="${i+1}" aria-pressed="${i===0}" style="background:${c}"></button>`).join("");
+$("cols").onclick=e=>{const b=e.target.closest("[data-col]");if(!b)return;myCol=+b.dataset.col;document.querySelectorAll("#cols button").forEach(x=>x.setAttribute("aria-pressed",x===b))};
+$("asPlayer").onclick=()=>{if(!room){$("connNote").textContent=t("noRoom");return}show("join")};
+$("joinForm").addEventListener("submit",async e=>{e.preventDefault();const c=$("jcode").value.replace(/\D/g,""),n=$("jname").value.trim().slice(0,16);if(c.length!==4){$("jErr").textContent=t("errCode");return}if(!n){$("jErr").textContent=t("errName");return}$("jErr").textContent="";code=c;myName=n;mode="player";resetP();
+ try{await enterRoom(code);await rm.presence({role:"player",name:myName,col:myCol,b:0,a:null,hit:null})}catch(e){$("jErr").textContent=t("noRoom");mode=null;return}
+ $("pCode").textContent=code;show("pGame");playerSync();setTimeout(()=>{if(mode==="player"&&!net.host())toast(t("errHost"))},6000)});
+$("jcode").addEventListener("input",e=>{e.target.value=e.target.value.replace(/\D/g,"").slice(0,4)});
+let P={};function resetP(){P={qi:-1,phase:"",ans:null,done:{},seenHits:{},pickFor:-1,blocks:0,pTimer:null,qRecv:0}}
+function myB(){const m=net.me();return m&&m.presence?m.presence.b|0:P.blocks}
+function setB(n){P.blocks=Math.max(0,n);net.setMe({b:P.blocks})}
+function playerSync(){const h=net.host(),me=net.me();if(!me)return;
+ net.peers().forEach(p=>{const hit=p.presence&&p.presence.hit;if(hit&&hit.to===me.peer&&!P.seenHits[hit.id]){P.seenHits[hit.id]=1;const k=hit.kind||"zap",who=p.presence.name||"?";
+  if(P.shield){P.shield=false;net.setMe({sh:false});toast(t("shielded"));beep(900,.2);return}
+  if(k==="zap"){setB(myB()-2);toast(who+" "+t("zapped"));beep(140,.4,"sawtooth")}
+  if(k==="ice"){P.ice=true;toast(who+" "+t("iced"));beep(1500,.2,"sine");if(P.phase==="q")applyDebuffs()}
+  if(k==="cloud"){P.cloud=true;toast(who+" "+t("clouded"));beep(300,.3,"sine");if(P.phase==="q")applyDebuffs()}}});
+ $("pTower").innerHTML=towerHTML(Object.assign({},me.presence,{b:P.blocks}),true,Math.min(300,innerHeight*.5));
+ {const tw=$("pTowers");if(tw)tw.innerHTML=allTowers()}
+ if(!h){if(P.phase!=="nohost"){P.phase="nohost";$("pMain").innerHTML=`<div class="info">${t("wait")}</div>`}return}
+ const hp=h.presence;$("pNum").textContent=hp.qi>=0?`${t("qn")} ${hp.qi+1}/${hp.n|0}`:"";
+ if(hp.phase==="lobby"){if(P.phase!=="lobby"){P.phase="lobby";$("pMain").innerHTML=`<div class="qcard"><div class="qt">${t("wait")}</div></div><div class="players">${net.players().map(p=>pill(p.presence)).join("")}</div>`}else{const pl=$("pMain").querySelector(".players");if(pl)pl.innerHTML=net.players().map(p=>pill(p.presence)).join("")}return}
+ if(hp.phase==="q"&&(P.qi!==hp.qi||P.phase!=="q")){P.qi=hp.qi;P.phase="q";P.ans=null;P.qRecv=Date.now();renderQ(hp);return}
+ if(hp.phase==="reveal"&&P.phase!=="reveal"){P.phase="reveal";clearInterval(P.pTimer);renderReveal(hp);return}
+ if(hp.phase==="end"&&P.phase!=="end"){P.phase="end";clearInterval(P.pTimer);showResults(net.players().map(p=>Object.assign({},p.presence,{me:p.isMe&&p.sameTab})),myName)}}
+function renderQ(hp){const q=hp.q||{t:"",o:[]};$("pMain").innerHTML=`<div class="qcard"><div class="qt" id="pQt"></div><div class="timer" id="pTimer"></div></div><div class="answers">${q.o.map((o,i)=>`<button class="ans a${i}" data-c="${i}">${SHP[i]}<span></span></button>`).join("")}</div><div class="info" id="pInfo"></div>`;
+ $("pQt").textContent=q.t;$("pMain").querySelectorAll(".ans").forEach((b,i)=>b.querySelector("span").textContent=q.o[i]);
+ applyDebuffs();const dur=hp.dur||30;clearInterval(P.pTimer);P.pTimer=setInterval(()=>{const left=dur-(Date.now()-P.qRecv)/1000;const el=$("pTimer");if(el)drawTimer(el,left,dur);if(left<=0)clearInterval(P.pTimer)},250)}
+$("pMain").addEventListener("click",e=>{const b=e.target.closest(".ans[data-c]");if(b&&P.phase==="q"&&P.ans==null){P.ans=+b.dataset.c;net.setMe({a:{qi:P.qi,c:P.ans,ms:Date.now()-P.qRecv}});$("pMain").querySelectorAll(".ans").forEach(x=>{x.disabled=true;if(x!==b)x.classList.add("dim");else x.classList.add("pick")});$("pInfo").textContent=t("sent");beep(600,.06);return}
+ const c=e.target.closest(".chest");if(c&&!c.disabled)return pickChest(+c.dataset.k);
+ const tg=e.target.closest("[data-target]");if(tg)return attack(tg.dataset.target,tg.dataset.kind||"pz")});
+function boardHTML(){return `<div class="towers" id="pTowers">${allTowers()}</div><div class="ground"></div>`}
+function allTowers(){return ranked(net.players().map(p=>Object.assign({},p.presence,{me:p.isMe&&p.sameTab,b:p.isMe&&p.sameTab?P.blocks:p.presence.b}))).map(p=>towerHTML(p,p.me,170)).join("")}
+function renderReveal(hp){const q=hp.q||{o:[]};const mine=P.ans,ok=mine!=null&&mine===hp.ans;
+ let html=`<div class="answers">${q.o.map((o,i)=>`<div class="ans a${i}${i!==hp.ans?" dim":" ok"}${i===mine?" pick":""}">${SHP[i]}<span>${esc(o)}</span></div>`).join("")}</div>`;
+ if(P.done[P.qi]){$("pMain").innerHTML=html+`<div class="info">${t("waitNext")}</div>`+boardHTML();return}
+ P.done[P.qi]=1;
+ if((P.qi+1)%3===0){const mb=myB(),oth=Math.max(0,...net.players().filter(p=>!(p.isMe&&p.sameTab)).map(p=>p.presence.b|0));if(mb>0&&mb>oth){setB(mb-1);toast(t("wind"))}}
+ if(!ok)P.streak=0;
+ if(mine==null){$("pMain").innerHTML=`<div class="fbig bad">${t("late")}</div>`+html+boardHTML();return}
+ if(!ok){setB(myB()-1);beep(170,.35,"sawtooth");$("pMain").innerHTML=`<div class="fbig bad">${t("wrong")}</div><div class="info">${t("wrongS")}</div>`+html+boardHTML();return}
+ {P.streak=(P.streak|0)+1;let bonus=0;if(P.streak%3===0){bonus+=3;toast(t("streak3"))}
+  const corr=net.players().filter(p=>p.presence.a&&p.presence.a.qi===P.qi&&p.presence.a.c===hp.ans).map(p=>({me:p.isMe&&p.sameTab,ms:p.presence.a.ms==null?1e9:p.presence.a.ms}));
+  if(corr.length>1){const mn=Math.min(...corr.map(c=>c.ms)),f=corr.filter(c=>c.ms===mn);if(f.length===1&&f[0].me){bonus+=1;toast(t("fast"))}}
+  if(bonus)setB(myB()+bonus)}
+ beep(660,.1);setTimeout(()=>beep(990,.18),100);P.prizes=rollPrizes();P.pickFor=P.qi;
+ $("pMain").innerHTML=`<div class="fbig good">${t("right")}</div><div class="info">${t("pick")}</div><div class="chests">${[0,1,2].map(k=>`<button class="chest" data-k="${k}" aria-label="${k+1}">${CHEST}<span class="prize"></span></button>`).join("")}</div><div id="zapBox"></div>`+boardHTML()}
+function rollPrizes(){const pool=[];const add=(k,w)=>{for(let i=0;i<w;i++)pool.push(k)};add("p1",30);add("p2",20);add("p3",8);add("px2",6);add("pz",12);add("ice",10);add("cloud",8);add("shield",6);return [0,1,2].map(()=>pool[r(0,pool.length-1)])}
+function pickChest(k){const btns=$("pMain").querySelectorAll(".chest");btns.forEach((b,i)=>{b.disabled=true;b.classList.add("open");b.querySelector(".prize").textContent=t(P.prizes[i]);if(i===k)b.classList.add("mine");else b.style.opacity=.55});
+ const pr=P.prizes[k],b0=myB();beep(880,.1);setTimeout(()=>beep(1175,.14),110);
+ if(pr==="p1")setB(b0+1);if(pr==="p2")setB(b0+2);if(pr==="p3")setB(b0+3);if(pr==="px2")setB(b0+Math.max(1,Math.min(5,b0)));
+ if(pr==="shield"){P.shield=true;net.setMe({sh:true});toast(t("shieldOn"))}
+ if(pr==="pz"||pr==="ice"||pr==="cloud"){const others=net.players().filter(p=>!(p.isMe&&p.sameTab));if(!others.length){setB(b0+2);toast(t("noTarget"))}else $("zapBox").innerHTML=`<div class="info">${t(pr==="pz"?"pzS":pr==="ice"?"iceS":"cloudS")}</div><div class="targets">${others.map(p=>`<button data-target="${esc(p.peer)}" data-kind="${pr}">${esc(p.presence.name||"?")} · ${p.presence.b|0}${p.presence.sh?" · "+t("shield"):""}</button>`).join("")}</div>`}}
+function attack(peer,kind){const tgt=net.players().find(p=>p.peer===peer);if(!tgt)return;const k=kind==="pz"?"zap":kind;
+ if(k==="zap"&&!tgt.presence.sh){setB(myB()+Math.min(2,tgt.presence.b|0))}
+ net.setMe({hit:{to:peer,kind:k,n:2,id:Date.now()+"-"+r(1,1e6)}});if(mode==="solo")botHit(peer,k);
+ $("zapBox").innerHTML=`<div class="info">${esc(tgt.presence.name||"?")}: ${t(k==="zap"?"pz":k)} ${t("sent2")}</div>`;beep(k==="ice"?1500:140,.3,"square")}
+function applyDebuffs(){const box=$("pMain").querySelector(".answers");if(!box)return;
+ if(P.ice){P.ice=false;box.classList.add("iced");box.querySelectorAll(".ans").forEach(b=>b.disabled=true);setTimeout(()=>{box.classList.remove("iced");if(P.ans==null&&P.phase==="q")box.querySelectorAll(".ans").forEach(b=>b.disabled=false)},5000)}
+ if(P.cloud){P.cloud=false;box.classList.add("fog");setTimeout(()=>box.classList.remove("fog"),6000)}}
+$("pLeave").onclick=async()=>{clearInterval(P.pTimer);clearInterval(hTimer);await leaveRoom();show("home")};
+
+/* ---------- solo simulation ---------- */
+$("asSolo").onclick=()=>{const res=parseQs($("qs").value);QS=res.out||parseQs(SAMPLE[lang]).out;DUR=20;mode="solo";code="";resetP();
+ sim.host={role:"host",phase:"lobby",qi:-1,n:QS.length};sim.me={role:"player",name:lang==="uz"?"Men":"Я",col:myCol,b:0,a:null,hit:null};
+ sim.bots=[0,1,2].map(i=>({peer:"bot"+i,p:{role:"player",name:t("bot")+" "+(i+1),col:(i+2)%COLS.length,b:0,a:null,hit:null},tm:null}));hst={phase:"lobby",qi:-1};
+ $("pCode").textContent=t("solo").split(" (")[0];show("pGame");changed();setTimeout(()=>askQ(0),1800)};
+function botsAsk(i){sim.bots.forEach(b=>{clearTimeout(b.tm);b.tm=setTimeout(()=>{const ok=Math.random()<.65,q=QS[i];const c=ok?q.a:shuf(q.o.map((_,k)=>k).filter(k=>k!==q.a))[0];b.p=Object.assign({},b.p,{a:{qi:i,c}});changed()},r(2500,DUR*700))})}
+function botsReveal(){sim.bots.forEach(b=>{clearTimeout(b.tm);const a=b.p.a;if(!a||a.qi!==hst.qi)return;let n=b.p.b|0;if(a.c===QS[hst.qi].a){const roll=Math.random();if(roll<.2){const k=roll<.1?"zap":roll<.15?"ice":"cloud";b.p=Object.assign({},b.p,{hit:{to:"me",kind:k,n:2,id:"b"+Date.now()+b.peer}});if(k==="zap"&&!P.shield)n+=Math.min(2,P.blocks)}else n+=roll<.55?1:roll<.8?2:3}else n=Math.max(0,n-1);b.p=Object.assign({},b.p,{b:n})});changed();
+ clearTimeout(botsReveal.t);botsReveal.t=setTimeout(()=>{if(mode!=="solo")return;if(hst.qi+1<QS.length)askQ(hst.qi+1);else hostEnd()},6500)}
+function botHit(peer,k){const b=sim.bots.find(x=>x.peer===peer);if(!b)return;if(b.p.sh){b.p=Object.assign({},b.p,{sh:false});changed();return}if(k==="zap"){b.p=Object.assign({},b.p,{b:Math.max(0,(b.p.b|0)-2)});changed()}}
+
+/* ---------- results ---------- */
+function showResults(list,me){const L=ranked(list);const pod=[L[1],L[0],L[2]],hs=[110,150,80],cl=["#B0BEC5","#FFC531","#D7894A"];
+ $("podium").innerHTML=pod.map((p,i)=>p?`<div class="pod"><div class="who">${esc(p.name||"?")}</div><div class="blk" style="height:${hs[i]}px;background:${cl[i]}">${[2,1,3][i]}</div></div>`:"<div></div>").join("");
+ $("resList").innerHTML=L.map((p,i)=>`<div class="row ${p.me?"me":""}"><span>${i+1}</span><span>${esc(p.name||"?")}</span><span>${p.b|0} ${t("bricks")}</span></div>`).join("");
+ show("results");[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,i===3?.4:.15),i*160))}
+$("resHome").onclick=async()=>{clearInterval(hTimer);await leaveRoom();show("home")};
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show(b.dataset.back));
+$("langBtn").onclick=()=>{lang=lang==="uz"?"ru":"uz";try{localStorage.setItem("kmj-lang",lang)}catch(e){}applyLang()};
+addEventListener("resize",()=>changed());
+applyLang();show("home");
+(async()=>{try{room=window.claude&&window.claude.use?await window.claude.use("room"):null}catch(e){room=null}applyLang()})();
+}
+</script>
+
+</html>
