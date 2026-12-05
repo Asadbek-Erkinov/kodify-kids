@@ -4,6 +4,7 @@
 
 - `index.html` — bosh sahifa: 3D aylanadigan orol, o'yinlar bo'limi, "G'oyalar" (mashhur o'yinlardan ilhom), ota-onalar, narxlar
 - `games/oyin/` — Kodify oroli: 3D yugurish va ko'prik qurish, 4 fasl, 20 bosqich
+- `games/shahar/` — Bilim shahri: Brookhaven uslubidagi ochiq 3D shahar (do'kon, kafe, maktab, pochta, avtosalon, o'z uying), do'stlar bilan online
 - `games/duel/` — Sehrli duel: 3D sehrgarlar jangi, bot bilan yoki do'st bilan online (4 xonali kod)
 - `games/bog/` — Bilim bog'i: to'g'ri javob suv beradi, ekin o'stirish, mutatsiyalar, uy hayvonlari
 - `games/obby/` — Lava obby: lava ko'tariladi, to'g'ri plitaga sakrab cho'qqiga chiqish
