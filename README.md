@@ -1,15 +1,25 @@
 # Kodify Kids
 
-6–10 yoshli bolalar uchun matematika va ingliz tilini o'yin orqali o'rgatadigan sayt.
+6–12 yoshli bolalar uchun matematika va ingliz tilini o'yin orqali o'rgatadigan sayt.
 
-- `index.html` — bosh sahifa: 3D aylanadigan orol, o'yinlar bo'limi, ota-onalar, narxlar
+- `index.html` — bosh sahifa: 3D aylanadigan orol, o'yinlar bo'limi, "G'oyalar" (mashhur o'yinlardan ilhom), ota-onalar, narxlar
 - `games/oyin/` — Kodify oroli: 3D yugurish va ko'prik qurish, 4 fasl, 20 bosqich
-- `games/poyga/` — Sinf poygasi
-- `games/minora/` — Minora jangi
+- `games/duel/` — Sehrli duel: 3D sehrgarlar jangi, bot bilan yoki do'st bilan online (4 xonali kod)
+- `games/bog/` — Bilim bog'i: to'g'ri javob suv beradi, ekin o'stirish, mutatsiyalar, uy hayvonlari
+- `games/obby/` — Lava obby: lava ko'tariladi, to'g'ri plitaga sakrab cho'qqiga chiqish
+- `games/qala/` — Qal'a himoyasi: tanga yig'ib minoralar qurish, 10 to'lqin
+- `games/poyga/` — Sinf poygasi (ustoz + o'quvchilar, online)
+- `games/minora/` — Minora jangi (ustoz + o'quvchilar, online)
+- `games/shared/savol.js` — umumiy savol generatori: 3 yosh guruhi (6–7, 8–10, 11–12), matematika, ingliz tili, mantiq
+- `games/shared/kroom.js` — online ulanish: PeerJS (WebRTC) orqali qurilmalarni to'g'ridan-to'g'ri ulaydi. Xona ochgan qurilma "hub" bo'ladi, qolganlar 4 xonali kod bilan kiradi. Har 2.5 soniyada "tirikman" signali yuboriladi.
 
 Statik sayt, build kerak emas: Vercel'da Framework Preset = "Other".
 
-3D qahramonlar: Kenney Mini Characters (CC0, kenney.nl). 3D kutubxona: three.js r128 (MIT).
+3D qahramonlar: Kenney Mini Characters (CC0, kenney.nl). 3D kutubxona: three.js r128 (MIT). Online ulanish: PeerJS 1.5.4 (MIT) va uning bepul signal serveri.
+
+## Online o'yinlar haqida
+
+Hozir server yo'q: qurilmalar PeerJS'ning bepul ochiq serveri orqali bir-birini topadi, keyin ma'lumot to'g'ridan-to'g'ri yuboriladi. Ba'zi mobil tarmoqlarda (qattiq NAT) ulanish ishlamasligi mumkin. Ko'p foydalanuvchi bo'lganda o'z signal serverini (`peer` npm paketi) va TURN serverini qo'yish tavsiya etiladi; `window.KROOM_PEER` orqali boshqa server manzilini berish mumkin.
 
 ## Joylash
 

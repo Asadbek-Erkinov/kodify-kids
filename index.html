@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Kodify Kids</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Kodify Kids: 6–10 yoshli bolalar uchun matematika va ingliz tilini o'rgatadigan 3D o'yinlar.">
+<meta name="description" content="Kodify Kids: 6–12 yoshli bolalar uchun matematika va ingliz tilini o'rgatadigan 3D va online o'yinlar.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -71,6 +71,19 @@ nav .wrap{display:flex;align-items:center;gap:18px;min-height:64px;flex-wrap:wra
 .game.soon .thumb{display:grid;place-items:center;background:linear-gradient(#1B1450,#4A2BD0)}
 .game.soon .btn{background:#CFC8EE;box-shadow:none;cursor:default}
 .note{font-size:13px;color:var(--mut);font-weight:700;margin-top:16px}
+.ideas{background:linear-gradient(180deg,#F7F4FF,#FFFFFF)}
+.ilegend{display:flex;gap:8px;flex-wrap:wrap}
+.ideas-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.idea{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.idea.ready{border-color:#CBBEFF;box-shadow:0 6px 0 #E6E0FA}
+.idea .from{margin:0;font-size:13px;font-weight:800;color:#C2410C}
+.idea h3{font-size:24px;color:var(--deep)}
+.idea p{margin:0;color:var(--mut);font-weight:700}
+.idea .foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px}
+.st{display:inline-flex;align-items:center;font-size:13px;font-weight:800;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:#DDF7E3;color:#0F6B2E}.st.soon{background:#FFF1D6;color:#8A5300}
+.tagl{font-size:13px;font-weight:800;color:var(--deep);background:var(--soft);border-radius:999px;padding:3px 10px}
+
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .step{background:var(--soft);border-radius:26px;padding:22px;display:flex;flex-direction:column;gap:10px}
 .step .num{width:44px;height:44px;border-radius:14px;background:var(--brand);color:#fff;display:grid;place-items:center;font:800 24px 'Baloo 2',sans-serif}
@@ -121,25 +134,51 @@ footer b{color:#fff}
 
 <nav><div class="wrap">
   <a class="logo" href="#top"><span class="kb"><svg width="28" height="28" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em></a>
-  <div class="links"><a href="#games">O'yinlar</a><a href="#how">Qanday ishlaydi</a><a href="#parents">Ota-onalar</a><a href="#prices">Narxlar</a></div>
+  <div class="links"><a href="#games">O'yinlar</a><a href="#ideas">G'oyalar</a><a href="#how">Qanday ishlaydi</a><a href="#parents">Ota-onalar</a><a href="#prices">Narxlar</a></div>
   <a class="btn org sm" href="#games">O'ynash</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <div class="copy">
     <h1>O'ynab o'rganamiz: <b>matematika</b> va <b>ingliz tili</b></h1>
-    <p>6–10 yoshli bolalar uchun 3D o'yinlar. To'g'ri javob qahramonni oldinga olib boradi, xato bo'lsa, yana urinib ko'ramiz. O'zbek va rus tillarida.</p>
+    <p>6–12 yoshli bolalar uchun 3D o'yinlar: yakka, do'st bilan online yoki butun sinf bilan. To'g'ri javob qahramonni oldinga olib boradi, xato bo'lsa, yana urinib ko'ramiz.</p>
     <div class="cta"><a class="btn org" href="#games">O'yinlarni ko'rish</a><a class="btn wht" href="#parents">Ota-onalar uchun</a></div>
-    <div class="facts"><span><b>4</b>fasl</span><span><b>20</b>bosqich</span><span><b>3</b>o'yin</span><span><b>2</b>til</span></div>
+    <div class="facts"><span><b>4</b>fasl</span><span><b>20</b>bosqich</span><span><b>7</b>o'yin</span><span><b>2</b>til</span></div>
   </div>
   <div class="stage" id="stage"><canvas id="cv" aria-label="Kodify oroli: aylantirsa bo'ladigan 3D sahna"></canvas><span class="hint">Orolni barmoq bilan aylantiring, kubiklarni bosing</span></div>
 </div></header>
 
 <section class="band" id="games"><div class="wrap">
   <div class="sec-h"><div><h2>O'yinlar</h2><p>Bitta bosishda ochiladi, yuklab olish shart emas. Har bir o'yin bolani savol orqali oldinga yetaklaydi.</p></div>
-  <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div></div>
+  <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="online" aria-pressed="false">Online</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div></div>
   <div class="games" id="gameGrid"></div>
-  <p class="note">Sinf rejimi (ustoz lobby ochadi, o'quvchilar kod bilan kiradi) server ulangach to'liq ishlaydi; hozir botlar bilan mashq rejimi ochiq.</p>
+  <p class="note">Online o'yinlarda bir kishi xona ochadi, boshqalar 4 xonali kod bilan kiradi; qurilmalar internet orqali to'g'ridan-to'g'ri ulanadi. Ba'zi mobil tarmoqlarda ulanish ishlamasligi mumkin, unda Wi‑Fi'dan foydalaning. Yangi o'yinlar hozircha o'zbek tilida.</p>
+</div></section>
+
+<section class="band ideas" id="ideas"><div class="wrap">
+  <div class="sec-h"><div><h2>Bolalar sevgan o'yinlardan g'oyalar</h2><p>Roblox va boshqa mashhur o'yinlardagi eng qiziq mexanikalarni olib, har birini o'qishga aylantirdik. Tayyorlarini hozir o'ynash mumkin, qolganlari navbatda.</p></div>
+  <div class="ilegend"><span class="st ok">Tayyor · 7</span><span class="st soon">Tez orada · 11</span></div></div>
+  <div class="ideas-grid">
+   <article class="idea ready"><p class="from">Ilhom: Grow a Garden, Adopt Me</p><h3>Bilim bog'i</h3><p>Har to'g'ri javob bir tomchi suv: ekin o'sadi, hosilni sotasan, tuxumdan uy hayvoni chiqadi.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/bog/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Tower of Hell, Escape Tsunami For Brainrots</p><h3>Lava obby</h3><p>Lava ko'tariladi: to'g'ri javob yozilgan plitaga sakra, xato plita sinadi.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/obby/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Tower Defense Simulator, Plants vs Brainrots</p><h3>Qal'a himoyasi</h3><p>Savollardan tanga yig', minoralar qur va 10 to'lqin maxluqni to'xtat.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/qala/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Blox Fruits, Jujutsu Shenanigans, Prodigy</p><h3>Sehrli duel</h3><p>Jang o'rniga bilim bellashuvi: tez va to'g'ri javob sehrni kuchaytiradi. Bot bilan yoki do'st bilan online.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/duel/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Kahoot, Blooket</p><h3>Sinf poygasi</h3><p>Ustoz savol yozadi, butun sinf o'z telefonidan kirib uch yo'lakda poyga qiladi.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/poyga/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Gimkit, Steal a Brainrot</p><h3>Minora jangi</h3><p>To'g'ri javob sandiq ochadi: g'isht, chaqmoq, muzlatish va qalqon bilan eng baland minorani qur.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/minora/index.html">O'ynash</a></div></article>
+   <article class="idea ready"><p class="from">Ilhom: Subway Surfers, yugurish obbylari</p><h3>Kodify oroli</h3><p>3D yugurish va ko'prik qurish: 4 fasl, 20 bosqich, Boss bosqichlari.</p><div class="foot"><span class="st ok">Tayyor</span><a class="btn pur sm" href="games/oyin/index.html">O'ynash</a></div></article>
+   <article class="idea"><p class="from">Ilhom: Brookhaven RP</p><h3>Bilim shahri</h3><p>Ochiq shahar: do'konda narxlarni qo'shib to'laysan, kafeda inglizcha buyurtma berasan, uyingni bezaysan.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Online · rol o'yini</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Fish It!, Fisch</p><h3>Baliq ovi</h3><p>Qarmoq tashla: to'g'ri javob kattaroq va noyob baliq beradi, kolleksiyani to'ldir.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · kolleksiya</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Doors</p><h3>Sirli eshiklar</h3><p>Har eshik ortida topishmoq, to'g'ri javob kalit beradi. Qo'rqinchli emas: sirli va kulgili.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · mantiq</span></div></article>
+   <article class="idea"><p class="from">Ilhom: 99 Nights in the Forest</p><h3>Bilim o'rmoni</h3><p>Jamoa bo'lib tunni o'tkazamiz: har to'g'ri javob gulxanga bir bog' o'tin qo'shadi.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Online · jamoa</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Among Us, Murder Mystery 2</p><h3>Kim yolg'onchi?</h3><p>11–12 yosh uchun: guvohlar gapini solishtirib, kim noto'g'ri gapirayotganini mantiq bilan top.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Sinf bilan · mantiq</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Work at a Pizza Place</p><h3>Pitsa oshxonasi</h3><p>Buyurtma bo'yicha pitsa yasa: 1/2 pishloq, 3/4 qo'ziqorin. Kasrlar va hisob-kitob.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · kasrlar</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Dress to Impress</p><h3>Kiyim ko'rgazmasi</h3><p>Inglizcha topshiriq bo'yicha kiyintir: rang va kiyim nomlari, keyin hamma ovoz beradi.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Online · ingliz tili</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Natural Disaster Survival</p><h3>Tabiat sinovi</h3><p>Zilzila, sel, bo'ron: to'g'ri javob bergan qahramon xavfsiz joyga yuguradi.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · tabiat</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Minecraft</p><h3>Blok quruvchi</h3><p>Har to'g'ri javob blok beradi; perimetr va yuzani hisoblab uy qur.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · geometriya</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Escape room o'yinlari</p><h3>Qochish xonasi</h3><p>Jumboqlar zanjiri: kod, shifr va mantiq bilan jamoa bo'lib xonadan chiqib ket.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Sinf bilan · jamoa</span></div></article>
+   <article class="idea"><p class="from">Ilhom: Kodify g'oyasi</p><h3>Kosmik sayohat</h3><p>Raketani to'g'ri javoblar bilan yoqilg'ilab, sayyoradan sayyoraga uchamiz.</p><div class="foot"><span class="st soon">Tez orada</span><span class="tagl">Yakka · kosmos</span></div></article>
+  </div>
+  <p class="note">O'yin nomlari faqat ilhom manbasini ko'rsatish uchun keltirilgan; Kodify Kids ular bilan bog'liq emas.</p>
 </div></section>
 
 <section class="band" id="how" style="background:var(--soft)"><div class="wrap">
@@ -204,14 +243,17 @@ footer b{color:#fff}
 {
 /* ---------- games shelf ---------- */
 const GAMES=[
- {id:"oyin",t:"Kodify oroli",d:"3D yugurish va ko'prik qurish. 4 fasl, 20 bosqich, Boss bosqichlari, do'kon va o'zbekcha qahramonlar.",tags:["Yakka","Matematika","Ingliz tili","6–10 yosh"],f:"solo",img:"thumbs/oyin.png",href:"games/oyin/index.html",badge:"Asosiy o'yin"},
- {id:"poyga",t:"Sinf poygasi",d:"Ustoz savol yozadi, o'quvchilar uch yo'lakda poyga qiladi. To'g'ri javob tezlashtiradi, xato sekinlashtiradi.",tags:["Sinf bilan","Botlar bilan mashq","Har qanday fan"],f:"class",img:"thumbs/poyga.png",href:"games/poyga/index.html",badge:"Ustozlar uchun"},
- {id:"minora",t:"Minora jangi",d:"Uzun savollar, 4 tagacha variant. To'g'ri javob uchun sandiq: g'isht, chaqmoq, muzlatish va qalqon.",tags:["Sinf bilan","IT savollari","8–10 yosh"],f:"class",img:"thumbs/minora.png",href:"games/minora/index.html",badge:"Yangi"},
- {id:"kosmos",t:"Kosmik sayohat",d:"Raketani to'g'ri javoblar bilan yoqilg'ilab, sayyoradan sayyoraga uchamiz.",tags:["Yakka","Tez orada"],f:"solo",soon:true}];
+ {id:"oyin",t:"Kodify oroli",d:"3D yugurish va ko'prik qurish. 4 fasl, 20 bosqich, Boss bosqichlari, do'kon va o'zbekcha qahramonlar.",tags:["Yakka","Matematika","Ingliz tili","6–10 yosh"],f:["solo"],img:"thumbs/oyin.png",href:"games/oyin/index.html",badge:"Asosiy o'yin"},
+ {id:"duel",t:"Sehrli duel",d:"Ikki sehrgar bellashadi: tez va to'g'ri javob sehrni kuchaytiradi. Bot bilan yoki do'st bilan online, 4 xonali kod orqali.",tags:["Online 1×1","Bot bilan","3D","6–12 yosh"],f:["solo","online"],img:"thumbs/duel.jpg",href:"games/duel/index.html",badge:"Yangi · Online"},
+ {id:"bog",t:"Bilim bog'i",d:"Har to'g'ri javob bir tomchi suv beradi. Urug' ek, hosil yig', oltin va kamalak hosil, tuxumdan uy hayvonlari chiqar.",tags:["Yakka","Matematika","Ingliz tili","6–12 yosh"],f:["solo"],img:"thumbs/bog.jpg",href:"games/bog/index.html",badge:"Yangi"},
+ {id:"obby",t:"Lava obby",d:"Lava ko'tarilmoqda! To'g'ri javob yozilgan plitaga sakrab cho'qqiga chiq. Xato plita sinadi, nazorat nuqtasidan davom etasan.",tags:["Yakka","3D","Tezlik","6–12 yosh"],f:["solo"],img:"thumbs/obby.jpg",href:"games/obby/index.html",badge:"Yangi"},
+ {id:"qala",t:"Qal'a himoyasi",d:"Savollarga javob berib tanga yig', kamonchi, to'p va muz minoralarini qur, 10 to'lqin maxluqdan qal'ani saqla.",tags:["Yakka","Strategiya","Matematika","6–12 yosh"],f:["solo"],img:"thumbs/qala.jpg",href:"games/qala/index.html",badge:"Yangi"},
+ {id:"poyga",t:"Sinf poygasi",d:"Ustoz savol yozadi, o'quvchilar o'z telefonidan kod bilan kirib uch yo'lakda poyga qiladi. To'g'ri javob tezlashtiradi.",tags:["Sinf bilan","Online","Botlar bilan mashq","Har qanday fan"],f:["class","online"],img:"thumbs/poyga.png",href:"games/poyga/index.html",badge:"Ustozlar uchun"},
+ {id:"minora",t:"Minora jangi",d:"Uzun savollar, 4 tagacha variant. To'g'ri javob uchun sandiq: g'isht, chaqmoq, muzlatish va qalqon.",tags:["Sinf bilan","Online","IT savollari","8–12 yosh"],f:["class","online"],img:"thumbs/minora.png",href:"games/minora/index.html",badge:"Ustozlar uchun"}];
 const grid=document.getElementById("gameGrid");
-function renderGames(f){grid.innerHTML=GAMES.filter(g=>f==="all"||g.f===f).map(g=>g.soon?`<article class="game soon"><div class="thumb"><svg width="120" height="120" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 6 9 15 7 24H17c-2-9 0-18 7-24z" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#5A2DFF"/><path d="M17 28l-6 7 7-1zM31 28l6 7-7-1z" fill="#FF6A1A"/><path d="M20 30h8l-4 12z" fill="#FFC531"/></svg></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><span class="btn sm">Tez orada</span></div></article>`:`<article class="game"><div class="thumb" style="background-image:url('${g.img}')"><span class="badge">${g.badge}</span></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><a class="btn pur sm" href="${g.href}">O'ynash</a></div></article>`).join("")}
+function renderGames(f){grid.innerHTML=GAMES.filter(g=>f==="all"||g.f.includes(f)).map(g=>g.soon?`<article class="game soon"><div class="thumb"><svg width="120" height="120" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 6 9 15 7 24H17c-2-9 0-18 7-24z" fill="#fff"/><circle cx="24" cy="18" r="4" fill="#5A2DFF"/><path d="M17 28l-6 7 7-1zM31 28l6 7-7-1z" fill="#FF6A1A"/><path d="M20 30h8l-4 12z" fill="#FFC531"/></svg></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><span class="btn sm">Tez orada</span></div></article>`:`<article class="game"><div class="thumb" style="background-image:url('${g.img}')"><span class="badge">${g.badge}</span></div><div class="body"><h3>${g.t}</h3><p>${g.d}</p><div class="tags">${g.tags.map(x=>`<span>${x}</span>`).join("")}</div><a class="btn pur sm" href="${g.href}">O'ynash</a></div></article>`).join("")}
 renderGames("all");
-document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGames(b.dataset.f)});
+document.querySelectorAll("#games .chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#games .chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderGames(b.dataset.f)});
 
 /* ---------- 3D island ---------- */
 const stage=document.getElementById("stage"),cv=document.getElementById("cv");
