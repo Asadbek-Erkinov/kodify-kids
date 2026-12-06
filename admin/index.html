@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Boshqaruv paneli · Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--line:#E6E0FA;--red:#D92D20;--grn:#16A34A;--amb:#B45309;--bg:#F6F4FF}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 'Nunito',system-ui,sans-serif}
+h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0;color:var(--deep)}
+button,input,select,textarea{font:inherit;color:inherit}
+nav{background:var(--brand);color:#fff;position:sticky;top:0;z-index:5}
+nav .w{display:flex;align-items:center;gap:14px;min-height:62px}
+.w{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left))}
+.logo{display:flex;align-items:center;gap:10px;font:800 22px/1 'Baloo 2',sans-serif;text-decoration:none;color:#fff;margin-right:auto}
+.logo em{font-style:normal;color:var(--yel)}
+.logo small{font:700 14px 'Nunito',system-ui,sans-serif;opacity:.8;margin-left:6px}
+.kb{width:38px;height:38px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:11px 16px;font:800 16px/1 'Nunito',system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.org{background:var(--org);color:#fff;box-shadow:0 4px 0 #A93C05}
+.btn.pur{background:var(--brand);color:#fff;box-shadow:0 4px 0 var(--deep)}
+.btn.wht{background:#fff;color:var(--deep);box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.btn.gh{background:var(--soft);color:var(--deep)}
+.btn.red{background:#FDECEA;color:var(--red)}
+.btn.grn{background:#E8F7EE;color:var(--grn)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.btn[disabled]{opacity:.55;cursor:wait}
+.btn.sm{padding:8px 12px;font-size:14px;border-radius:11px}
+main{padding:22px 0 60px}
+.view{display:none}.view.on{display:block}
+.card{background:#fff;border-radius:22px;padding:20px;box-shadow:0 2px 0 var(--line),0 12px 30px rgba(34,16,110,.06)}
+.center{max-width:460px;margin:40px auto}
+label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px;color:var(--deep)}
+.in{width:100%;border:2px solid var(--line);border-radius:13px;padding:11px 12px;background:#fff;outline:0}
+.in:focus{border-color:var(--brand)}
+.row{display:grid;gap:12px}
+@media(min-width:720px){.row.c2{grid-template-columns:1fr 1fr}.row.c3{grid-template-columns:1fr 1fr 1fr}.row.c4{grid-template-columns:repeat(4,1fr)}}
+.ph{display:flex;align-items:center;border:2px solid var(--line);border-radius:13px;background:#fff}
+.ph:focus-within{border-color:var(--brand)}
+.ph span{padding-left:12px;font-weight:800;color:var(--mut)}
+.ph input{border:0;outline:0;padding:11px 10px;width:100%;background:transparent}
+.err{color:var(--red);font-weight:800;margin-top:12px;min-height:1em}
+.steps{counter-reset:s;padding:0;margin:14px 0 0;list-style:none}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font:800 16px/30px 'Baloo 2',system-ui,sans-serif;text-align:center}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;font-weight:800;color:var(--deep)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
+@media(min-width:720px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 0 var(--line);cursor:pointer;border:2px solid transparent}
+.stat.on{border-color:var(--brand)}
+.stat b{display:block;font:800 32px/1 'Baloo 2',system-ui,sans-serif;color:var(--deep)}
+.stat span{font-weight:800;color:var(--mut);font-size:13px}
+.stat.t-a b{color:var(--grn)}.stat.t-w b{color:var(--amb)}.stat.t-x b{color:var(--red)}.stat.t-k b{color:var(--mut)}
+.grid{display:grid;gap:18px}
+@media(min-width:980px){.grid{grid-template-columns:360px 1fr;align-items:start}}
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.hd h2{font-size:24px;margin-right:auto}
+.months{display:flex;gap:6px;flex-wrap:wrap}
+.months button{border:2px solid var(--line);background:#fff;border-radius:11px;padding:8px 11px;font-weight:800;cursor:pointer}
+.months button.on{border-color:var(--brand);background:var(--soft);color:var(--brand)}
+.search{flex:1 1 220px}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);padding:8px 10px;border-bottom:2px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr.u{cursor:pointer}tr.u:hover td{background:#FBFAFF}
+.nm b{display:block;font-weight:800}.nm small{color:var(--mut);font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
+.b-active{background:#E8F7EE;color:var(--grn)}.b-soon{background:#FEF3C7;color:var(--amb)}.b-expired{background:#FDECEA;color:var(--red)}.b-blocked{background:#ECEAF3;color:var(--mut)}
+.mut{color:var(--mut);font-weight:700;font-size:13px}
+.empty{padding:30px 10px;text-align:center;color:var(--mut);font-weight:800}
+@media(max-width:719px){thead{display:none}table,tbody,tr,td{display:block}tr.u{border:2px solid var(--line);border-radius:16px;margin-bottom:10px;padding:6px 4px;background:#fff}td{border:0;padding:5px 10px}td[data-l]::before{content:attr(data-l)": ";color:var(--mut);font-weight:800;font-size:12px}}
+.modal{position:fixed;inset:0;background:rgba(29,20,66,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex}
+.modal .card{width:100%;max-width:520px;max-height:92vh;overflow:auto}
+.cred{background:var(--soft);border-radius:16px;padding:14px 16px;margin:12px 0;font-weight:800;white-space:pre-wrap;word-break:break-word}
+.big{font:800 26px 'Baloo 2',system-ui,sans-serif;color:var(--brand);letter-spacing:.03em}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;display:none;z-index:30}
+.toast.on{display:block}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:8px}
+</style>
+</head>
+<body>
+<nav><div class="w">
+  <a class="logo" href="/"><span class="kb"><svg width="26" height="26" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em><small>boshqaruv</small></a>
+  <button class="btn wht sm" id="bOut" hidden>Chiqish</button>
+</div></nav>
+
+<main class="w">
+  <!-- loading -->
+  <section class="view on" id="vLoad"><p class="mut" style="text-align:center;margin-top:60px">Yuklanmoqda…</p></section>
+
+  <!-- not configured -->
+  <section class="view" id="vSetup"><div class="card center" style="max-width:640px">
+    <h2>Tizimni ulash</h2>
+    <p class="mut">Login tizimi tayyor, faqat ma'lumotlar bazasi va admin parolini Vercel'da ulash qoldi. Ulanmaguncha barcha o'yinlar avvalgidek ochiq turadi.</p>
+    <ol class="steps">
+      <li><b>Bazani qo'shing.</b> Vercel → <b>kodify-kids</b> loyihasi → <b>Storage</b> → <b>Create Database</b> → <b>Upstash for Redis</b> (bepul tarif) → loyihaga ulang. Bu <code>KV_REST_API_URL</code> va <code>KV_REST_API_TOKEN</code> o'zgaruvchilarini avtomatik qo'shadi.</li>
+      <li><b>Admin parolini qo'ying.</b> Settings → <b>Environment Variables</b> → nomi <code>ADMIN_PASSWORD</code>, qiymati: o'zingiz o'ylab topgan kuchli parol (kamida 12 belgi). Uni hech kimga bermang.</li>
+      <li><b>Qayta joylang.</b> Deployments → oxirgisi → <b>Redeploy</b>. Shundan keyin bu sahifani yangilang.</li>
+    </ol>
+    <p class="note" id="setupState"></p>
+  </div></section>
+
+  <!-- admin login -->
+  <section class="view" id="vLogin"><form class="card center" id="fLogin">
+    <h2>Admin kirish</h2>
+    <p class="mut">Bu sahifa faqat siz uchun: mijozlarga login beradi va obunani boshqaradi.</p>
+    <label for="aPass">Admin paroli</label>
+    <input class="in" id="aPass" type="password" autocomplete="current-password" required>
+    <button class="btn org" style="width:100%;margin-top:16px" id="bLogin">Kirish</button>
+    <div class="err" id="eLogin"></div>
+  </form></section>
+
+  <!-- dashboard -->
+  <section class="view" id="vDash">
+    <div class="stats" id="stats"></div>
+    <div class="grid">
+      <form class="card" id="fNew" autocomplete="off">
+        <div class="hd"><h2>Yangi mijoz</h2></div>
+        <label for="nName">Ota-ona ismi</label><input class="in" id="nName" placeholder="Masalan: Dilnoza">
+        <label for="nChild">Bola ismi</label><input class="in" id="nChild" placeholder="Masalan: Aziz">
+        <label for="nPhone">Telefon raqam (login)</label>
+        <div class="ph"><span>+998</span><input id="nPhone" inputmode="tel" placeholder="90 123 45 67" required></div>
+        <label>Obuna muddati</label>
+        <div class="months" id="nMonths"><button type="button" data-m="1" class="on">1 oy</button><button type="button" data-m="3">3 oy</button><button type="button" data-m="6">6 oy</button><button type="button" data-m="12">1 yil</button><button type="button" data-m="0">Sana</button></div>
+        <input class="in" id="nUntil" type="date" style="margin-top:8px;display:none">
+        <div class="row c2">
+          <div><label for="nDev">Qurilmalar soni</label><select class="in" id="nDev"><option value="1">1 ta</option><option value="2" selected>2 ta</option><option value="3">3 ta</option><option value="4">4 ta</option></select></div>
+          <div><label for="nPass">Parol</label><input class="in" id="nPass" placeholder="Avtomatik"></div>
+        </div>
+        <label for="nNote">Izoh (to'lov, tarif…)</label><input class="in" id="nNote" placeholder="Masalan: Click, 99 000 so'm">
+        <button class="btn org" style="width:100%;margin-top:16px" id="bNew">Login yaratish</button>
+        <div class="err" id="eNew"></div>
+        <p class="note">Parolni bo'sh qoldirsangiz, oson yoziladigan parol avtomatik yaratiladi. Parol faqat bir marta ko'rsatiladi; keyin uni faqat yangilash mumkin.</p>
+      </form>
+
+      <div class="card">
+        <div class="hd"><h2>Mijozlar</h2><input class="in search" id="q" placeholder="Ism yoki telefon bo'yicha qidirish"></div>
+        <table><thead><tr><th>Mijoz</th><th>Telefon</th><th>Obuna</th><th>Qurilma</th><th>Oxirgi kirish</th></tr></thead><tbody id="list"></tbody></table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- credentials modal -->
+<div class="modal" id="mCred"><div class="card">
+  <h2 id="cTitle">Login tayyor</h2>
+  <p class="mut">Quyidagi xabarni mijozga Telegram yoki SMS orqali yuboring.</p>
+  <div class="cred" id="cMsg"></div>
+  <div class="acts"><button class="btn pur" id="bCopy">Xabarni nusxalash</button><button class="btn gh" data-close>Yopish</button></div>
+</div></div>
+
+<!-- customer modal -->
+<div class="modal" id="mUser"><form class="card" id="fUser">
+  <div class="hd"><h2 id="uTitle">Mijoz</h2><span class="badge" id="uBadge"></span></div>
+  <div class="mut" id="uMeta"></div>
+  <div class="row c2">
+    <div><label for="uName">Ota-ona ismi</label><input class="in" id="uName"></div>
+    <div><label for="uChild">Bola ismi</label><input class="in" id="uChild"></div>
+  </div>
+  <div class="row c2">
+    <div><label for="uUntil">Obuna tugash sanasi</label><input class="in" id="uUntil" type="date"></div>
+    <div><label for="uDev">Qurilmalar soni</label><select class="in" id="uDev"><option value="1">1 ta</option><option value="2">2 ta</option><option value="3">3 ta</option><option value="4">4 ta</option><option value="5">5 ta</option></select></div>
+  </div>
+  <label for="uNote">Izoh</label><input class="in" id="uNote">
+  <div class="acts"><button class="btn org" id="bSave">Saqlash</button><button type="button" class="btn grn" data-ext="1">+1 oy</button><button type="button" class="btn grn" data-ext="3">+3 oy</button></div>
+  <div class="acts">
+    <button type="button" class="btn gh" id="bReset">Yangi parol</button>
+    <button type="button" class="btn gh" id="bKick">Qurilmalardan chiqarish</button>
+    <button type="button" class="btn gh" id="bBlock">To'xtatish</button>
+    <button type="button" class="btn red" id="bDel">O'chirish</button>
+  </div>
+  <div class="err" id="eUser"></div>
+  <div class="acts"><button type="button" class="btn gh" data-close>Yopish</button></div>
+</form></div>
+
+<!-- confirm modal -->
+<div class="modal" id="mAsk"><div class="card" style="max-width:420px">
+  <h2 id="askT">Ishonchingiz komilmi?</h2>
+  <p class="mut" id="askP"></p>
+  <div class="acts"><button class="btn red" id="askY">Ha</button><button class="btn gh" id="askN">Bekor qilish</button></div>
+</div></div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const day=d=>d?d.split("-").reverse().join("."):"—";
+const ago=t=>{if(!t)return"hali kirmagan";const m=Math.round((Date.now()-Date.parse(t))/6e4);if(m<2)return"hozirgina";if(m<60)return m+" daqiqa oldin";const h=Math.round(m/60);if(h<24)return h+" soat oldin";const d=Math.round(h/24);return d+" kun oldin"};
+let USERS=[],FILTER="all",CUR=null,MONTHS=1;
+function view(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id===id));$("bOut").hidden=id!=="vDash"}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2400)}
+async function api(body,get){const r=await fetch("/api/admin"+(get?"?a="+get:""),get?{credentials:"same-origin"}:{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  let j={};try{j=await r.json()}catch(e){j={error:"Server javobi noto'g'ri ("+r.status+")"}}
+  if(r.status===401&&get!=="me"&&body?.a!=="login"){view("vLogin");throw new Error(j.error||"Kirish kerak")}
+  if(!r.ok)throw new Error(j.error||("Xato "+r.status));return j}
+function phoneMask(el){el.addEventListener("input",()=>{let d=el.value.replace(/\D/g,"");if(d.startsWith("998")&&d.length>9)d=d.slice(3);d=d.slice(0,9);el.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(" ")})}
+phoneMask($("nPhone"));
+function kind(u){return u.status==="active"&&u.days<=7?"soon":u.status}
+function badge(u){const k=kind(u);return k==="active"?`Faol · ${u.days} kun`:k==="soon"?(u.days===0?"Bugun tugaydi":`${u.days} kun qoldi`):k==="expired"?"Tugagan":"To'xtatilgan"}
+function renderStats(){const c={all:USERS.length,active:0,soon:0,expired:0,blocked:0};USERS.forEach(u=>{const k=kind(u);if(k==="active"||k==="soon")c.active++;if(k==="soon")c.soon++;if(k==="expired")c.expired++;if(k==="blocked")c.blocked++});
+  const S=[["all","Jami mijozlar",""],["active","Faol","t-a"],["soon","7 kunda tugaydi","t-w"],["expired","Muddati tugagan","t-x"],["blocked","To'xtatilgan","t-k"]];
+  $("stats").innerHTML=S.map(([k,t,c2])=>`<div class="stat ${c2} ${FILTER===k?"on":""}" data-f="${k}"><b>${c[k]}</b><span>${t}</span></div>`).join("");
+  $("stats").querySelectorAll(".stat").forEach(s=>s.onclick=()=>{FILTER=s.dataset.f;render()})}
+function render(){renderStats();const q=$("q").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");
+  const L=USERS.filter(u=>{const k=kind(u);if(FILTER==="active"&&!(k==="active"||k==="soon"))return false;if(FILTER!=="all"&&FILTER!=="active"&&k!==FILTER)return false;
+    if(!q)return true;return (u.name+" "+u.child+" "+u.note).toLowerCase().includes(q)||(qd&&u.phone.includes(qd))});
+  $("list").innerHTML=L.length?L.map(u=>`<tr class="u" data-p="${u.phone}"><td class="nm"><b>${esc(u.child||u.name||"Ismsiz")}</b><small>${esc(u.child&&u.name?u.name:"")}${u.note?" · "+esc(u.note):""}</small></td><td data-l="Telefon">${esc(u.phoneFmt)}</td><td data-l="Obuna"><span class="badge b-${kind(u)}">${badge(u)}</span><div class="mut">${day(u.until)} gacha</div></td><td data-l="Qurilma">${u.devices??0}/${u.maxDev}</td><td data-l="Oxirgi kirish" class="mut">${ago(u.lastLogin)}</td></tr>`).join("")
+    :`<tr><td colspan="5" class="empty">${USERS.length?"Hech narsa topilmadi":"Hali mijoz yo'q. Chap tomondagi forma orqali birinchi loginni yarating."}</td></tr>`;
+  $("list").querySelectorAll("tr.u").forEach(tr=>tr.onclick=()=>openUser(tr.dataset.p))}
+async function load(){const j=await api(null,"list");USERS=j.users;render()}
+function upsert(u){const i=USERS.findIndex(x=>x.phone===u.phone);if(i<0)USERS.unshift(u);else USERS[i]=u;render()}
+function credMsg(u,pw,title){$("cTitle").textContent=title;const site=location.origin+"/kirish.html";
+  $("cMsg").textContent=`Assalomu alaykum${u.name?", "+u.name:""}! Kodify Kids obunangiz tayyor.\n\nSayt: ${site}\nTelefon: ${u.phoneFmt}\nParol: ${pw}\nObuna: ${day(u.until)} gacha\n\nParolni boshqalarga bermang. Yaxshi o'yin!`;
+  $("mCred").classList.add("on")}
+function ask(t,p){return new Promise(res=>{$("askT").textContent=t;$("askP").textContent=p;$("mAsk").classList.add("on");
+  $("askY").onclick=()=>{$("mAsk").classList.remove("on");res(true)};$("askN").onclick=()=>{$("mAsk").classList.remove("on");res(false)}})}
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>b.closest(".modal").classList.remove("on"));
+$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("cMsg").textContent);toast("Nusxalandi")}catch(e){const r=document.createRange();r.selectNodeContents($("cMsg"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("Matnni belgilab nusxalang")}};
+$("nMonths").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("nMonths").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));MONTHS=+b.dataset.m;$("nUntil").style.display=MONTHS?"none":"block";if(!MONTHS)$("nUntil").focus()});
+$("q").oninput=render;
+$("fLogin").onsubmit=async e=>{e.preventDefault();$("eLogin").textContent="";$("bLogin").disabled=true;
+  try{await api({a:"login",password:$("aPass").value});$("aPass").value="";view("vDash");await load()}catch(err){$("eLogin").textContent=err.message}$("bLogin").disabled=false};
+$("bOut").onclick=async()=>{await api({a:"logout"}).catch(()=>{});USERS=[];view("vLogin")};
+$("fNew").onsubmit=async e=>{e.preventDefault();$("eNew").textContent="";const b=$("bNew");b.disabled=true;
+  try{const body={a:"create",name:$("nName").value,child:$("nChild").value,phone:$("nPhone").value,maxDev:+$("nDev").value,password:$("nPass").value,note:$("nNote").value};
+    if(MONTHS)body.months=MONTHS;else{if(!$("nUntil").value)throw new Error("Tugash sanasini tanlang.");body.until=$("nUntil").value}
+    const j=await api(body);upsert(j.user);credMsg(j.user,j.password,"Login tayyor");$("fNew").reset();$("nMonths").querySelector('[data-m="1"]').click()}
+  catch(err){$("eNew").textContent=err.message}b.disabled=false};
+function openUser(p){CUR=USERS.find(u=>u.phone===p);if(!CUR)return;const u=CUR;$("eUser").textContent="";
+  $("uTitle").textContent=u.child||u.name||u.phoneFmt;$("uBadge").className="badge b-"+kind(u);$("uBadge").textContent=badge(u);
+  $("uMeta").textContent=`${u.phoneFmt} · ${u.devices??0}/${u.maxDev} qurilmada kirgan · ${u.logins} marta kirgan · oxirgi: ${ago(u.lastLogin)}`;
+  $("uName").value=u.name;$("uChild").value=u.child;$("uUntil").value=u.until;$("uDev").value=String(u.maxDev);$("uNote").value=u.note;
+  $("bBlock").textContent=u.blocked?"Qayta faollashtirish":"To'xtatish";$("mUser").classList.add("on")}
+async function act(body,msg){$("eUser").textContent="";try{const j=await api({phone:CUR.phone,...body});if(j.user){upsert(j.user);CUR=j.user;openUser(j.user.phone)}if(msg)toast(msg);return j}catch(err){$("eUser").textContent=err.message}}
+$("fUser").onsubmit=async e=>{e.preventDefault();await act({a:"update",fields:{name:$("uName").value,child:$("uChild").value,until:$("uUntil").value,maxDev:+$("uDev").value,note:$("uNote").value}},"Saqlandi")};
+document.querySelectorAll("[data-ext]").forEach(b=>b.onclick=()=>act({a:"extend",months:+b.dataset.ext},`Obuna ${b.dataset.ext} oyga uzaytirildi`));
+$("bKick").onclick=()=>act({a:"kick"},"Barcha qurilmalardan chiqarildi");
+$("bBlock").onclick=async()=>{if(!CUR.blocked&&!(await ask("Hisobni to'xtatasizmi?","Mijoz o'yinlarga kira olmaydi, barcha qurilmalardan chiqariladi. Keyin qayta faollashtirish mumkin.")))return;act({a:"update",fields:{blocked:!CUR.blocked}},CUR.blocked?"Faollashtirildi":"To'xtatildi")};
+$("bReset").onclick=async()=>{if(!(await ask("Yangi parol yaratilsinmi?","Eski parol ishlamay qoladi va mijoz barcha qurilmalardan chiqariladi.")))return;const j=await act({a:"reset"});if(j&&j.password){$("mUser").classList.remove("on");credMsg(j.user,j.password,"Yangi parol tayyor")}};
+$("bDel").onclick=async()=>{if(!(await ask("Mijozni o'chirasizmi?",`${CUR.phoneFmt} butunlay o'chiriladi. Buni ortga qaytarib bo'lmaydi.`)))return;const p=CUR.phone;const j=await act({a:"delete"});if(j&&j.ok){USERS=USERS.filter(u=>u.phone!==p);render();$("mUser").classList.remove("on");toast("O'chirildi")}};
+(async()=>{try{const j=await api(null,"me");
+  if(!j.configured||!j.adminSet){$("setupState").textContent=j.configured?"Baza ulangan ✓  ·  ADMIN_PASSWORD hali qo'yilmagan.":"Hozirgi holat: baza hali ulanmagan.";view("vSetup");return}
+  if(j.ok){view("vDash");await load()}else view("vLogin")}
+  catch(e){$("setupState").textContent="Server javob bermadi: "+e.message;view("vSetup")}})();
+</script>
+</body>
+</html>

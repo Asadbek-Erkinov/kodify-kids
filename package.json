@@ -1,0 +1,6 @@
+{
+  "name": "kodify-kids",
+  "private": true,
+  "type": "module",
+  "description": "Kodify Kids: o'yin orqali ta'lim. Statik sayt + obuna tizimi (Vercel Functions + Upstash Redis)."
+}

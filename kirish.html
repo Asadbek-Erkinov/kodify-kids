@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kirish · Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--line:#E6E0FA;--red:#D92D20;--grn:#16A34A}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;font:16px/1.5 'Nunito',system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 0%,#7B4DFF 0%,#5A2DFF 45%,#3A17B8 100%);display:flex;flex-direction:column;align-items:center;padding:max(20px,env(safe-area-inset-top)) 16px 28px}
+a{color:inherit}
+.top{width:100%;max-width:440px;display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px/1 'Baloo 2',sans-serif;text-decoration:none;color:#fff}
+.logo em{font-style:normal;color:var(--yel)}
+.kb{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center}
+.back{color:#fff;font-weight:800;text-decoration:none;opacity:.9}
+.card{width:100%;max-width:440px;background:#fff;border-radius:28px;padding:28px 24px 24px;box-shadow:0 10px 0 rgba(0,0,0,.12),0 30px 60px rgba(20,8,70,.35)}
+h1{font:800 34px/1.05 'Baloo 2',sans-serif;margin:0 0 6px;color:var(--deep)}
+.sub{margin:0 0 20px;color:var(--mut);font-weight:700}
+label{display:block;font-weight:800;margin:14px 0 6px}
+.ph{display:flex;align-items:center;border:2px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
+.ph:focus-within,.pw:focus-within{border-color:var(--brand)}
+.ph span{padding:0 6px 0 14px;font-weight:800;color:var(--mut);font-size:18px}
+input{font:700 19px/1.2 'Nunito',sans-serif;border:0;outline:0;padding:14px 14px;width:100%;background:transparent;color:var(--ink)}
+.pw{display:flex;align-items:center;border:2px solid var(--line);border-radius:16px}
+.pw button{border:0;background:none;font:800 14px 'Nunito',system-ui,sans-serif;color:var(--brand);padding:0 14px;cursor:pointer;white-space:nowrap}
+.btn{display:flex;width:100%;align-items:center;justify-content:center;margin-top:22px;font:800 22px/1 'Baloo 2',sans-serif;padding:16px;border-radius:18px;border:0;cursor:pointer;background:var(--org);color:#fff;box-shadow:0 6px 0 #A93C05;text-decoration:none}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn[disabled]{opacity:.6;cursor:wait}
+.btn.pur{background:var(--brand);box-shadow:0 6px 0 var(--deep)}
+.msg{display:none;margin-top:16px;padding:12px 14px;border-radius:14px;font-weight:800}
+.msg.on{display:block}
+.msg.err{background:#FDECEA;color:var(--red)}
+.msg.ok{background:#E8F7EE;color:var(--grn)}
+.msg.info{background:var(--soft);color:var(--deep)}
+.foot{margin-top:20px;padding-top:16px;border-top:2px dashed var(--line);color:var(--mut);font-weight:700;font-size:15px}
+.foot a{color:var(--brand);font-weight:800}
+.who{display:none;text-align:center}
+.who .av{width:72px;height:72px;border-radius:24px;background:var(--soft);display:grid;place-items:center;margin:0 auto 10px;font:800 34px 'Baloo 2',system-ui,sans-serif;color:var(--brand)}
+.who .until{color:var(--mut);font-weight:700}
+.ghost{background:none;border:0;color:var(--brand);font:800 16px 'Nunito',system-ui,sans-serif;margin-top:14px;cursor:pointer;text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="logo" href="/"><span class="kb"><svg width="28" height="28" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em></a>
+  <a class="back" href="/">← Bosh sahifa</a>
+</div>
+
+<main class="card">
+  <form id="f" autocomplete="on">
+    <h1>Kirish</h1>
+    <p class="sub">O'yinlarni ochish uchun sizga berilgan telefon raqam va parolni kiriting.</p>
+    <label for="phone">Telefon raqam</label>
+    <div class="ph"><span>+998</span><input id="phone" name="username" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" maxlength="14" required></div>
+    <label for="pass">Parol</label>
+    <div class="pw"><input id="pass" name="password" type="password" autocomplete="current-password" placeholder="Parol" required><button type="button" id="eye">Ko'rsatish</button></div>
+    <button class="btn" id="go" type="submit">Kirish</button>
+    <div class="msg" id="msg" role="alert"></div>
+    <div class="foot">Hisobingiz yo'qmi? Obuna olgach, telefon raqamingiz va parolingizni biz beramiz. <a href="/#prices">Narxlarni ko'rish</a></div>
+  </form>
+  <div class="who" id="who">
+    <div class="av" id="av">K</div>
+    <h1 id="wname">Xush kelibsiz!</h1>
+    <p class="until" id="wuntil"></p>
+    <a class="btn pur" id="cont" href="/#games">O'yinlarga o'tish</a>
+    <button class="ghost" id="out">Boshqa hisob bilan kirish</button>
+  </div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const q=new URLSearchParams(location.search);
+const safeNext=()=>{const n=q.get("next")||"";return /^\/(?!\/)[\w\-./?=&%#]*$/.test(n)?n:"/#games"};
+const show=(t,k)=>{const m=$("msg");m.textContent=t;m.className="msg on "+(k||"err")};
+const R={expired:"Obuna muddati tugagan. Davom ettirish uchun biz bilan bog'laning.",blocked:"Bu hisob vaqtincha to'xtatilgan. Biz bilan bog'laning.",error:"Tekshirishda xatolik bo'ldi. Qayta kirib ko'ring."};
+if(q.get("r")&&R[q.get("r")])show(R[q.get("r")],"err");
+else if(q.get("next"))show("Bu o'yinni o'ynash uchun avval kiring.","info");
+const fmtDay=d=>d?d.split("-").reverse().join("."):"";
+function welcome(u){$("f").style.display="none";$("who").style.display="block";
+  const nm=u.child||u.name||"";$("av").textContent=(nm[0]||"K").toUpperCase();$("wname").textContent=nm?`Salom, ${nm}!`:"Xush kelibsiz!";
+  $("wuntil").textContent=`Obuna ${fmtDay(u.until)} gacha · ${u.days} kun qoldi`;$("cont").href=safeNext()}
+fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j)return;
+  if(j.configured===false){show("Hozircha barcha o'yinlar ochiq, kirish shart emas.","info");return}
+  if(j.user&&j.user.status==="active")welcome(j.user)}).catch(()=>{});
+$("phone").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"");if(d.startsWith("998")&&d.length>9)d=d.slice(3);d=d.slice(0,9);
+  e.target.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(" ")});
+$("eye").onclick=()=>{const p=$("pass");const s=p.type==="password";p.type=s?"text":"password";$("eye").textContent=s?"Yashirish":"Ko'rsatish"};
+$("f").onsubmit=async e=>{e.preventDefault();const b=$("go");b.disabled=true;b.textContent="Tekshirilmoqda…";
+  try{const r=await fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"login",phone:$("phone").value,password:$("pass").value})});
+    const j=await r.json().catch(()=>({}));
+    if(r.ok&&j.ok){show("Muvaffaqiyatli! O'yinlar ochilmoqda…","ok");location.href=safeNext();return}
+    show(j.error||"Kirishda xatolik. Qayta urinib ko'ring.")}
+  catch(err){show("Internet aloqasini tekshirib, qayta urinib ko'ring.")}
+  b.disabled=false;b.textContent="Kirish"};
+$("out").onclick=async()=>{await fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).catch(()=>{});
+  $("who").style.display="none";$("f").style.display="block";$("phone").focus()};
+</script>
+</body>
+</html>

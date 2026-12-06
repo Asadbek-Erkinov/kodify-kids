@@ -25,3 +25,13 @@ Hozir server yo'q: qurilmalar PeerJS'ning bepul ochiq serveri orqali bir-birini 
 ## Joylash
 
 Sayt Vercel'ga GitHub orqali ulangan: `main` tarmog'iga yuklangan har bir o'zgarish avtomatik ravishda saytga chiqadi.
+
+## Obuna va login tizimi
+
+- `kirish.html` — mijozlar telefon raqam va parol bilan kiradi.
+- `admin/` — boshqaruv paneli: mijozga login yaratish, obunani uzaytirish, parolni yangilash, to'xtatish, o'chirish.
+- `middleware.js` — `/games/*` sahifalarini faqat faol obunasi bor mijozlarga ochadi.
+- `api/auth.js`, `api/admin.js` — Vercel Functions; ma'lumotlar Upstash Redis'da (parollar scrypt bilan xeshlanadi).
+
+Yoqish uchun Vercel'da: (1) Storage → Upstash for Redis bazasini loyihaga ulang (`KV_REST_API_URL`, `KV_REST_API_TOKEN`);
+(2) `ADMIN_PASSWORD` muhit o'zgaruvchisini qo'shing; (3) Redeploy. Baza ulanmaguncha o'yinlar ochiq qoladi.
