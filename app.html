@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5A2DFF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kodify Kids">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--bg:#F6F4FF;--line:#E6E0FA}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0;color:var(--deep)}
+a{color:inherit}
+.in{max-width:900px;margin:0 auto;padding:0 18px}
+.hd{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 24px;border-radius:0 0 28px 28px}
+.row{display:flex;align-items:center;gap:12px}
+.av{width:52px;height:52px;border-radius:18px;background:var(--yel);display:grid;place-items:center;font:800 26px 'Baloo 2',sans-serif;color:var(--deep);flex:none}
+.hi small{display:block;font-weight:700;color:#E8E0FF;font-size:14px}
+.hi b{font:800 24px 'Baloo 2',sans-serif;line-height:1.1}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:999px;font-weight:800;margin-left:auto;white-space:nowrap}
+.stats{display:flex;gap:10px;margin-top:18px}
+.st{flex:1;background:rgba(255,255,255,.14);border-radius:18px;padding:12px}
+.st b{display:block;font:800 26px 'Baloo 2',sans-serif;line-height:1;color:var(--yel)}
+.st span{font-weight:700;font-size:13px;color:#E8E0FF}
+main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
+.cont{display:flex;align-items:center;gap:14px;background:var(--org);color:#fff;text-decoration:none;border-radius:22px;padding:12px;box-shadow:0 6px 0 #A93C05}
+.cont img{width:96px;height:72px;object-fit:cover;border-radius:14px;flex:none}
+.cont small{display:block;font-weight:700;font-size:13px;color:#FFE7D6}
+.cont b{display:block;font:800 22px 'Baloo 2',sans-serif;line-height:1.1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--deep);font:800 14px 'Nunito',sans-serif}
+.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:880px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column}
+.game .th{position:relative;aspect-ratio:16/10;background:var(--soft)}
+.game img{width:100%;height:100%;object-fit:cover;display:block}
+.game .bd{padding:8px 12px 12px}
+.game b{display:block;font:800 17px 'Baloo 2',sans-serif;line-height:1.15}
+.game small{font-weight:700;font-size:12px;color:var(--mut)}
+.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 0 var(--line)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;border:0;font:800 17px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;width:100%}
+.btn.org{background:var(--org);color:#fff;box-shadow:0 5px 0 #A93C05}
+.btn.soft{background:var(--soft);color:var(--deep)}
+.btn:active{transform:translateY(2px);box-shadow:none}
+.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEEAFB;font-weight:800}
+.kv span{color:var(--mut);font-weight:700}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:52px;font:800 12px 'Nunito',sans-serif;color:#6B6690;cursor:pointer}
+.tabs button[aria-current=page]{color:var(--brand)}
+.tabs svg{width:26px;height:26px}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:18px}
+.install{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:20px;padding:14px}
+.install p{margin:0;font-weight:700;font-size:14px;color:#C9BFF5;flex:1}
+.install p b{display:block;color:#fff;font-size:16px}
+.install button{border:0;background:var(--yel);color:var(--deep);font:800 15px 'Nunito',sans-serif;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.off{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);margin-top:8px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;z-index:9}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="row">
+    <div class="av" id="av">K</div>
+    <div class="hi"><small id="greet">Xush kelibsiz,</small><b id="nm">Kodify Kids</b></div>
+    <span class="chip" id="daysChip" hidden></span>
+  </div>
+  <div class="stats">
+    <div class="st"><b id="streak">1 kun</b><span>ketma-ket o'ynading</span></div>
+    <div class="st"><b id="played">0</b><span>o'yin ochding</span></div>
+  </div>
+</div></header>
+
+<main class="in">
+  <section class="view on" id="v-home" aria-label="Bosh">
+    <a class="cont" id="cont" href="#" hidden><img id="contImg" alt=""><div style="flex:1"><small>Davom ettirish</small><b id="contName"></b></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
+    <div class="install" id="install" hidden><p><b>Ilovani o'rnating</b>Telefon ekranida belgi paydo bo'ladi va tezroq ochiladi.</p><button id="installBtn">O'rnatish</button></div>
+    <h2 style="font-size:22px">O'yinlar</h2>
+    <div class="games" id="homeGames"></div>
+  </section>
+  <section class="view" id="v-games" aria-label="O'yinlar">
+    <h1 style="font-size:32px">O'yinlar</h1>
+    <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="online" aria-pressed="false">Online</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div>
+    <div class="games" id="allGames"></div>
+  </section>
+  <section class="view" id="v-me" aria-label="Hisob">
+    <h1 style="font-size:32px">Hisob</h1>
+    <div class="card" id="acc">
+      <div class="kv"><span>Ism</span><b id="accName">—</b></div>
+      <div class="kv"><span>Telefon</span><b id="accPhone">—</b></div>
+      <div class="kv" style="border:0"><span>Obuna</span><b id="accUntil">—</b></div>
+    </div>
+    <button class="btn soft" id="logout" hidden>Hisobdan chiqish</button>
+    <a class="btn org" id="loginBtn" href="/kirish.html?next=/app.html" hidden>Kirish</a>
+    <div class="card"><p style="margin:0 0 6px;font-weight:800;color:var(--deep)">Yordam kerakmi?</p><p style="margin:0;font-weight:700;color:var(--mut)">Obunani uzaytirish yoki parolni tiklash uchun <a href="https://t.me/kodifykids" style="color:var(--brand);font-weight:800">Telegram'da yozing</a>.</p></div>
+    <a class="btn soft" href="/">Saytni ochish</a>
+  </section>
+</main>
+
+<nav class="tabs" aria-label="Menyu">
+  <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bosh</button>
+  <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/></svg>O'yinlar</button>
+  <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hisob</button>
+</nav>
+<div class="off" id="off" hidden>Internet yo'q — saqlangan o'yinlar ochiladi</div>
+
+<script>
+{
+const GAMES=[
+ {id:"oyin",t:"Kodify oroli",d:"3D yugurish va ko'prik qurish. 4 fasl, 20 bosqich, Boss bosqichlari, do'kon va o'zbekcha qahramonlar.",tags:["Yakka","Matematika","Ingliz tili","6–10 yosh"],f:["solo"],img:"thumbs/oyin.png",href:"games/oyin/index.html",badge:"Asosiy o'yin"},
+ {id:"shahar",t:"Bilim shahri",d:"Katta ochiq 3D shahar: ko'l, stadion, bozor, ferma, bolalar maydoni va lager. Do'konda kassir bo'l, kafeda inglizcha buyurtma ol, misol yechib xat yetkaz, mashina ol va uyingni bezat. Do'stlar bilan online.",tags:["Online","Yakka","Matematika","Ingliz tili","6–12 yosh"],f:["solo","online"],img:"thumbs/shahar.jpg",href:"games/shahar/index.html",badge:"Yangi · Online"},
+ {id:"duel",t:"Sehrli duel",d:"Ikki sehrgar bellashadi: tez va to'g'ri javob sehrni kuchaytiradi. Bot bilan yoki do'st bilan online, 4 xonali kod orqali.",tags:["Online 1×1","Bot bilan","3D","6–12 yosh"],f:["solo","online"],img:"thumbs/duel.jpg",href:"games/duel/index.html",badge:"Yangi · Online"},
+ {id:"bog",t:"Bilim bog'i",d:"Har to'g'ri javob bir tomchi suv beradi. Urug' ek, hosil yig', oltin va kamalak hosil, tuxumdan uy hayvonlari chiqar.",tags:["Yakka","Matematika","Ingliz tili","6–12 yosh"],f:["solo"],img:"thumbs/bog.jpg",href:"games/bog/index.html",badge:"Yangi"},
+ {id:"obby",t:"Lava obby",d:"Lava ko'tarilmoqda! To'g'ri javob yozilgan plitaga sakrab cho'qqiga chiq. Xato plita sinadi, nazorat nuqtasidan davom etasan.",tags:["Yakka","3D","Tezlik","6–12 yosh"],f:["solo"],img:"thumbs/obby.jpg",href:"games/obby/index.html",badge:"Yangi"},
+ {id:"qala",t:"Qal'a himoyasi",d:"Savollarga javob berib tanga yig', kamonchi, to'p va muz minoralarini qur, 10 to'lqin maxluqdan qal'ani saqla.",tags:["Yakka","Strategiya","Matematika","6–12 yosh"],f:["solo"],img:"thumbs/qala.jpg",href:"games/qala/index.html",badge:"Yangi"},
+ {id:"poyga",t:"Sinf poygasi",d:"Ustoz savol yozadi, o'quvchilar o'z telefonidan kod bilan kirib uch yo'lakda poyga qiladi. To'g'ri javob tezlashtiradi.",tags:["Sinf bilan","Online","Botlar bilan mashq","Har qanday fan"],f:["class","online"],img:"thumbs/poyga.png",href:"games/poyga/index.html",badge:"Ustozlar uchun"},
+ {id:"minora",t:"Minora jangi",d:"Uzun savollar, 4 tagacha variant. To'g'ri javob uchun sandiq: g'isht, chaqmoq, muzlatish va qalqon.",tags:["Sinf bilan","Online","IT savollari","8–12 yosh"],f:["class","online"],img:"thumbs/minora.png",href:"games/minora/index.html",badge:"Ustozlar uchun"}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+/* streak: days in a row the app was opened (kept on this device) */
+const today=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+let S=LS.get("kk_streak",{last:"",n:0});
+if(S.last!==today){const y=new Date(Date.parse(today)-864e5).toISOString().slice(0,10);S={last:today,n:S.last===y?S.n+1:1};LS.set("kk_streak",S)}
+$("streak").textContent=S.n+" kun";
+$("played").textContent=LS.get("kk_played",0);
+function card(g){const sub=g.tags.slice(0,2).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="480" height="300"></div><div class="bd"><b>${esc(g.t)}</b><small>${esc(sub)}</small></div></a>`}
+function draw(el,list){el.innerHTML=list.map(card).join("");el.querySelectorAll(".game").forEach(a=>a.onclick=()=>{LS.set("kk_last",a.dataset.id);LS.set("kk_played",LS.get("kk_played",0)+1)})}
+draw($("homeGames"),GAMES.slice(0,6));draw($("allGames"),GAMES);
+document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw($("allGames"),GAMES.filter(g=>b.dataset.f==="all"||g.f.includes(b.dataset.f)))});
+const last=GAMES.find(g=>g.id===LS.get("kk_last",""));
+if(last){$("cont").hidden=false;$("cont").href=last.href;$("contImg").src="/"+last.img;$("contName").textContent=last.t;$("cont").onclick=()=>LS.set("kk_played",LS.get("kk_played",0)+1)}
+/* tabs */
+function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll(".tabs button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});scrollTo(0,0);history.replaceState(null,"","#"+v)}
+document.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>show(x.dataset.v));
+if(["games","me"].includes(location.hash.slice(1)))show(location.hash.slice(1));
+/* account */
+const h=new Date().getHours();$("greet").textContent=(h<11?"Xayrli tong,":h<18?"Xayrli kun,":"Xayrli kech,");
+fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{
+  if(!j)return;
+  if(!j.configured){$("nm").textContent="Kodify Kids";return}
+  const u=j.user;
+  if(!u||u.status!=="active"){location.replace("/kirish.html?next=/app.html"+(u&&u.status!=="active"?"&r="+u.status:""));return}
+  const n=u.child||u.name||"do'stim";$("nm").textContent=n+"!";$("av").textContent=n[0].toUpperCase();
+  $("daysChip").hidden=false;$("daysChip").textContent=u.days+" kun";
+  $("accName").textContent=u.child?(u.child+(u.name?" ("+u.name+")":"")):(u.name||"—");$("accPhone").textContent=u.phoneFmt;$("accUntil").textContent=u.until.split("-").reverse().join(".")+" gacha";
+  $("logout").hidden=false;
+}).catch(()=>{});
+$("logout").onclick=()=>fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).finally(()=>location.replace("/kirish.html?next=/app.html"));
+/* install + offline */
+let deferred=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").hidden=false});
+$("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("install").hidden=true};
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+if(isIOS&&!standalone){$("install").hidden=false;$("install").querySelector("p").innerHTML="<b>Ilovani o'rnating</b>Safari'da «Ulashish» tugmasini bosing, keyin «Bosh ekranga qo'shish».";$("installBtn").hidden=true}
+const net=()=>$("off").hidden=navigator.onLine;addEventListener("online",net);addEventListener("offline",net);net();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>

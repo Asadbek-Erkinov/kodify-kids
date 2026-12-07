@@ -5,6 +5,9 @@
 <title>Kirish · Kodify Kids</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -74,7 +77,7 @@ input{font:700 19px/1.2 'Nunito',sans-serif;border:0;outline:0;padding:14px 14px
 <script>
 const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
-const safeNext=()=>{const n=q.get("next")||"";return /^\/(?!\/)[\w\-./?=&%#]*$/.test(n)?n:"/#games"};
+const safeNext=()=>{const n=q.get("next")||"";return /^\/(?!\/)[\w\-./?=&%#]*$/.test(n)?n:(matchMedia("(display-mode: standalone)").matches?"/app.html":"/#games")};
 const show=(t,k)=>{const m=$("msg");m.textContent=t;m.className="msg on "+(k||"err")};
 const R={expired:"Obuna muddati tugagan. Davom ettirish uchun biz bilan bog'laning.",blocked:"Bu hisob vaqtincha to'xtatilgan. Biz bilan bog'laning.",error:"Tekshirishda xatolik bo'ldi. Qayta kirib ko'ring."};
 if(q.get("r")&&R[q.get("r")])show(R[q.get("r")],"err");
@@ -100,5 +103,6 @@ $("f").onsubmit=async e=>{e.preventDefault();const b=$("go");b.disabled=true;b.t
 $("out").onclick=async()=>{await fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).catch(()=>{});
   $("who").style.display="none";$("f").style.display="block";$("phone").focus()};
 </script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>

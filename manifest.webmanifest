@@ -1,0 +1,24 @@
+{
+  "id": "/app.html",
+  "name": "Kodify Kids — o'ynab o'rganadi",
+  "short_name": "Kodify Kids",
+  "description": "6–10 yoshli bolalar uchun matematika, ingliz va rus tili o'yinlari.",
+  "lang": "uz",
+  "start_url": "/app.html?src=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#5A2DFF",
+  "theme_color": "#5A2DFF",
+  "categories": ["education", "games", "kids"],
+  "icons": [
+    {"src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Bilim shahri", "url": "/games/shahar/index.html", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]},
+    {"name": "Sehrli duel", "url": "/games/duel/index.html", "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]}
+  ]
+}

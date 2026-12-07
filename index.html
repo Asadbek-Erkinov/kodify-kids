@@ -9,6 +9,9 @@
 <meta property="og:title" content="Kodify Kids — o'ynab o'rganadi">
 <meta property="og:description" content="Matematika, ingliz va rus tili — 3D shahar, sehrli duel va qal'a himoyasi kabi o'yinlar ichida.">
 <meta property="og:image" content="/thumbs/shahar.jpg">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
@@ -122,6 +125,8 @@ section{padding-top:52px}.h2{font-size:34px}.grid3{grid-template-columns:1fr;gap
     <h1>Farzandingiz o'ynab o'rganadi</h1>
     <p>Matematika, ingliz va rus tili — 3D shahar, sehrli duel va qal'a himoyasi kabi o'yinlar ichida.</p>
     <div class="cta"><a class="btn org" href="#narx">Obuna olish</a><a class="btn line" id="heroLogin" href="/kirish.html">Menda login bor</a></div>
+    <button class="btn wht" id="getApp" type="button" style="margin-top:14px">Telefonga ilova sifatida o'rnatish</button>
+    <p id="iosHint" hidden style="margin:10px 0 0;font-size:15px">iPhone: Safari'da «Ulashish» → «Bosh ekranga qo'shish».</p>
   </div>
   <div class="shots">
     <img class="a" src="thumbs/shahar.jpg" alt="Bilim shahri o'yini" width="960" height="600" fetchpriority="high">
@@ -216,8 +221,12 @@ fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).
   LOCKED=!u;renderGames(CURF);
   if(u){document.getElementById("meName").textContent=u.child||u.name||"Hisobim";document.getElementById("meDays").textContent=u.days+" kun qoldi";document.getElementById("navMe").hidden=false;document.getElementById("navLogin").hidden=true;document.getElementById("heroLogin").hidden=true}
 }).catch(()=>{});
+let defP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e});
+document.getElementById("getApp").onclick=async()=>{if(defP){defP.prompt();await defP.userChoice;defP=null}else if(/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById("iosHint").hidden=false;else location.href="/app.html"};
+if(matchMedia("(display-mode: standalone)").matches)document.getElementById("getApp").hidden=true;
 document.getElementById("meOut").onclick=()=>fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).finally(()=>location.reload());
 }
 </script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>
