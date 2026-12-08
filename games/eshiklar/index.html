@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Bilim eshiklari · Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#5A2DFF">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--line:#E6E0FA;--sc:#16A34A;--sc2:#DCFCE7}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:var(--sc2);color:var(--ink);font:16px/1.4 'Nunito',system-ui,sans-serif;overscroll-behavior:none;transition:background .4s}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:5;background:var(--brand);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 12px;border-radius:0 0 24px 24px;box-shadow:0 6px 20px rgba(34,16,110,.25)}
+.row{display:flex;align-items:center;gap:10px}
+.back{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;text-decoration:none;flex:none}
+.ttl{font:800 22px 'Baloo 2',sans-serif;flex:1}
+.coins{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:7px 12px;border-radius:999px;font-weight:800}
+.subj{display:flex;gap:6px;margin-top:12px}
+.subj button{flex:1;border:0;border-radius:14px;padding:9px 4px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:14px}
+.subj button[aria-pressed=true]{background:#fff;color:var(--deep)}
+.seasons{display:flex;gap:6px;margin-top:8px}
+.seasons button{flex:1;border:0;border-radius:12px;padding:6px 2px;background:transparent;color:#E8E0FF;font-weight:800;font-size:13px;border:2px solid rgba(255,255,255,.2)}
+.seasons button[aria-pressed=true]{background:rgba(255,255,255,.2);color:#fff;border-color:#fff}
+.seasons button:disabled{opacity:.45}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 120px}
+.banner{background:#fff;border-radius:22px;padding:14px 16px;box-shadow:0 3px 0 rgba(0,0,0,.06);display:flex;gap:12px;align-items:center}
+.banner .big{font-size:44px;line-height:1}
+.banner b{font:800 21px 'Baloo 2',sans-serif;color:var(--deep);display:block}
+.banner small{color:var(--mut);font-weight:700}
+.bar{height:10px;border-radius:5px;background:#EEEAFB;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sc);border-radius:5px;transition:width .5s}
+.next{margin-top:12px;background:var(--deep);color:#fff;border-radius:18px;padding:12px 14px;font-weight:800;display:flex;gap:10px;align-items:center}
+.next span{flex:1}
+.next em{font-style:normal;color:var(--yel);font-family:'Baloo 2',sans-serif;font-size:20px}
+.path{position:relative;margin-top:18px}
+.door{position:relative;display:flex;flex-direction:column;align-items:center;width:96px;margin:0 0 14px;border:0;background:none;padding:0}
+.door .dd{width:78px;height:96px;border-radius:40px 40px 10px 10px;display:grid;place-items:center;position:relative;font:800 26px 'Baloo 2',sans-serif;border:5px solid rgba(0,0,0,.08);transition:transform .15s}
+.door:active .dd{transform:scale(.94)}
+.door .knob{position:absolute;right:12px;top:52%;width:9px;height:9px;border-radius:50%;background:rgba(0,0,0,.25)}
+.door.done .dd{background:#fff;color:var(--sc)}
+.door.today .dd{background:var(--org);color:#fff;border-color:#fff;box-shadow:0 0 0 6px rgba(255,106,26,.25),0 10px 20px rgba(255,106,26,.35);animation:pulse 1.6s ease-in-out infinite}
+.door.locked .dd{background:rgba(255,255,255,.55);color:rgba(29,20,66,.35)}
+.door.boss .dd{width:92px;height:108px;border-radius:46px 46px 12px 12px}
+.door.locked.boss .dd{background:rgba(255,255,255,.7)}
+.door .st{margin-top:3px;height:18px;font-size:15px;letter-spacing:1px;color:#F59E0B}
+.door .lb{font-weight:800;font-size:12px;color:var(--deep);background:#fff;border-radius:999px;padding:2px 8px;margin-top:2px}
+.door .chest{position:absolute;right:-10px;top:-8px;font-size:22px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.door.today .dd{animation:none}}
+/* play */
+.play{position:fixed;inset:0;z-index:20;background:var(--sc2);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom))}
+.play .hd{display:flex;align-items:center;gap:10px;max-width:560px;width:100%;margin:0 auto}
+.x{width:44px;height:44px;border-radius:14px;border:0;background:#fff;color:var(--deep);font-size:22px;font-weight:800;flex:none}
+.prog{flex:1;height:16px;border-radius:8px;background:rgba(255,255,255,.8);overflow:hidden}.prog i{display:block;height:100%;background:var(--sc);transition:width .3s}
+.hearts{font-weight:800;color:var(--deep)}
+.qbox{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:560px;width:100%;margin:0 auto;gap:16px}
+.qcard{background:#fff;border-radius:28px;padding:22px 18px;text-align:center;box-shadow:0 4px 0 rgba(0,0,0,.06);position:relative}
+.qcard .pic{font-size:64px;line-height:1.1;min-height:10px;word-break:break-word}
+.qcard .pic.txt{font:800 46px 'Baloo 2',sans-serif;color:var(--deep)}
+.qcard .q{font:800 22px 'Baloo 2',sans-serif;color:var(--deep);margin-top:8px}
+.say{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:14px;border:0;background:var(--soft);display:grid;place-items:center}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opts button{min-height:72px;border-radius:20px;border:3px solid var(--line);background:#fff;color:var(--ink);font:800 22px 'Baloo 2',sans-serif;padding:8px;box-shadow:0 4px 0 var(--line);word-break:break-word}
+.opts button:active{transform:translateY(3px);box-shadow:none}
+.opts button.ok{background:#DCFCE7;border-color:#16A34A;box-shadow:0 4px 0 #16A34A;color:#0F5132}
+.opts button.no{background:#FEE2E2;border-color:#DC2626;box-shadow:0 4px 0 #DC2626;color:#7F1D1D}
+.fb{min-height:28px;text-align:center;font:800 20px 'Baloo 2',sans-serif}
+/* result */
+.res{position:fixed;inset:0;z-index:30;background:rgba(29,20,66,.6);display:grid;place-items:center;padding:20px}
+.res .card{background:#fff;border-radius:30px;padding:26px 22px;max-width:380px;width:100%;text-align:center}
+.res .bigd{font-size:72px;line-height:1}
+.res h2{font-size:32px;color:var(--deep);margin:8px 0 4px}
+.res .stars{font-size:40px;letter-spacing:4px;color:#F59E0B;margin:6px 0}
+.res p{color:var(--mut);font-weight:700;margin:4px 0}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:56px;border-radius:18px;border:0;font:800 20px 'Baloo 2',sans-serif;margin-top:14px}
+.btn.org{background:var(--org);color:#fff;box-shadow:0 5px 0 #A93C05}
+.btn.soft{background:var(--soft);color:var(--deep)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--deep);color:#fff;font-weight:800;padding:12px 18px;border-radius:16px;z-index:40;max-width:90vw;text-align:center}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:35;overflow:hidden}
+.conf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:3px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <a class="back" href="/app.html" aria-label="Orqaga"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a>
+    <div class="ttl">Bilim eshiklari</div>
+    <span class="coins"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#FFC531"/><circle cx="12" cy="12" r="6" fill="none" stroke="#C98A00" stroke-width="2"/></svg><b id="coins">0</b></span>
+  </div>
+  <div class="subj" role="group" aria-label="Fan"><button data-s="math" aria-pressed="true">Matematika</button><button data-s="eng" aria-pressed="false">Ingliz tili</button><button data-s="rus" aria-pressed="false">Rus tili</button></div>
+  <div class="seasons" role="group" aria-label="Fasl" id="seasons"></div>
+</header>
+
+<main class="wrap">
+  <div class="banner"><div class="big" id="sIcon">🌸</div><div style="flex:1"><b id="sName">Bahor</b><small id="sInfo">0 / 30 eshik</small><div class="bar"><i id="sBar" style="width:0"></i></div></div></div>
+  <div class="next" id="next"><span id="nextTxt">Bugungi eshik tayyor!</span><em id="nextTime"></em></div>
+  <div class="path" id="path"></div>
+</main>
+
+<section class="play" id="play" hidden aria-label="Eshik sinovi">
+  <div class="hd"><button class="x" id="quit" aria-label="Chiqish">×</button><div class="prog"><i id="prog" style="width:0"></i></div><span class="hearts" id="hearts"></span></div>
+  <div class="qbox">
+    <div class="qcard"><button class="say" id="say" aria-label="Ovoz bilan o'qish" hidden><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5A2DFF" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#5A2DFF"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button><div class="pic" id="pic"></div><div class="q" id="qt"></div></div>
+    <div class="fb" id="fb"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+</section>
+
+<div class="res" id="res" hidden><div class="card" id="resCard"></div></div>
+<div class="toast" id="toast" hidden></div>
+<div class="conf" id="conf"></div>
+
+<script>
+(()=>{
+/* ================= Sozlamalar ================= */
+const DOORS_PER_SEASON=30, SEASONS=4, Q_PER_DOOR=8, Q_PER_BOSS=10, PASS=0.75;
+const TEST=new URLSearchParams(location.search).has("test");
+const SEAS=[{n:"Bahor",i:"🌸",c:"#16A34A",bg:"#DCFCE7"},{n:"Yoz",i:"☀️",c:"#D97706",bg:"#FEF3C7"},{n:"Kuz",i:"🍂",c:"#EA580C",bg:"#FFEDD5"},{n:"Qish",i:"❄️",c:"#0284C7",bg:"#E0F2FE"}];
+const SUBJ={math:"Matematika",eng:"Ingliz tili",rus:"Rus tili"};
+const $=id=>document.getElementById(id);
+const R=Math.random,ri=(a,b)=>a+Math.floor(R()*(b-a+1)),pick=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let dayOverride=null;
+const today=()=>dayOverride||new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+let AGE=8;try{AGE=+localStorage.getItem("kodify-age")||8}catch(e){}
+
+/* ================= Savollar banki ================= */
+const EN=[ // [inglizcha, o'zbekcha, rasm, mavzu(0..)]
+["red","qizil","🔴",0],["blue","ko'k","🔵",0],["green","yashil","🟢",0],["yellow","sariq","🟡",0],["black","qora","⚫",0],["white","oq","⚪",0],["orange","to'q sariq","🟠",0],["purple","binafsha","🟣",0],["brown","jigarrang","🟤",0],
+["one","bir","1️⃣",1],["two","ikki","2️⃣",1],["three","uch","3️⃣",1],["four","to'rt","4️⃣",1],["five","besh","5️⃣",1],["six","olti","6️⃣",1],["seven","yetti","7️⃣",1],["eight","sakkiz","8️⃣",1],["nine","to'qqiz","9️⃣",1],["ten","o'n","🔟",1],
+["cat","mushuk","🐱",2],["dog","it","🐶",2],["cow","sigir","🐮",2],["horse","ot","🐴",2],["bird","qush","🐦",2],["fish","baliq","🐟",2],["rabbit","quyon","🐰",2],["lion","sher","🦁",2],["monkey","maymun","🐵",2],["sheep","qo'y","🐑",2],["chicken","tovuq","🐔",2],["bear","ayiq","🐻",2],
+["apple","olma","🍎",3],["banana","banan","🍌",3],["grapes","uzum","🍇",3],["melon","qovun","🍈",3],["cherry","gilos","🍒",3],["lemon","limon","🍋",3],["pear","nok","🍐",3],["peach","shaftoli","🍑",3],["watermelon","tarvuz","🍉",3],["strawberry","qulupnay","🍓",3],
+["mother","ona","👩",4],["father","ota","👨",4],["sister","opa-singil","👧",4],["brother","aka-uka","👦",4],["baby","chaqaloq","👶",4],["grandmother","buvi","👵",4],["grandfather","bobo","👴",4],["family","oila","👪",4],
+["eye","ko'z","👁️",5],["ear","quloq","👂",5],["nose","burun","👃",5],["mouth","og'iz","👄",5],["hand","qo'l","✋",5],["foot","oyoq","🦶",5],["head","bosh","🙂",5],["tooth","tish","🦷",5],
+["hat","shapka","🧢",6],["shirt","ko'ylak","👕",6],["dress","ko'ylak (qizlar)","👗",6],["shoes","poyabzal","👟",6],["socks","paypoq","🧦",6],["jacket","kurtka","🧥",6],["trousers","shim","👖",6],
+["bread","non","🍞",7],["milk","sut","🥛",7],["water","suv","💧",7],["egg","tuxum","🥚",7],["cheese","pishloq","🧀",7],["tea","choy","🍵",7],["rice","guruch","🍚",7],["cake","tort","🎂",7],
+["book","kitob","📖",8],["pen","ruchka","🖊️",8],["pencil","qalam","✏️",8],["bag","sumka","🎒",8],["teacher","o'qituvchi","🧑‍🏫",8],["school","maktab","🏫",8],["desk","parta","🪑",8],["ruler","chizg'ich","📏",8],
+["run","yugurmoq","🏃",9],["eat","yemoq","🍽️",9],["sleep","uxlamoq","😴",9],["read","o'qimoq","📚",9],["write","yozmoq","✍️",9],["swim","suzmoq","🏊",9],["jump","sakramoq","🤸",9],["sing","qo'shiq aytmoq","🎤",9],["draw","rasm chizmoq","🎨",9],["play","o'ynamoq","⚽",9],
+["big","katta","🐘",10],["small","kichik","🐭",10],["hot","issiq","🔥",10],["cold","sovuq","🧊",10],["happy","xursand","😊",10],["sad","xafa","😢",10],["fast","tez","🚀",10],["slow","sekin","🐢",10],["new","yangi","✨",10],["old","eski","🏚️",10],
+["sun","quyosh","☀️",11],["rain","yomg'ir","🌧️",11],["snow","qor","❄️",11],["wind","shamol","🌬️",11],["cloud","bulut","☁️",11],["park","bog'","🏞️",11],["shop","do'kon","🏪",11],["hospital","shifoxona","🏥",11],["house","uy","🏠",11]];
+const EN_PHR=[["Good morning","Xayrli tong"],["Good night","Xayrli tun"],["Thank you","Rahmat"],["Hello","Salom"],["Goodbye","Xayr"],["Please","Iltimos"],["How are you?","Qalaysiz?"],["I'm fine","Yaxshiman"],["What's your name?","Ismingiz nima?"],["How old are you?","Necha yoshdasiz?"],["Where are you from?","Qayerdansiz?"],["I like apples","Men olmani yaxshi ko'raman"],["Sit down, please","Iltimos, o'tiring"],["Open the door","Eshikni oching"]];
+const EN_GR=[["I ___ a student.","am",["am","is","are"]],["She ___ my sister.","is",["am","is","are"]],["They ___ friends.","are",["am","is","are"]],["We ___ happy.","are",["is","am","are"]],["He ___ a teacher.","is",["are","is","am"]],["I ___ two cats.","have",["have","has","is"]],["She ___ a dog.","has",["have","has","are"]],["This ___ my book.","is",["are","is","am"]],["___ you like milk?","Do",["Do","Does","Is"]],["___ he play football?","Does",["Do","Does","Are"]],["I can ___ fast.","run",["run","runs","running"]],["Look! The bird is ___.","flying",["fly","flies","flying"]],["There ___ three apples.","are",["is","are","am"]],["My name ___ Ali.","is",["is","are","am"]]];
+const EN_QA=[["What's your name?","My name is Ali.",["My name is Ali.","I am ten.","I'm from Tashkent."]],["How old are you?","I am nine.",["I am nine.","My name is Aziz.","I like red."]],["Where are you from?","I'm from Uzbekistan.",["I'm from Uzbekistan.","I'm fine, thanks.","It's a cat."]],["How are you?","I'm fine, thank you.",["I'm fine, thank you.","I'm eight.","It's blue."]],["What color is the sky?","It's blue.",["It's blue.","It's a dog.","I'm happy."]],["Do you like apples?","Yes, I do.",["Yes, I do.","Yes, I am.","It's red."]],["What is this? 🐶","It's a dog.",["It's a dog.","It's a cat.","It's an apple."]],["Can you swim?","Yes, I can.",["Yes, I can.","Yes, I do.","I'm fine."]]];
+const RU=[
+["красный","qizil","🔴",0],["синий","ko'k","🔵",0],["зелёный","yashil","🟢",0],["жёлтый","sariq","🟡",0],["чёрный","qora","⚫",0],["белый","oq","⚪",0],["оранжевый","to'q sariq","🟠",0],
+["один","bir","1️⃣",1],["два","ikki","2️⃣",1],["три","uch","3️⃣",1],["четыре","to'rt","4️⃣",1],["пять","besh","5️⃣",1],["шесть","olti","6️⃣",1],["семь","yetti","7️⃣",1],["восемь","sakkiz","8️⃣",1],["девять","to'qqiz","9️⃣",1],["десять","o'n","🔟",1],
+["кошка","mushuk","🐱",2],["собака","it","🐶",2],["корова","sigir","🐮",2],["лошадь","ot","🐴",2],["птица","qush","🐦",2],["рыба","baliq","🐟",2],["заяц","quyon","🐰",2],["лев","sher","🦁",2],["медведь","ayiq","🐻",2],["курица","tovuq","🐔",2],
+["яблоко","olma","🍎",3],["банан","banan","🍌",3],["виноград","uzum","🍇",3],["дыня","qovun","🍈",3],["арбуз","tarvuz","🍉",3],["лимон","limon","🍋",3],["груша","nok","🍐",3],["клубника","qulupnay","🍓",3],
+["мама","ona","👩",4],["папа","ota","👨",4],["сестра","opa-singil","👧",4],["брат","aka-uka","👦",4],["бабушка","buvi","👵",4],["дедушка","bobo","👴",4],["семья","oila","👪",4],
+["глаз","ko'z","👁️",5],["ухо","quloq","👂",5],["нос","burun","👃",5],["рот","og'iz","👄",5],["рука","qo'l","✋",5],["нога","oyoq","🦶",5],["голова","bosh","🙂",5],["зуб","tish","🦷",5],
+["шапка","shapka","🧢",6],["рубашка","ko'ylak","👕",6],["платье","ko'ylak (qizlar)","👗",6],["обувь","poyabzal","👟",6],["носки","paypoq","🧦",6],["куртка","kurtka","🧥",6],["брюки","shim","👖",6],
+["хлеб","non","🍞",7],["молоко","sut","🥛",7],["вода","suv","💧",7],["яйцо","tuxum","🥚",7],["сыр","pishloq","🧀",7],["чай","choy","🍵",7],["рис","guruch","🍚",7],["торт","tort","🎂",7],
+["книга","kitob","📖",8],["ручка","ruchka","🖊️",8],["карандаш","qalam","✏️",8],["портфель","portfel","🎒",8],["учитель","o'qituvchi","🧑‍🏫",8],["школа","maktab","🏫",8],["парта","parta","🪑",8],["линейка","chizg'ich","📏",8],
+["бегать","yugurmoq","🏃",9],["есть","yemoq","🍽️",9],["спать","uxlamoq","😴",9],["читать","o'qimoq","📚",9],["писать","yozmoq","✍️",9],["плавать","suzmoq","🏊",9],["прыгать","sakramoq","🤸",9],["петь","qo'shiq aytmoq","🎤",9],["рисовать","rasm chizmoq","🎨",9],["играть","o'ynamoq","⚽",9],
+["большой","katta","🐘",10],["маленький","kichik","🐭",10],["горячий","issiq","🔥",10],["холодный","sovuq","🧊",10],["весёлый","xursand","😊",10],["грустный","xafa","😢",10],["быстрый","tez","🚀",10],["медленный","sekin","🐢",10],
+["солнце","quyosh","☀️",11],["дождь","yomg'ir","🌧️",11],["снег","qor","❄️",11],["ветер","shamol","🌬️",11],["облако","bulut","☁️",11],["парк","bog'","🏞️",11],["магазин","do'kon","🏪",11],["больница","shifoxona","🏥",11],["дом","uy","🏠",11]];
+const RU_ABC=[["А","а"],["Б","б"],["В","в"],["Г","г"],["Д","д"],["Е","е"],["Ж","ж"],["З","з"],["И","и"],["К","к"],["Л","л"],["М","м"],["Н","н"],["О","о"],["П","п"],["Р","р"],["С","с"],["Т","т"],["У","у"],["Ф","ф"],["Х","х"],["Ц","ц"],["Ч","ч"],["Ш","ш"],["Ы","ы"],["Э","э"],["Ю","ю"],["Я","я"]];
+const RU_PHR=[["Доброе утро","Xayrli tong"],["Спокойной ночи","Xayrli tun"],["Спасибо","Rahmat"],["Привет","Salom"],["До свидания","Xayr"],["Пожалуйста","Iltimos"],["Как дела?","Ishlar qalay?"],["Хорошо","Yaxshi"],["Как тебя зовут?","Isming nima?"],["Сколько тебе лет?","Necha yoshdasan?"],["Я люблю яблоки","Men olmani yaxshi ko'raman"],["Открой дверь","Eshikni och"]];
+const RU_GR=[["Это ___ кошка.","моя",["моя","мой","моё"]],["Это ___ дом.","мой",["моя","мой","мои"]],["Я ___ в школу.","иду",["иду","идёт","идут"]],["Он ___ книгу.","читает",["читаю","читает","читают"]],["Мы ___ в футбол.","играем",["играем","играет","играю"]],["У меня ___ собака.","есть",["есть","нет","был"]],["Она ___ песню.","поёт",["пою","поёт","поют"]],["Я ___ молоко.","пью",["пью","пьёт","пьют"]]];
+const RU_QA=[["Как тебя зовут?","Меня зовут Али.",["Меня зовут Али.","Мне девять лет.","Я из Ташкента."]],["Сколько тебе лет?","Мне восемь лет.",["Мне восемь лет.","Меня зовут Азиз.","Хорошо."]],["Как дела?","Хорошо, спасибо.",["Хорошо, спасибо.","Мне десять лет.","Это кошка."]],["Откуда ты?","Я из Узбекистана.",["Я из Узбекистана.","Я люблю чай.","Это красный."]],["Что это? 🐱","Это кошка.",["Это кошка.","Это собака.","Это яблоко."]]];
+
+const OBJ=["🍎","⭐","🎈","🐟","🌸","🍪","⚽","🚗"];
+function opts(correct,wrongs,n=4){const w=shuf([...new Set(wrongs.filter(x=>x!==correct))]).slice(0,n-1);const o=shuf([correct,...w]);return{o,a:o.indexOf(correct)}}
+function numOpts(c,spread=3){const s=new Set([c]);let g=0;while(s.size<4&&g++<50){const v=c+ri(-spread,spread);if(v>=0&&v!==c)s.add(v)}while(s.size<4)s.add(c+s.size*2);const o=shuf([...s]);return{o:o.map(String),a:o.indexOf(c)}}
+
+/* --- Matematika: eshik raqamiga qarab mavzu --- */
+function mathQ(g){
+  // yoshga moslash: 6-7 yoshlilar uchun sonlar biroz kichikroq
+  const k=AGE<=6?0.75:AGE===7?0.88:AGE>=10?1.15:1;
+  const lim=n=>Math.max(5,Math.round(n*k));
+  let t,pic="",c,sp=3,q;
+  const topic=g<10?0:g<20?1:g<30?2:g<45?3:g<60?4:g<75?5:g<90?6:g<105?7:8;
+  const tp=R()<0.65?topic:ri(0,topic); // 65% yangi mavzu, 35% takrorlash
+  switch(tp){
+    case 0:{const a=ri(1,Math.min(5,lim(5))),b=ri(1,Math.min(4,lim(4)));const o=pick(OBJ);pic=o.repeat(a)+" + "+o.repeat(b);t="Hammasi nechta?";c=a+b;break}
+    case 1:{const L=lim(10);if(R()<.5){const a=ri(1,L-1),b=ri(1,L-a);t=`${a} + ${b} = ?`;c=a+b}else{const a=ri(2,L),b=ri(1,a-1);t=`${a} − ${b} = ?`;c=a-b}break}
+    case 2:{const L=lim(20);const r=R();if(r<.35){const a=ri(5,L-3),b=ri(2,L-a);t=`${a} + ${b} = ?`;c=a+b}else if(r<.7){const a=ri(8,L),b=ri(2,a-2);t=`${a} − ${b} = ?`;c=a-b}else{const a=ri(1,L),b=ri(1,L);if(a===b)return mathQ(g);t=`Qaysi katta?`;pic=`${a}   ?   ${b}`;return{t,pic,...opts(String(Math.max(a,b)),[String(Math.min(a,b))],2)}}break}
+    case 3:{const L=lim(100);const r=R();if(r<.4){const a=ri(1,L/10-1)*10,b=ri(1,(L-a)/10)*10;t=`${a} + ${b} = ?`;c=a+b;sp=20}else if(r<.75){const a=ri(10,L-10),b=ri(1,9);t=`${a} + ${b} = ?`;c=a+b}else{const b=ri(2,9),a=ri(1,L-b-1);t=`${a} + ? = ${a+b}`;c=b}break}
+    case 4:{const L=lim(100);if(R()<.5){const a=ri(15,L-20),b=ri(12,L-a);t=`${a} + ${b} = ?`;c=a+b;sp=10}else{const a=ri(30,L),b=ri(11,a-5);t=`${a} − ${b} = ?`;c=a-b;sp=10}
+      if(R()<.3){const n=ri(5,25),m=ri(3,15);t=`Alida ${n} ta olma bor edi. Unga yana ${m} ta berishdi. Nechta bo'ldi?`;c=n+m}break}
+    case 5:{const tb=pick(AGE<=7?[2,5,10]:[2,3,4,5,10]),b=ri(1,10);t=`${tb} × ${b} = ?`;c=tb*b;sp=tb;break}
+    case 6:{const a=ri(2,9),b=ri(2,10);if(R()<.6){t=`${a} × ${b} = ?`;c=a*b;sp=a}else{t=`${a*b} : ${a} = ?`;c=b}break}
+    case 7:{const r=R();if(r<.35){const a=ri(2,9),b=ri(2,9),d=ri(1,20);t=`${a} × ${b} + ${d} = ?`;c=a*b+d;sp=6}else if(r<.65){const p=ri(2,6)*500,m=ri(1,4)*1000;t=`Non ${p} so'm, sut ${m} so'm. Jami qancha?`;c=p+m;sp=1000;return{t,pic:"🍞 + 🥛",...numOpts(c,sp)}}else{const h=ri(1,11),add=ri(1,4);t=`Soat ${h}:00. ${add} soatdan keyin soat necha bo'ladi?`;c=(h+add-1)%12+1;pic="🕐"}break}
+    default:{const r=R();if(r<.5){const n=pick([4,6,8,10,12,16,20,24]);t=`${n} ning yarmi nechaga teng?`;c=n/2;pic="½"}else if(r<.75){const n=pick([4,8,12,16,20,40]);t=`${n} ning choragi nechaga teng?`;c=n/4;pic="¼"}else{const a=ri(100,900),b=ri(10,99);t=`${a} + ${b} = ?`;c=a+b;sp=10}}
+  }
+  return{t,pic,...numOpts(c,sp)};
+}
+
+/* --- Til savollari (ingliz va rus bir xil tuzilishda) --- */
+function langQ(g,L){
+  const W=L==="en"?EN:RU, PHR=L==="en"?EN_PHR:RU_PHR, GR=L==="en"?EN_GR:RU_GR, QA=L==="en"?EN_QA:RU_QA, lang=L==="en"?"en-US":"ru-RU";
+  const maxTopic=Math.min(11,Math.floor(g/10)+ (g<30?1:2));
+  const s=Math.floor(g/30); // fasl
+  const kinds=s===0?["pic2w","w2uz","listen"].concat(L==="ru"?["abc"]:[]):s===1?["pic2w","w2uz","uz2w","listen"]:s===2?["w2uz","uz2w","listen","phr"]:["phr","gr","qa","uz2w","listen"];
+  const kind=pick(kinds);
+  if(kind==="abc"){const [B,sm]=pick(RU_ABC);return{t:"Kichik harfini top",pic:B,txt:1,...opts(sm,RU_ABC.map(x=>x[1]),4),say:B.toLowerCase(),lang}}
+  if(kind==="phr"){const [p,u]=pick(PHR);return R()<.5?{t:"Bu nima degani?",pic:p,txt:1,...opts(u,PHR.map(x=>x[1]),4),say:p,lang}:{t:`"${u}" — qanday aytiladi?`,pic:"💬",...opts(p,PHR.map(x=>x[0]),4),lang}}
+  if(kind==="gr"){const [q,a,o]=pick(GR);return{t:"Bo'sh joyga mos so'z",pic:q,txt:1,...opts(a,o,3),lang}}
+  if(kind==="qa"){const [q,a,o]=pick(QA);return{t:"To'g'ri javobni tanla",pic:q,txt:1,...opts(a,o,3),say:q,lang}}
+  // so'z savollari: yangi mavzuga 65% ustunlik
+  const top=R()<.65?Math.min(maxTopic,Math.floor((g%30)/30*(maxTopic+1))+Math.max(0,maxTopic-3)):ri(0,maxTopic);
+  let pool=W.filter(w=>w[3]===Math.min(top,maxTopic));if(pool.length<4)pool=W.filter(w=>w[3]<=maxTopic);
+  const w=pick(pool), near=W.filter(x=>x[3]===w[3]);
+  if(kind==="pic2w")return{t:"Bu nima?",pic:w[2],...opts(w[0],near.map(x=>x[0]),4),say:w[0],lang};
+  if(kind==="w2uz")return{t:"O'zbekchasi qaysi?",pic:w[0],txt:1,...opts(w[1],near.map(x=>x[1]),4),say:w[0],lang};
+  if(kind==="uz2w")return{t:`"${w[1]}" — ${L==="en"?"inglizchasi":"ruschasi"}?`,pic:w[2],...opts(w[0],near.map(x=>x[0]),4),lang};
+  return{t:"Eshit va rasmni tanla",pic:"🔊",...opts(w[2],near.map(x=>x[2]),4),say:w[0],lang,auto:1,big:1};
+}
+function makeQ(subj,g){return subj==="math"?mathQ(g):langQ(g,subj==="eng"?"en":"ru")}
+
+/* ================= Holat (server yoki telefon) ================= */
+const LSK="kk_eshik_v1";
+let P={coins:0,subj:{math:{done:0,last:"",stars:[]},eng:{done:0,last:"",stars:[]},rus:{done:0,last:"",stars:[]}}};
+let SERVER=false, SUB="math", SEASON=0;
+try{const s=JSON.parse(localStorage.getItem(LSK));if(s&&s.subj)P=s}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LSK,JSON.stringify(P))}catch(e){}};
+async function load(){
+  try{const r=await fetch("/api/progress",{credentials:"same-origin",cache:"no-store"});if(r.ok){const j=await r.json();if(j.configured&&j.progress){SERVER=true;P=j.progress;if(j.today&&!TEST)serverDay=j.today}}}catch(e){}
+  try{const r=await fetch("/api/auth?a=me",{credentials:"same-origin"});if(r.ok){const j=await r.json();if(j.user&&j.user.childAge)AGE=+j.user.childAge}}catch(e){}
+  SEASON=Math.min(SEASONS-1,Math.floor(P.subj[SUB].done/DOORS_PER_SEASON));render();
+}
+let serverDay=null;
+const day=()=>dayOverride||serverDay||today();
+
+/* ================= Xarita ================= */
+function canPlayToday(s){return s.last!==day()}
+function render(){
+  const s=P.subj[SUB];$("coins").textContent=P.coins;
+  const se=SEAS[SEASON];document.body.style.background=se.bg;document.documentElement.style.setProperty("--sc",se.c);document.documentElement.style.setProperty("--sc2",se.bg);
+  $("seasons").innerHTML=SEAS.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===SEASON}" ${s.done<i*DOORS_PER_SEASON?"disabled":""}>${x.i} ${x.n}</button>`).join("");
+  $("seasons").querySelectorAll("button").forEach(b=>b.onclick=()=>{SEASON=+b.dataset.i;render()});
+  const base=SEASON*DOORS_PER_SEASON, doneIn=Math.max(0,Math.min(DOORS_PER_SEASON,s.done-base));
+  $("sIcon").textContent=se.i;$("sName").textContent=`${se.n} · ${SUBJ[SUB]}`;$("sInfo").textContent=`${doneIn} / ${DOORS_PER_SEASON} eshik ochildi`;$("sBar").style.width=doneIn/DOORS_PER_SEASON*100+"%";
+  const all=s.done>=SEASONS*DOORS_PER_SEASON;
+  if(all){$("nextTxt").textContent="Barcha eshiklar ochildi! Sen chempionsan!";$("nextTime").textContent="🏆"}
+  else if(canPlayToday(s)){$("nextTxt").textContent=`Bugungi eshik: ${s.done+1}-eshik`;$("nextTime").textContent="Ochish →"}
+  else{$("nextTxt").textContent="Bugungi eshik ochildi! Keyingisi ertaga:";tick()}
+  let h="";
+  for(let i=0;i<DOORS_PER_SEASON;i++){
+    const g=base+i, boss=(i+1)%10===0, chest=(i+1)%5===0&&!boss;
+    const st=g<s.done?"done":(g===s.done&&canPlayToday(s))?"today":"locked";
+    const x=[50,72,82,68,46,26,16,30][i%8];
+    const stars=g<s.done?"★".repeat(s.stars[g]||1)+"☆".repeat(3-(s.stars[g]||1)):"";
+    const lb=st==="today"?"Bugun":g===s.done?"Ertaga":boss?"Boss":"";
+    h+=`<div style="padding-left:calc(${x}% - 48px)"><button class="door ${st}${boss?" boss":""}" data-g="${g}" aria-label="${g+1}-eshik"><span class="dd">${st==="locked"?'<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="2.4" fill="none"/></svg>':boss?"👑":g+1}<span class="knob"></span></span>${chest?'<span class="chest">🎁</span>':""}<span class="st">${stars}</span>${lb?`<span class="lb">${lb}</span>`:""}</button></div>`;
+  }
+  $("path").innerHTML=h;
+  $("path").querySelectorAll(".door").forEach(b=>b.onclick=()=>openDoor(+b.dataset.g));
+  const cur=$("path").querySelector(".door.today")||$("path").querySelector(`.door[data-g="${s.done}"]`);
+  if(cur&&!render.scrolled){render.scrolled=1;setTimeout(()=>cur.scrollIntoView({block:"center",behavior:"smooth"}),300)}
+}
+$("next").onclick=()=>{const s=P.subj[SUB];if(canPlayToday(s)&&s.done<SEASONS*DOORS_PER_SEASON)openDoor(s.done)};
+let tT=null;function tick(){clearTimeout(tT);const s=P.subj[SUB];if(canPlayToday(s)){render();return}
+  const now=Date.now()+5*36e5, mid=Date.parse(new Date(now).toISOString().slice(0,10)+"T00:00:00Z")+864e5, left=Math.max(0,mid-now);
+  const hh=String(Math.floor(left/36e5)).padStart(2,"0"),mm=String(Math.floor(left%36e5/6e4)).padStart(2,"0"),ss=String(Math.floor(left%6e4/1e3)).padStart(2,"0");
+  $("nextTime").textContent=`${hh}:${mm}:${ss}`;if(left<1000&&!dayOverride){serverDay=null;setTimeout(render,1500)}tT=setTimeout(tick,1000)}
+document.querySelectorAll(".subj button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".subj button").forEach(x=>x.setAttribute("aria-pressed",x===b));SUB=b.dataset.s;SEASON=Math.min(SEASONS-1,Math.floor(P.subj[SUB].done/DOORS_PER_SEASON));render.scrolled=0;render()});
+function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,2600)}
+
+/* ================= Eshik sinovi ================= */
+let G=null;
+function openDoor(g){
+  const s=P.subj[SUB];
+  if(g>s.done){toast("Bu eshik hali yopiq. Avval oldingi eshiklarni och!");return}
+  if(g===s.done&&!canPlayToday(s)){toast("Bugungi eshikni ochding! Keyingisi ertaga ochiladi.");return}
+  const boss=(g%DOORS_PER_SEASON+1)%10===0, n=boss?Q_PER_BOSS:Q_PER_DOOR;
+  G={g,boss,n,i:0,ok:0,miss:0,replay:g<s.done,qs:[]};
+  const seen=new Set();for(let k=0;k<n;k++){let q,tr=0;do{q=makeQ(SUB,g)}while(seen.has(q.t+q.pic)&&tr++<12);seen.add(q.t+q.pic);G.qs.push(q)}
+  $("play").hidden=false;document.body.style.overflow="hidden";showQ();
+}
+function speak(text,lang){try{if(!("speechSynthesis"in window)||!text)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang||"en-US";u.rate=.85;const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith((lang||"en").slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function showQ(){
+  const q=G.qs[G.i];$("prog").style.width=G.i/G.n*100+"%";$("hearts").textContent=`${G.i+1}/${G.n}`;$("fb").textContent="";
+  const pic=$("pic");pic.textContent=q.pic||"";pic.className="pic"+(q.txt?" txt":"");$("qt").textContent=q.t;
+  $("say").hidden=!q.say;$("say").onclick=()=>speak(q.say,q.lang);if(q.auto)setTimeout(()=>speak(q.say,q.lang),250);
+  $("opts").innerHTML=q.o.map((o,k)=>`<button data-k="${k}" style="${q.big?"font-size:44px":""}">${String(o).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}</button>`).join("");
+  $("opts").querySelectorAll("button").forEach(b=>b.onclick=()=>answer(+b.dataset.k,b));
+}
+const PRAISE=["Barakalla!","Zo'r!","To'ppa-to'g'ri!","Ajoyib!","Qoyil!"];
+function answer(k,btn){
+  const q=G.qs[G.i];if($("opts").dataset.lock==="1")return;$("opts").dataset.lock="1";
+  const ok=k===q.a;const all=$("opts").querySelectorAll("button");all[q.a].classList.add("ok");if(!ok)btn.classList.add("no");
+  if(ok){G.ok++;$("fb").textContent=pick(PRAISE);$("fb").style.color="#15803D";beep(1)}else{G.miss++;$("fb").textContent="To'g'ri javob: "+q.o[q.a];$("fb").style.color="#B91C1C";beep(0)}
+  if(q.say&&!q.auto&&ok)speak(q.say,q.lang);
+  setTimeout(()=>{$("opts").dataset.lock="0";G.i++;if(G.i<G.n)showQ();else finish()},ok?850:1600);
+}
+let AC=null;function beep(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);o.type="triangle";const t=AC.currentTime;o.frequency.setValueAtTime(ok?660:220,t);if(ok)o.frequency.setValueAtTime(990,t+.09);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.start(t);o.stop(t+.32)}catch(e){}}
+async function finish(){
+  $("prog").style.width="100%";
+  const ratio=G.ok/G.n, pass=ratio>=PASS, stars=ratio>=1?3:ratio>=.875?2:1;
+  let html="";
+  if(!pass){
+    html=`<div class="bigd">🚪</div><h2>Yana bir urinish!</h2><p>${G.ok} / ${G.n} to'g'ri. Eshikni ochish uchun kamida ${Math.ceil(G.n*PASS)} ta kerak.</p><button class="btn org" id="again">Qayta urinish</button><button class="btn soft" id="close">Xaritaga qaytish</button>`;
+  }else{
+    let coins=0,err="";
+    if(SERVER){try{const r=await fetch("/api/progress",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"complete",subject:SUB,door:G.g,stars})});const j=await r.json();if(r.ok&&j.progress){P=j.progress;coins=j.coins||0}else err=j.error||"Saqlanmadi"}catch(e){err="Internet yo'q: natija saqlanmadi"}}
+    else{const s=P.subj[SUB];if(G.g<s.done){s.stars[G.g]=Math.max(s.stars[G.g]||0,stars)}else{coins=10+stars*5+((G.g+1)%5===0?20:0)+((G.g+1)%10===0?30:0)+((G.g+1)%30===0?100:0);s.done=G.g+1;s.last=day();s.stars[G.g]=stars;P.coins+=coins}saveLocal()}
+    const seasonEnd=(G.g+1)%DOORS_PER_SEASON===0&&!G.replay;
+    html=`<div class="bigd">${seasonEnd?"🏆":G.boss?"👑":"🚪✨"}</div><h2>${seasonEnd?SEAS[Math.floor(G.g/30)].n+" fasli tugadi!":G.replay?"Yana bir bor zo'r!":(G.g+1)+"-eshik ochildi!"}</h2><div class="stars">${"★".repeat(stars)}${"☆".repeat(3-stars)}</div><p>${G.ok} / ${G.n} to'g'ri javob</p>${coins?`<p style="color:#B45309;font-size:20px">+${coins} tanga</p>`:""}${(G.g+1)%5===0&&!G.replay&&!G.boss?"<p>🎁 Sovg'a sandig'i ochildi!</p>":""}${err?`<p style="color:#B91C1C">${err}</p>`:""}<p>${G.replay?"":"Keyingi eshik ertaga ochiladi. Ertaga albatta qayt!"}</p><button class="btn org" id="close">Xaritaga qaytish</button>`;
+    confetti();
+  }
+  $("resCard").innerHTML=html;$("res").hidden=false;
+  const close=()=>{$("res").hidden=true;$("play").hidden=true;document.body.style.overflow="";SEASON=Math.min(SEASONS-1,Math.floor(P.subj[SUB].done/DOORS_PER_SEASON));render.scrolled=0;render()};
+  $("close").onclick=close;if($("again"))$("again").onclick=()=>{$("res").hidden=true;openDoor(G.g)};
+}
+$("quit").onclick=()=>{if(confirmQuit())return};
+function confirmQuit(){$("play").hidden=true;document.body.style.overflow="";speechSynthesis&&speechSynthesis.cancel();render();return true}
+function confetti(){const c=$("conf"),cols=["#FFC531","#FF6A1A","#5A2DFF","#16A34A","#0EA5E9","#EC4899"];c.innerHTML=Array.from({length:60},()=>`<i style="left:${R()*100}%;background:${pick(cols)};animation-delay:${R()*.5}s;animation-duration:${1.2+R()}s"></i>`).join("");setTimeout(()=>c.innerHTML="",2600)}
+
+if(TEST)window.__eshik={setDay:d=>{dayOverride=d;render()},P:()=>P,q:(s,g)=>makeQ(s,g),open:openDoor,state:()=>G,answerRight:()=>{const q=G.qs[G.i];answer(q.a,$("opts").querySelectorAll("button")[q.a])},server:()=>SERVER};
+load();
+if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
