@@ -4,8 +4,12 @@
 import crypto from "node:crypto";
 
 const env = (k) => (typeof process !== "undefined" && process.env ? process.env[k] : undefined);
-const kvUrl = () => env("KV_REST_API_URL") || env("UPSTASH_REDIS_REST_URL");
-const kvTok = () => env("KV_REST_API_TOKEN") || env("UPSTASH_REDIS_REST_TOKEN");
+// Accept any prefix the Vercel integration was given (KV_, STORAGE_, UPSTASH_REDIS_ ...).
+const findEnv = (suffix) => {
+  try { const k = Object.keys(process.env).find((x) => x.endsWith(suffix) && !x.includes("READ_ONLY")); return k ? process.env[k] : undefined; } catch (e) { return undefined; }
+};
+const kvUrl = () => env("KV_REST_API_URL") || env("UPSTASH_REDIS_REST_URL") || findEnv("_REST_API_URL") || findEnv("_REDIS_REST_URL");
+const kvTok = () => env("KV_REST_API_TOKEN") || env("UPSTASH_REDIS_REST_TOKEN") || findEnv("_REST_API_TOKEN") || findEnv("_REDIS_REST_TOKEN");
 
 export const configured = () => !!(kvUrl() && kvTok());
 export const adminPassword = () => env("ADMIN_PASSWORD") || "";
