@@ -4,7 +4,7 @@
 //   POST /api/auth {a:"logout"}
 import {
   configured, cmd, json, withCookies, cookie, normPhone, getUser, saveUser, checkPassword, openSession,
-  sessionUser, publicUser, status, limited, ip, getCookie, SESSION_DAYS, fmtPhone,
+  sessionUser, publicUser, status, limited, ip, getCookie, SESSION_DAYS, fmtPhone, hashPassword, today,
 } from "./_lib/kv.js";
 
 export default {
@@ -30,6 +30,26 @@ export default {
         return withCookies(json({ ok: true }), [cookie("kk_s", "", 0)]);
       }
 
+      if (b.a === "register") {
+        const phone = normPhone(b.phone);
+        const clean = (x, n = 60) => String(x ?? "").replace(/[\u0000-\u001f]/g, " ").trim().slice(0, n);
+        const name = clean(b.name), surname = clean(b.surname), child = clean(b.child);
+        const age = Math.round(Number(b.childAge));
+        const pw = String(b.password || "");
+        if (!phone) return json({ error: "Telefon raqam noto'g'ri. Masalan: 90 123 45 67" }, 400);
+        if (name.length < 2 || surname.length < 2) return json({ error: "Ism va familiyani kiriting." }, 400);
+        if (!(age >= 4 && age <= 14)) return json({ error: "Bolaning yoshini kiriting (4–14)." }, 400);
+        if (pw.length < 6) return json({ error: "Parol kamida 6 ta belgidan iborat bo'lsin." }, 400);
+        if (await limited("reg:" + ip(req), 5, 3600)) return json({ error: "Juda ko'p so'rov. Birozdan keyin urinib ko'ring." }, 429);
+        if (await getUser(phone)) return json({ error: "Bu raqam allaqachon ro'yxatdan o'tgan. Kirish sahifasidan kiring." }, 409);
+        const u = { phone, name, surname, child, childAge: age, pending: true, blocked: false, until: today(), maxDev: 2,
+          pass: hashPassword(pw), created: new Date().toISOString(), requested: new Date().toISOString(), logins: 0, source: "site" };
+        await saveUser(u);
+        await cmd("SADD", "requests", phone);
+        const sid = await openSession(u);
+        return withCookies(json({ ok: true, user: publicUser(u) }), [cookie("kk_s", sid, SESSION_DAYS * 86400)]);
+      }
+
       if (b.a === "login") {
         const phone = normPhone(b.phone);
         const pw = String(b.password || "");
@@ -39,6 +59,7 @@ export default {
         const u = await getUser(phone);
         if (!u || !checkPassword(pw, u.pass)) return json({ error: "Telefon raqam yoki parol noto'g'ri." }, 401);
         const st = status(u);
+        if (st === "pending") return json({ error: "So'rovingiz qabul qilingan va ko'rib chiqilmoqda. Ruxsat berilgach o'yinlar ochiladi.", code: "pending" }, 403);
         if (st === "blocked") return json({ error: "Bu hisob vaqtincha to'xtatilgan. Biz bilan bog'laning.", code: "blocked" }, 403);
         if (st === "expired") return json({ error: `Obuna muddati ${u.until.split("-").reverse().join(".")} kuni tugagan. Davom ettirish uchun biz bilan bog'laning.`, code: "expired" }, 403);
         const sid = await openSession(u);

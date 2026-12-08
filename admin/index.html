@@ -50,12 +50,12 @@ label{display:block;font-weight:800;margin:12px 0 6px;font-size:14px;color:var(-
 .steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:30px;height:30px;border-radius:10px;background:var(--brand);color:#fff;font:800 16px/30px 'Baloo 2',system-ui,sans-serif;text-align:center}
 code{background:var(--soft);padding:2px 6px;border-radius:6px;font-weight:800;color:var(--deep)}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:18px}
-@media(min-width:720px){.stats{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:720px){.stats{grid-template-columns:repeat(6,1fr)}}
 .stat{background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 2px 0 var(--line);cursor:pointer;border:2px solid transparent}
 .stat.on{border-color:var(--brand)}
 .stat b{display:block;font:800 32px/1 'Baloo 2',system-ui,sans-serif;color:var(--deep)}
 .stat span{font-weight:800;color:var(--mut);font-size:13px}
-.stat.t-a b{color:var(--grn)}.stat.t-w b{color:var(--amb)}.stat.t-x b{color:var(--red)}.stat.t-k b{color:var(--mut)}
+.stat.t-p b{color:#C2410C}.stat.t-p{background:#FFF4EC}.stat.t-a b{color:var(--grn)}.stat.t-w b{color:var(--amb)}.stat.t-x b{color:var(--red)}.stat.t-k b{color:var(--mut)}
 .grid{display:grid;gap:18px}
 @media(min-width:980px){.grid{grid-template-columns:360px 1fr;align-items:start}}
 .hd{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
@@ -70,7 +70,7 @@ td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr.u{cursor:pointer}tr.u:hover td{background:#FBFAFF}
 .nm b{display:block;font-weight:800}.nm small{color:var(--mut);font-weight:700}
 .badge{display:inline-block;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;white-space:nowrap}
-.b-active{background:#E8F7EE;color:var(--grn)}.b-soon{background:#FEF3C7;color:var(--amb)}.b-expired{background:#FDECEA;color:var(--red)}.b-blocked{background:#ECEAF3;color:var(--mut)}
+.b-pending{background:#FFE7D6;color:#B84300}.b-active{background:#E8F7EE;color:var(--grn)}.b-soon{background:#FEF3C7;color:var(--amb)}.b-expired{background:#FDECEA;color:var(--red)}.b-blocked{background:#ECEAF3;color:var(--mut)}
 .mut{color:var(--mut);font-weight:700;font-size:13px}
 .empty{padding:30px 10px;text-align:center;color:var(--mut);font-weight:800}
 @media(max-width:719px){thead{display:none}table,tbody,tr,td{display:block}tr.u{border:2px solid var(--line);border-radius:16px;margin-bottom:10px;padding:6px 4px;background:#fff}td{border:0;padding:5px 10px}td[data-l]::before{content:attr(data-l)": ";color:var(--mut);font-weight:800;font-size:12px}}
@@ -123,8 +123,8 @@ tr.u{cursor:pointer}tr.u:hover td{background:#FBFAFF}
     <div class="grid">
       <form class="card" id="fNew" autocomplete="off">
         <div class="hd"><h2>Yangi mijoz</h2></div>
-        <label for="nName">Ota-ona ismi</label><input class="in" id="nName" placeholder="Masalan: Dilnoza">
-        <label for="nChild">Bola ismi</label><input class="in" id="nChild" placeholder="Masalan: Aziz">
+        <div class="row c2"><div><label for="nName">Ota-ona ismi</label><input class="in" id="nName" placeholder="Dilnoza"></div><div><label for="nSur">Familiya</label><input class="in" id="nSur" placeholder="Karimova"></div></div>
+        <div class="row c2"><div><label for="nChild">Bola ismi</label><input class="in" id="nChild" placeholder="Aziz"></div><div><label for="nAge">Bola yoshi</label><input class="in" id="nAge" type="number" min="4" max="14" placeholder="8"></div></div>
         <label for="nPhone">Telefon raqam (login)</label>
         <div class="ph"><span>+998</span><input id="nPhone" inputmode="tel" placeholder="90 123 45 67" required></div>
         <label>Obuna muddati</label>
@@ -160,9 +160,18 @@ tr.u{cursor:pointer}tr.u:hover td{background:#FBFAFF}
 <div class="modal" id="mUser"><form class="card" id="fUser">
   <div class="hd"><h2 id="uTitle">Mijoz</h2><span class="badge" id="uBadge"></span></div>
   <div class="mut" id="uMeta"></div>
+  <div id="uApprove" class="card" style="background:#FFF4EC;box-shadow:none;margin-top:12px" hidden>
+    <b style="color:#B84300">Saytdan kelgan so'rov</b>
+    <p class="mut" style="margin:4px 0 10px">Mijoz bilan bog'lanib to'lovni qabul qilgach, muddatni tanlab ruxsat bering. U o'zi qo'ygan parol bilan kiradi.</p>
+    <div class="acts" style="margin-top:0"><button type="button" class="btn org" data-ok="1">Ruxsat: 1 oy</button><button type="button" class="btn org" data-ok="3">3 oy</button><button type="button" class="btn org" data-ok="6">6 oy</button><button type="button" class="btn org" data-ok="12">1 yil</button><button type="button" class="btn red" id="bRej">Rad etish</button></div>
+  </div>
   <div class="row c2">
     <div><label for="uName">Ota-ona ismi</label><input class="in" id="uName"></div>
+    <div><label for="uSur">Familiya</label><input class="in" id="uSur"></div>
+  </div>
+  <div class="row c2">
     <div><label for="uChild">Bola ismi</label><input class="in" id="uChild"></div>
+    <div><label for="uAge">Bola yoshi</label><input class="in" id="uAge" type="number" min="4" max="14"></div>
   </div>
   <div class="row c2">
     <div><label for="uUntil">Obuna tugash sanasi</label><input class="in" id="uUntil" type="date"></div>
@@ -203,16 +212,16 @@ async function api(body,get){const r=await fetch("/api/admin"+(get?"?a="+get:"")
   if(!r.ok)throw new Error(j.error||("Xato "+r.status));return j}
 function phoneMask(el){el.addEventListener("input",()=>{let d=el.value.replace(/\D/g,"");if(d.startsWith("998")&&d.length>9)d=d.slice(3);d=d.slice(0,9);el.value=[d.slice(0,2),d.slice(2,5),d.slice(5,7),d.slice(7,9)].filter(Boolean).join(" ")})}
 phoneMask($("nPhone"));
-function kind(u){return u.status==="active"&&u.days<=7?"soon":u.status}
-function badge(u){const k=kind(u);return k==="active"?`Faol · ${u.days} kun`:k==="soon"?(u.days===0?"Bugun tugaydi":`${u.days} kun qoldi`):k==="expired"?"Tugagan":"To'xtatilgan"}
-function renderStats(){const c={all:USERS.length,active:0,soon:0,expired:0,blocked:0};USERS.forEach(u=>{const k=kind(u);if(k==="active"||k==="soon")c.active++;if(k==="soon")c.soon++;if(k==="expired")c.expired++;if(k==="blocked")c.blocked++});
-  const S=[["all","Jami mijozlar",""],["active","Faol","t-a"],["soon","7 kunda tugaydi","t-w"],["expired","Muddati tugagan","t-x"],["blocked","To'xtatilgan","t-k"]];
+function kind(u){return u.pending?"pending":u.status==="active"&&u.days<=7?"soon":u.status}
+function badge(u){const k=kind(u);if(k==="pending")return"Yangi so'rov";return k==="active"?`Faol · ${u.days} kun`:k==="soon"?(u.days===0?"Bugun tugaydi":`${u.days} kun qoldi`):k==="expired"?"Tugagan":"To'xtatilgan"}
+function renderStats(){const c={pending:0,all:USERS.length,active:0,soon:0,expired:0,blocked:0};USERS.forEach(u=>{const k=kind(u);if(k==="pending")c.pending++;if(k==="active"||k==="soon")c.active++;if(k==="soon")c.soon++;if(k==="expired")c.expired++;if(k==="blocked")c.blocked++});
+  const S=[["pending","Yangi so'rovlar","t-p"],["all","Jami mijozlar",""],["active","Faol","t-a"],["soon","7 kunda tugaydi","t-w"],["expired","Muddati tugagan","t-x"],["blocked","To'xtatilgan","t-k"]];
   $("stats").innerHTML=S.map(([k,t,c2])=>`<div class="stat ${c2} ${FILTER===k?"on":""}" data-f="${k}"><b>${c[k]}</b><span>${t}</span></div>`).join("");
   $("stats").querySelectorAll(".stat").forEach(s=>s.onclick=()=>{FILTER=s.dataset.f;render()})}
 function render(){renderStats();const q=$("q").value.trim().toLowerCase(),qd=q.replace(/\D/g,"");
-  const L=USERS.filter(u=>{const k=kind(u);if(FILTER==="active"&&!(k==="active"||k==="soon"))return false;if(FILTER!=="all"&&FILTER!=="active"&&k!==FILTER)return false;
-    if(!q)return true;return (u.name+" "+u.child+" "+u.note).toLowerCase().includes(q)||(qd&&u.phone.includes(qd))});
-  $("list").innerHTML=L.length?L.map(u=>`<tr class="u" data-p="${u.phone}"><td class="nm"><b>${esc(u.child||u.name||"Ismsiz")}</b><small>${esc(u.child&&u.name?u.name:"")}${u.note?" · "+esc(u.note):""}</small></td><td data-l="Telefon">${esc(u.phoneFmt)}</td><td data-l="Obuna"><span class="badge b-${kind(u)}">${badge(u)}</span><div class="mut">${day(u.until)} gacha</div></td><td data-l="Qurilma">${u.devices??0}/${u.maxDev}</td><td data-l="Oxirgi kirish" class="mut">${ago(u.lastLogin)}</td></tr>`).join("")
+  const L=USERS.slice().sort((a,b)=>(b.pending?1:0)-(a.pending?1:0)).filter(u=>{const k=kind(u);if(FILTER==="active"&&!(k==="active"||k==="soon"))return false;if(FILTER!=="all"&&FILTER!=="active"&&k!==FILTER)return false;
+    if(!q)return true;return (u.name+" "+u.surname+" "+u.child+" "+u.note).toLowerCase().includes(q)||(qd&&u.phone.includes(qd))});
+  $("list").innerHTML=L.length?L.map(u=>`<tr class="u" data-p="${u.phone}"><td class="nm"><b>${esc((u.name+" "+u.surname).trim()||u.child||"Ismsiz")}</b><small>${esc([u.child,u.childAge?u.childAge+" yosh":""].filter(Boolean).join(", "))}${u.note?" · "+esc(u.note):""}</small></td><td data-l="Telefon">${esc(u.phoneFmt)}</td><td data-l="Obuna"><span class="badge b-${kind(u)}">${badge(u)}</span><div class="mut">${u.pending?ago(u.requested):day(u.until)+" gacha"}</div></td><td data-l="Qurilma">${u.devices??0}/${u.maxDev}</td><td data-l="Oxirgi kirish" class="mut">${ago(u.lastLogin)}</td></tr>`).join("")
     :`<tr><td colspan="5" class="empty">${USERS.length?"Hech narsa topilmadi":"Hali mijoz yo'q. Chap tomondagi forma orqali birinchi loginni yarating."}</td></tr>`;
   $("list").querySelectorAll("tr.u").forEach(tr=>tr.onclick=()=>openUser(tr.dataset.p))}
 async function load(){const j=await api(null,"list");USERS=j.users;render()}
@@ -230,18 +239,21 @@ $("fLogin").onsubmit=async e=>{e.preventDefault();$("eLogin").textContent="";$("
   try{await api({a:"login",password:$("aPass").value});$("aPass").value="";view("vDash");await load()}catch(err){$("eLogin").textContent=err.message}$("bLogin").disabled=false};
 $("bOut").onclick=async()=>{await api({a:"logout"}).catch(()=>{});USERS=[];view("vLogin")};
 $("fNew").onsubmit=async e=>{e.preventDefault();$("eNew").textContent="";const b=$("bNew");b.disabled=true;
-  try{const body={a:"create",name:$("nName").value,child:$("nChild").value,phone:$("nPhone").value,maxDev:+$("nDev").value,password:$("nPass").value,note:$("nNote").value};
+  try{const body={a:"create",name:$("nName").value,surname:$("nSur").value,childAge:$("nAge").value,child:$("nChild").value,phone:$("nPhone").value,maxDev:+$("nDev").value,password:$("nPass").value,note:$("nNote").value};
     if(MONTHS)body.months=MONTHS;else{if(!$("nUntil").value)throw new Error("Tugash sanasini tanlang.");body.until=$("nUntil").value}
     const j=await api(body);upsert(j.user);credMsg(j.user,j.password,"Login tayyor");$("fNew").reset();$("nMonths").querySelector('[data-m="1"]').click()}
   catch(err){$("eNew").textContent=err.message}b.disabled=false};
 function openUser(p){CUR=USERS.find(u=>u.phone===p);if(!CUR)return;const u=CUR;$("eUser").textContent="";
-  $("uTitle").textContent=u.child||u.name||u.phoneFmt;$("uBadge").className="badge b-"+kind(u);$("uBadge").textContent=badge(u);
+  $("uTitle").textContent=(u.name+" "+(u.surname||"")).trim()||u.child||u.phoneFmt;$("uBadge").className="badge b-"+kind(u);$("uBadge").textContent=badge(u);
   $("uMeta").textContent=`${u.phoneFmt} · ${u.devices??0}/${u.maxDev} qurilmada kirgan · ${u.logins} marta kirgan · oxirgi: ${ago(u.lastLogin)}`;
-  $("uName").value=u.name;$("uChild").value=u.child;$("uUntil").value=u.until;$("uDev").value=String(u.maxDev);$("uNote").value=u.note;
+  $("uName").value=u.name;$("uSur").value=u.surname||"";$("uAge").value=u.childAge||"";$("uChild").value=u.child;$("uApprove").hidden=!u.pending;$("uUntil").value=u.until;$("uDev").value=String(u.maxDev);$("uNote").value=u.note;
   $("bBlock").textContent=u.blocked?"Qayta faollashtirish":"To'xtatish";$("mUser").classList.add("on")}
 async function act(body,msg){$("eUser").textContent="";try{const j=await api({phone:CUR.phone,...body});if(j.user){upsert(j.user);CUR=j.user;openUser(j.user.phone)}if(msg)toast(msg);return j}catch(err){$("eUser").textContent=err.message}}
-$("fUser").onsubmit=async e=>{e.preventDefault();await act({a:"update",fields:{name:$("uName").value,child:$("uChild").value,until:$("uUntil").value,maxDev:+$("uDev").value,note:$("uNote").value}},"Saqlandi")};
+$("fUser").onsubmit=async e=>{e.preventDefault();await act({a:"update",fields:{name:$("uName").value,surname:$("uSur").value,childAge:$("uAge").value,child:$("uChild").value,until:$("uUntil").value,maxDev:+$("uDev").value,note:$("uNote").value}},"Saqlandi")};
 document.querySelectorAll("[data-ext]").forEach(b=>b.onclick=()=>act({a:"extend",months:+b.dataset.ext},`Obuna ${b.dataset.ext} oyga uzaytirildi`));
+document.querySelectorAll("[data-ok]").forEach(b=>b.onclick=async()=>{const j=await act({a:"approve",months:+b.dataset.ok});if(j&&j.user){$("mUser").classList.remove("on");approvedMsg(j.user)}});
+$("bRej").onclick=async()=>{if(!(await ask("So'rovni rad etasizmi?",`${CUR.phoneFmt} so'rovi o'chiriladi.`)))return;const p=CUR.phone;const j=await act({a:"delete"});if(j&&j.ok){USERS=USERS.filter(u=>u.phone!==p);render();$("mUser").classList.remove("on");toast("Rad etildi")}};
+function approvedMsg(u){$("cTitle").textContent="Ruxsat berildi";$("cMsg").textContent=`Assalomu alaykum${u.name?", "+u.name:""}! Kodify Kids obunangiz faollashtirildi.\n\nSayt: ${location.origin}\nTelefon: ${u.phoneFmt}\nParol: ro'yxatdan o'tganda o'zingiz qo'ygan parol\nObuna: ${day(u.until)} gacha\n\nYaxshi o'yin!`;$("mCred").classList.add("on")}
 $("bKick").onclick=()=>act({a:"kick"},"Barcha qurilmalardan chiqarildi");
 $("bBlock").onclick=async()=>{if(!CUR.blocked&&!(await ask("Hisobni to'xtatasizmi?","Mijoz o'yinlarga kira olmaydi, barcha qurilmalardan chiqariladi. Keyin qayta faollashtirish mumkin.")))return;act({a:"update",fields:{blocked:!CUR.blocked}},CUR.blocked?"Faollashtirildi":"To'xtatildi")};
 $("bReset").onclick=async()=>{if(!(await ask("Yangi parol yaratilsinmi?","Eski parol ishlamay qoladi va mijoz barcha qurilmalardan chiqariladi.")))return;const j=await act({a:"reset"});if(j&&j.password){$("mUser").classList.remove("on");credMsg(j.user,j.password,"Yangi parol tayyor")}};

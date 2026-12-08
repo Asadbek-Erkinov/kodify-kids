@@ -56,14 +56,14 @@ input{font:700 19px/1.2 'Nunito',sans-serif;border:0;outline:0;padding:14px 14px
 <main class="card">
   <form id="f" autocomplete="on">
     <h1>Kirish</h1>
-    <p class="sub">O'yinlarni ochish uchun sizga berilgan telefon raqam va parolni kiriting.</p>
+    <p class="sub">Ro'yxatdan o'tgan telefon raqam va parolingizni kiriting.</p>
     <label for="phone">Telefon raqam</label>
     <div class="ph"><span>+998</span><input id="phone" name="username" inputmode="tel" autocomplete="username" placeholder="90 123 45 67" maxlength="14" required></div>
     <label for="pass">Parol</label>
     <div class="pw"><input id="pass" name="password" type="password" autocomplete="current-password" placeholder="Parol" required><button type="button" id="eye">Ko'rsatish</button></div>
     <button class="btn" id="go" type="submit">Kirish</button>
     <div class="msg" id="msg" role="alert"></div>
-    <div class="foot">Hisobingiz yo'qmi? Obuna olgach, telefon raqamingiz va parolingizni biz beramiz. <a href="/#prices">Narxlarni ko'rish</a></div>
+    <div class="foot">Hisobingiz yo'qmi? <a href="/royxat.html">Ro'yxatdan o'ting</a> — tasdiqlangach o'yinlar ochiladi.</div>
   </form>
   <div class="who" id="who">
     <div class="av" id="av">K</div>
@@ -79,7 +79,7 @@ const $=id=>document.getElementById(id);
 const q=new URLSearchParams(location.search);
 const safeNext=()=>{const n=q.get("next")||"";return /^\/(?!\/)[\w\-./?=&%#]*$/.test(n)?n:(matchMedia("(display-mode: standalone)").matches?"/app.html":"/#games")};
 const show=(t,k)=>{const m=$("msg");m.textContent=t;m.className="msg on "+(k||"err")};
-const R={expired:"Obuna muddati tugagan. Davom ettirish uchun biz bilan bog'laning.",blocked:"Bu hisob vaqtincha to'xtatilgan. Biz bilan bog'laning.",error:"Tekshirishda xatolik bo'ldi. Qayta kirib ko'ring."};
+const R={expired:"Obuna muddati tugagan. Davom ettirish uchun biz bilan bog'laning.",blocked:"Bu hisob vaqtincha to'xtatilgan. Biz bilan bog'laning.",error:"Tekshirishda xatolik bo'ldi. Qayta kirib ko'ring.",pending:"So'rovingiz ko'rib chiqilmoqda. Ruxsat berilgach o'yinlar ochiladi."};
 if(q.get("r")&&R[q.get("r")])show(R[q.get("r")],"err");
 else if(q.get("next"))show("Bu o'yinni o'ynash uchun avval kiring.","info");
 const fmtDay=d=>d?d.split("-").reverse().join("."):"";

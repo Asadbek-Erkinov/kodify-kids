@@ -14,7 +14,8 @@ async function isAdmin(req) {
 }
 
 const view = (u, devices) => ({
-  phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", child: u.child || "", note: u.note || "",
+  phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", surname: u.surname || "", child: u.child || "", childAge: u.childAge || null, note: u.note || "",
+  pending: !!u.pending, requested: u.requested || null, source: u.source || "admin",
   until: u.until, days: daysLeft(u.until), status: status(u), blocked: !!u.blocked, maxDev: u.maxDev || 2,
   created: u.created, lastLogin: u.lastLogin || null, logins: u.logins || 0, devices: devices ?? null,
 });
@@ -65,7 +66,7 @@ export default {
         if (pw.length < 6) return json({ error: "Parol kamida 6 ta belgidan iborat bo'lsin." }, 400);
         let until = validDay(b.until) ? b.until : addMonths(today(), Math.max(1, Number(b.months) || 1));
         const u = {
-          phone, name: clean(b.name), child: clean(b.child), note: clean(b.note, 200), until,
+          phone, name: clean(b.name), surname: clean(b.surname), child: clean(b.child), childAge: Math.round(Number(b.childAge)) || null, note: clean(b.note, 200), until,
           maxDev: Math.min(5, Math.max(1, Number(b.maxDev) || 2)), blocked: false, pass: hashPassword(pw),
           created: new Date().toISOString(), logins: 0,
         };
@@ -81,11 +82,22 @@ export default {
         const f = b.fields || {};
         if ("name" in f) u.name = clean(f.name);
         if ("child" in f) u.child = clean(f.child);
+        if ("surname" in f) u.surname = clean(f.surname);
+        if ("childAge" in f) u.childAge = Math.round(Number(f.childAge)) || null;
         if ("note" in f) u.note = clean(f.note, 200);
         if ("until" in f) { if (!validDay(f.until)) return json({ error: "Sana noto'g'ri." }, 400); u.until = f.until; }
         if ("maxDev" in f) u.maxDev = Math.min(5, Math.max(1, Number(f.maxDev) || 2));
         if ("blocked" in f) { u.blocked = !!f.blocked; if (u.blocked) await killSessions(u.phone); }
         await saveUser(u);
+        return json({ ok: true, user: view(u, await countSessions(u.phone)) });
+      }
+      if (b.a === "approve") {
+        const m = Math.max(1, Math.min(24, Number(b.months) || 1));
+        u.pending = false; u.blocked = false;
+        u.until = validDay(b.until) ? b.until : addMonths(today(), m);
+        u.approved = new Date().toISOString();
+        await saveUser(u);
+        await cmd("SREM", "requests", u.phone);
         return json({ ok: true, user: view(u, await countSessions(u.phone)) });
       }
       if (b.a === "extend") {
@@ -109,7 +121,7 @@ export default {
       }
       if (b.a === "delete") {
         await killSessions(u.phone);
-        await pipe([["DEL", "u:" + u.phone], ["SREM", "users", u.phone]]);
+        await pipe([["DEL", "u:" + u.phone], ["SREM", "users", u.phone], ["SREM", "requests", u.phone]]);
         return json({ ok: true });
       }
       return json({ error: "unknown" }, 400);

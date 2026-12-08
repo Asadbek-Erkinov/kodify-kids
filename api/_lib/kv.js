@@ -58,6 +58,7 @@ export const validDay = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s || "") && !isNaN(Dat
 
 export function status(u) {
   if (!u) return "none";
+  if (u.pending) return "pending";
   if (u.blocked) return "blocked";
   if (daysLeft(u.until) < 0) return "expired";
   return "active";
@@ -164,4 +165,4 @@ export async function sessionUser(req) {
   return { sid, user: await getUser(phone) };
 }
 
-export const publicUser = (u) => u && ({ phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", child: u.child || "", until: u.until, days: daysLeft(u.until), status: status(u) });
+export const publicUser = (u) => u && ({ phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", surname: u.surname || "", child: u.child || "", childAge: u.childAge || null, until: u.until, days: daysLeft(u.until), status: status(u) });
