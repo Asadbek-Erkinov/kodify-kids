@@ -1057,7 +1057,9 @@ if(TEST)window.__city={P,ev:c=>eval(c),scene:()=>scene,cam:()=>cam.position.toAr
  cur:()=>CUR?CUR.a:-1,letter:()=>LETTER&&{num:LETTER.num,expr:LETTER.expr},kind:()=>popKind,begin,remotes:()=>[...REM.values()].map(r=>({name:r.name,x:r.cur.x,z:r.cur.z,anim:r.anim,v:r.vk,loaded:!!r.C})),
  onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,ball:()=>({x:BALL.x,z:BALL.z}),
  coins:v=>{SV.coins=v;save();hudCoins()}};
+window.KCITY={PL,PHR,openPop,closePop,addCoins,progress,toast,ding,buzz,face,esc,confetti,bubble,NPCS,P,st:()=>({paused,started,popKind,near:!!near}),age:()=>KQ.age()};
 }
 </script>
+<script src="english.js"></script>
 </body>
 </html>
