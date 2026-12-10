@@ -1,0 +1,14 @@
+{
+  "redirects": [
+    {
+      "source": "/sinf",
+      "destination": "/games/sinf/",
+      "permanent": false
+    },
+    {
+      "source": "/sinf/:code(\\d{4})",
+      "destination": "/games/sinf/?k=:code",
+      "permanent": false
+    }
+  ]
+}

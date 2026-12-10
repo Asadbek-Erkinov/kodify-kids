@@ -7,6 +7,9 @@ export const config = { matcher: ["/games/:path*"], runtime: "nodejs" };
 export default async function middleware(request) {
   if (!configured()) return;
   const url = new URL(request.url);
+  // Class games: students join with the teacher's code and need no account; shared helper scripts are open too.
+  // Hosting a class game is checked in the page itself (/api/auth).
+  if (url.pathname.startsWith("/games/sinf/") || url.pathname === "/games/sinf" || url.pathname.startsWith("/games/shared/")) return;
   let reason = "login";
   const sid = getCookie(request, "kk_s");
   if (sid) {
