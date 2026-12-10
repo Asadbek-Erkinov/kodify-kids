@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <script src="../shared/kroom.js"></script>
 <script src="../shared/savol.js"></script>
+<script src="kutubxona.js"></script>
 <style>
 :root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--line:#E6E0FA;
 --c0:#E5384F;--c1:#2F6BFF;--c2:#E8A400;--c3:#18A957}
@@ -136,6 +137,53 @@ input.in:focus,textarea:focus{outline:none;border-color:var(--brand)}
 .pmsg p{font-weight:800;color:#DCD3FF;font-size:19px;margin:0}
 .tchip{border-radius:999px;padding:8px 16px;font-weight:900;color:#fff}
 .toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#fff;color:var(--deep);font-weight:900;padding:12px 18px;border-radius:16px;z-index:50;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.qcard{background:#fff;color:var(--ink);border-radius:22px;overflow:hidden;box-shadow:0 5px 0 rgba(0,0,0,.15);border:0;padding:0;text-align:left;display:flex;flex-direction:column}
+.qcard .cv{height:110px;display:flex;align-items:flex-end;padding:12px;color:#fff;font:800 15px 'Nunito',system-ui,sans-serif;background:linear-gradient(135deg,var(--brand),#8E6BFF)}
+.qcard .cv span{background:rgba(0,0,0,.3);border-radius:999px;padding:3px 10px}
+.qcard .bd{padding:12px 14px 16px}
+.qcard b{display:block;font:800 20px/1.15 'Baloo 2',sans-serif;color:var(--deep)}
+.qcard small{color:var(--mut);font-weight:800}
+.empty{grid-column:1/-1;text-align:center;padding:40px 10px;color:#DCD3FF;font-weight:800;font-size:19px}
+.dlg{position:fixed;inset:0;z-index:40;background:rgba(15,6,50,.65);display:grid;place-items:center;padding:16px;overflow:auto}
+.dbox{width:100%;max-width:820px;max-height:calc(100dvh - 32px);overflow:auto}
+.x{width:44px;height:44px;border-radius:14px;border:0;background:var(--soft);color:var(--deep);font-size:26px;font-weight:800}
+/* editor */
+#edit{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#F4F1FF;color:var(--ink)}
+.eTop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:var(--deep)}
+.eTitle{flex:1 1 260px;min-height:46px;border-radius:14px;border:0;padding:0 14px;font:800 18px 'Nunito',system-ui,sans-serif;color:var(--ink)}
+.eSel{min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 10px;font:800 15px 'Nunito',system-ui,sans-serif;color:var(--deep);background:#fff}
+.eSel.w{width:100%}
+.eBody{flex:1;display:grid;grid-template-columns:200px 1fr 240px;min-height:0}
+.eSide{background:#fff;border-right:2px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:8px;overflow:auto;max-height:calc(100dvh - 70px)}
+.sl{display:flex;gap:8px;align-items:stretch;cursor:pointer}
+.sl .no{font-weight:900;color:var(--mut);width:20px;font-size:14px;padding-top:4px}
+.sl .th{flex:1;border:3px solid var(--line);border-radius:12px;padding:6px 8px;background:#FAF8FF;font-weight:800;font-size:12px;color:var(--ink);min-height:66px;position:relative;overflow:hidden;word-break:break-word}
+.sl.on .th{border-color:var(--brand);background:#fff}
+.sl.bad .th{border-color:#DC2626}
+.sl .th i{display:flex;gap:3px;position:absolute;left:6px;right:6px;bottom:6px}
+.sl .th i u{flex:1;height:7px;border-radius:3px;background:#E6E0FA;text-decoration:none}
+.sl .th i u.k{background:#18A957}
+.sl .mv{display:flex;flex-direction:column;gap:2px}
+.sl .mv button{border:0;background:none;color:var(--mut);font-size:13px;padding:2px;line-height:1}
+.eMain{padding:16px;display:flex;flex-direction:column;gap:14px;overflow:auto;max-height:calc(100dvh - 70px);background:radial-gradient(800px 500px at 50% 0,#7C5CFF33,transparent),#EDE8FF}
+.eQ{width:100%;min-height:74px;border:0;border-radius:16px;padding:16px;text-align:center;font:800 26px/1.2 'Baloo 2',sans-serif;color:var(--deep);box-shadow:0 4px 0 rgba(0,0,0,.08);resize:none}
+.eMedia{align-self:center;width:min(440px,100%);min-height:180px;border-radius:18px;background:rgba(255,255,255,.7);border:3px dashed #C9BEF5;display:grid;place-items:center;text-align:center;color:var(--mut);font-weight:800;position:relative;overflow:hidden}
+.eMedia img{max-width:100%;max-height:260px;display:block}
+.eMedia .rm{position:absolute;top:8px;right:8px;border:0;border-radius:10px;background:#fff;color:#DC2626;font-weight:900;padding:6px 10px}
+.eAns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ea{display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.08);min-height:76px}
+.ea .sh{width:54px;align-self:stretch;border-radius:12px;display:grid;place-items:center;flex:none}
+.ea .sh svg{width:28px;height:28px}
+.ea input{flex:1;border:0;font:800 19px 'Nunito',system-ui,sans-serif;color:var(--ink);min-height:50px;background:transparent}
+.ea input:focus{outline:none}
+.ea .ck{width:40px;height:40px;border-radius:50%;border:3px solid #CFC7EE;background:#fff;flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+.ea.ok .ck{background:#18A957;border-color:#18A957}
+.ea.ok{box-shadow:0 0 0 4px #18A957}
+.eHint{text-align:center;margin:0;font-weight:800;color:var(--mut)}
+.eProps{background:#fff;border-left:2px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:6px}
+.hImg{display:block;max-height:28vh;max-width:min(560px,90%);margin:0 auto;border-radius:16px;border:4px solid #fff}
+@media (max-width:900px){.eBody{grid-template-columns:1fr}.eSide{flex-direction:row;overflow-x:auto;max-height:none;border-right:0;border-bottom:2px solid var(--line)}.eSide #eSlides{display:flex;gap:8px;flex:none}.sl{flex:none;width:160px}.eSide .btn{flex:none;width:auto;align-self:center}.eProps{border-left:0;border-top:2px solid var(--line)}.eMain{max-height:none}.eAns{grid-template-columns:1fr}}
 @media (max-width:640px){.tiles{grid-template-columns:1fr}.timer{width:72px;height:72px;font-size:30px}.timer span{width:56px;height:56px}.qtext{min-height:72px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -154,34 +202,69 @@ input.in:focus,textarea:focus{outline:none;border-color:var(--brand)}
 </div>
 </section>
 
-<!-- SETUP (host) -->
-<section class="scr" id="setup" hidden>
+<!-- LIBRARY (teacher) -->
+<section class="scr" id="lib" hidden>
 <div class="wrap">
-  <div class="top"><button class="btn ghost" data-back="home">← Orqaga</button><div class="sp"></div></div>
-  <div class="card"><h2>1. O'yin turi</h2><div class="modes" id="modes" style="margin-top:12px"></div>
-    <div id="teamPick" style="margin-top:14px" hidden><label class="l">Jamoalar soni</label><div class="seg" id="teamN"><button data-n="2" aria-pressed="true">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="4" aria-pressed="false">4</button></div></div>
-  </div>
-  <div class="card"><h2>2. Savollar</h2>
-    <div class="seg" id="qsrc" style="margin:12px 0"><button data-s="gen" aria-pressed="true">Tayyor savollar</button><button data-s="own" aria-pressed="false">O'zim yozaman</button></div>
-    <div id="genBox"><div class="row">
-      <div><label class="l">Fan</label><div class="seg" id="gMix"><button data-v="math" aria-pressed="true">Matematika</button><button data-v="eng" aria-pressed="false">Ingliz tili</button><button data-v="all" aria-pressed="false">Aralash</button></div></div>
-      <div><label class="l">Yosh</label><div class="seg" id="gAge"><button data-v="6" aria-pressed="false">6–7</button><button data-v="8" aria-pressed="true">8–10</button><button data-v="11" aria-pressed="false">11–12</button></div></div>
-      <div><label class="l">Savollar soni</label><div class="seg" id="gN"><button data-v="8" aria-pressed="false">8</button><button data-v="12" aria-pressed="true">12</button><button data-v="16" aria-pressed="false">16</button></div></div>
-    </div></div>
-    <div id="ownBox" hidden><label class="l" for="qs">Har qatorga bitta savol: savol ; to'g'ri javob ; xato ; xato ; xato</label>
-<textarea id="qs" spellcheck="false">5 × 6 = ? ; 30 ; 36 ; 25 ; 32
-"Apple" nima? ; Olma ; Nok ; Uzum ; Anor
-O'zbekiston poytaxti? ; Toshkent ; Samarqand ; Buxoro ; Xiva
-48 : 6 = ? ; 8 ; 6 ; 9 ; 7
-"Red" qaysi rang? ; Qizil ; Ko'k ; Yashil ; Sariq
-Bir haftada necha kun bor? ; 7 ; 5 ; 6 ; 10</textarea>
-      <p class="mut" style="margin:6px 0 0;font-size:14px">Javob variantlari 2 tadan 4 tagacha bo'lishi mumkin. Birinchi yozilgani to'g'ri javob, o'yinda aralashtiriladi. Ko'pi bilan 30 ta savol.</p></div>
-    <div style="margin-top:12px"><label class="l">Har savolga vaqt</label><div class="seg" id="durN"><button data-v="15" aria-pressed="false">15 s</button><button data-v="20" aria-pressed="true">20 s</button><button data-v="30" aria-pressed="false">30 s</button><button data-v="45" aria-pressed="false">45 s</button></div></div>
-    <div class="err" id="setErr"></div>
-  </div>
-  <div class="row"><button class="btn org" id="openLobby" style="flex:1">Xonani ochish</button><button class="btn wh" id="openDemo">Botlar bilan sinab ko'rish</button></div>
+  <div class="top"><button class="btn ghost" data-back="home">← Orqaga</button><h1 style="font-size:30px">Testlar kutubxonasi</h1><div class="sp"></div><button class="btn wh" id="libAuto">⚡ Avtomatik test</button><button class="btn org" id="libNew">+ Yangi test</button></div>
+  <div class="row"><div class="seg" id="libTab"><button data-t="mine" aria-pressed="true">Mening testlarim</button><button data-t="ready" aria-pressed="false">Tayyor testlar</button></div><div class="sp"></div><input class="in" id="libQ" placeholder="Qidirish..." style="max-width:320px;min-height:46px;font-size:17px"></div>
+  <div class="grid" id="libGrid"></div>
 </div>
 </section>
+
+<!-- CREATOR (Kahoot-style) -->
+<section id="edit" hidden>
+  <header class="eTop">
+    <button class="btn ghost" id="eBack" style="min-height:44px;font-size:16px">← Kutubxona</button>
+    <input id="eTitle" class="eTitle" maxlength="90" placeholder="Test nomini yozing...">
+    <select id="eSubj" class="eSel" aria-label="Fan"><option>Matematika</option><option>Ingliz tili</option><option>Rus tili</option><option>Ona tili</option><option>Atrof-olam</option><option>Informatika</option><option>Boshqa</option></select>
+    <select id="eAge" class="eSel" aria-label="Yosh"><option>6–7</option><option selected>8–10</option><option>11–12</option><option>12+</option></select>
+    <div class="sp"></div>
+    <button class="btn ghost" id="eImport" style="min-height:44px;font-size:16px">Matndan qo'shish</button>
+    <button class="btn org" id="eSave" style="min-height:44px;font-size:17px">Saqlash</button>
+  </header>
+  <div class="eBody">
+    <aside class="eSide"><div id="eSlides"></div><button class="btn org big" id="eAdd" style="min-height:48px;font-size:17px">+ Savol</button><button class="btn wh big" id="eAddTF" style="min-height:44px;font-size:15px">+ To'g'ri / Noto'g'ri</button></aside>
+    <main class="eMain">
+      <textarea id="eQ" class="eQ" maxlength="220" rows="2" placeholder="Savolni shu yerga yozing"></textarea>
+      <div class="eMedia" id="eMedia"><input type="file" id="eFile" accept="image/*" hidden><div id="eMediaIn"></div></div>
+      <div class="eAns" id="eAns"></div>
+      <p class="eHint" id="eHint">Doirachani bosib to'g'ri javobni belgilang.</p>
+    </main>
+    <aside class="eProps">
+      <label class="l">Savol turi</label><div class="seg" id="pType"><button data-v="quiz" aria-pressed="true">Test</button><button data-v="tf" aria-pressed="false">To'g'ri / Noto'g'ri</button></div>
+      <label class="l">Vaqt</label><select id="pTime" class="eSel w"><option value="5">5 soniya</option><option value="10">10 soniya</option><option value="20" selected>20 soniya</option><option value="30">30 soniya</option><option value="60">1 daqiqa</option><option value="90">1.5 daqiqa</option><option value="120">2 daqiqa</option></select>
+      <label class="l">Ochko</label><select id="pPts" class="eSel w"><option value="1">Standart</option><option value="2">Ikki baravar</option><option value="0">Ochkosiz</option></select>
+      <div class="sp"></div>
+      <button class="btn soft big" id="pDup" style="min-height:46px;font-size:16px">Nusxa olish</button>
+      <button class="btn soft big" id="pDel" style="min-height:46px;font-size:16px;color:#DC2626">O'chirish</button>
+    </aside>
+  </div>
+</section>
+
+<!-- dialogs -->
+<div class="dlg" id="dPlay" hidden><div class="card dbox">
+  <div class="row"><h2 id="dpTitle" style="flex:1">Test</h2><button class="x" data-close aria-label="Yopish">×</button></div>
+  <p class="mut" id="dpInfo" style="margin:4px 0 12px"></p>
+  <div class="modes" id="modes"></div>
+  <div id="teamPick" style="margin-top:12px" hidden><label class="l">Jamoalar soni</label><div class="seg" id="teamN"><button data-n="2" aria-pressed="true">2</button><button data-n="3" aria-pressed="false">3</button><button data-n="4" aria-pressed="false">4</button></div></div>
+  <div class="row" style="margin-top:16px"><button class="btn org" id="openLobby" style="flex:1">Xonani ochish</button><button class="btn soft" id="openDemo">Botlar bilan sinab ko'rish</button></div>
+  <div class="row" style="margin-top:10px" id="dpOwn"><button class="btn soft" id="dpEdit" style="min-height:44px;font-size:16px">Tahrirlash</button><button class="btn soft" id="dpCopy" style="min-height:44px;font-size:16px">Nusxa olish</button><button class="btn soft" id="dpDel" style="min-height:44px;font-size:16px;color:#DC2626">O'chirish</button></div>
+</div></div>
+<div class="dlg" id="dAuto" hidden><div class="card dbox">
+  <div class="row"><h2 style="flex:1">⚡ Avtomatik test</h2><button class="x" data-close aria-label="Yopish">×</button></div>
+  <p class="mut">Savollar avtomatik tuziladi. Keyin ularni tahrirlashingiz mumkin.</p>
+  <label class="l">Fan</label><div class="seg" id="gMix"><button data-v="math" aria-pressed="true">Matematika</button><button data-v="eng" aria-pressed="false">Ingliz tili</button><button data-v="all" aria-pressed="false">Aralash</button></div>
+  <label class="l" style="margin-top:10px">Yosh</label><div class="seg" id="gAge"><button data-v="6" aria-pressed="false">6–7</button><button data-v="8" aria-pressed="true">8–10</button><button data-v="11" aria-pressed="false">11–12</button></div>
+  <label class="l" style="margin-top:10px">Savollar soni</label><div class="seg" id="gN"><button data-v="8" aria-pressed="false">8</button><button data-v="12" aria-pressed="true">12</button><button data-v="16" aria-pressed="false">16</button></div>
+  <button class="btn org big" id="gGo" style="margin-top:16px">Yaratish</button>
+</div></div>
+<div class="dlg" id="dImport" hidden><div class="card dbox">
+  <div class="row"><h2 style="flex:1">Matndan qo'shish</h2><button class="x" data-close aria-label="Yopish">×</button></div>
+  <p class="mut">Har qatorga bitta savol: <b>savol ; to'g'ri javob ; xato ; xato ; xato</b></p>
+  <textarea id="impT" spellcheck="false" placeholder="5 × 6 = ? ; 30 ; 36 ; 25 ; 32"></textarea>
+  <div class="err" id="impErr"></div>
+  <button class="btn org big" id="impGo">Qo'shish</button>
+</div></div>
 
 <!-- HOST LOBBY + GAME (projector) -->
 <section class="scr" id="host" hidden>
@@ -244,7 +327,7 @@ const MODES={
   land:{n:"Hudud zabt etish",ic:"🗺️",d:"2–4 jamoa. To'g'ri javob — yangi hudud. Eng katta hudud egasi yutadi.",teams:-1},
   boss:{n:"Boss jangi",ic:"🐉",d:"Butun sinf birga bitta Bossga qarshi. Hamma birga yutadi.",teams:0}};
 function toast(t){const e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>e.hidden=true,3000)}
-function show(id){["home","setup","host","join","play"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
+function show(id){["home","lib","edit","host","join","play"].forEach(s=>$(s).hidden=s!==id);scrollTo(0,0)}
 document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>{leave();show(b.dataset.back)});
 function seg(id,cb){const el=$(id);el.querySelectorAll("button").forEach(b=>b.onclick=()=>{el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));cb&&cb(b)});return()=>el.querySelector("[aria-pressed=true]")}
 let room=null;(async()=>{try{room=window.claude?await claude.use("room"):null}catch(e){room=null}})();
@@ -253,40 +336,116 @@ let AC=null;function beep(f,d,type){try{AC=AC||new(window.AudioContext||window.w
 /* ================= host gating: hosting needs an active subscription; joining is free ================= */
 let canHost=true;
 fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.configured&&!(j.user&&j.user.status==="active")){canHost=false;$("hostNote").hidden=false;$("hostNote").innerHTML='O\'yin ochish uchun obuna kerak. <a href="/kirish.html?next=/games/sinf/" style="color:var(--brand);font-weight:900">Kirish</a>'}}).catch(()=>{});
-$("goHost").onclick=()=>{if(!canHost){location.href="/kirish.html?next=/games/sinf/";return}show("setup")};
 $("goJoin").onclick=()=>{show("join");setTimeout(()=>$("jCode").focus(),50)};
 if(/^\d{4}$/.test(new URLSearchParams(location.search).get("k")||"")){$("jCode").value=new URLSearchParams(location.search).get("k");show("join")}
 
-/* ================= setup ================= */
-let MODE="kahoot",TN=2;
+/* ================= library ================= */
+let MODE="kahoot",TN=2,CUR=null,LIBTAB="mine",MINE=[],SERVER=false;
+const LSQ="kk_sinf_quizzes";
+const lsAll=()=>{try{return JSON.parse(localStorage.getItem(LSQ))||{}}catch(e){return{}}};
+const lsPut=o=>{try{localStorage.setItem(LSQ,JSON.stringify(o));return true}catch(e){return false}};
+const newId=()=>Math.random().toString(36).slice(2,12);
+async function api(method,body,qs){const r=await fetch("/api/quiz"+(qs||""),{method,credentials:"same-origin",headers:body?{"Content-Type":"application/json"}:{},body:body?JSON.stringify(body):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||"Xato");return j}
+async function loadMine(){try{const j=await api("GET");if(j.configured===false)throw 0;SERVER=true;MINE=j.list}catch(e){SERVER=false;MINE=Object.values(lsAll()).map(q=>({id:q.id,title:q.title,subj:q.subj,age:q.age,n:q.questions.length,updated:q.updated})).sort((a,b)=>b.updated-a.updated)}}
+async function getQuiz(id){if(id.startsWith("lib-"))return JSON.parse(JSON.stringify(KK_LIB.find(q=>q.id===id)));if(SERVER)return(await api("GET",null,"?id="+encodeURIComponent(id))).quiz;return lsAll()[id]}
+async function saveQuiz(q){q.updated=Date.now();if(SERVER){const j=await api("POST",{a:"save",quiz:q});q.id=j.id;return q}const all=lsAll();all[q.id]=q;if(!lsPut(all))throw new Error("Qurilmada joy yetmadi: rasmlarni kamaytiring");return q}
+async function delQuiz(id){if(SERVER)await api("POST",{a:"delete",id});else{const all=lsAll();delete all[id];lsPut(all)}}
+const SUBJC={"Matematika":"#5A2DFF,#8E6BFF","Ingliz tili":"#E5384F,#FF7A59","Rus tili":"#2F6BFF,#59A8FF","Atrof-olam":"#18A957,#5BD38A","Informatika":"#22106E,#5A2DFF","Ona tili":"#E8A400,#FFC531"};
+function renderLib(){const q=$("libQ").value.trim().toLowerCase();
+  const src=LIBTAB==="mine"?MINE:KK_LIB.map(x=>({id:x.id,title:x.title,subj:x.subj,age:x.age,n:x.questions.length}));
+  const L=src.filter(x=>!q||(x.title+" "+(x.subj||"")).toLowerCase().includes(q));
+  $("libGrid").innerHTML=L.map(x=>`<button class="qcard" data-id="${esc(x.id)}"><div class="cv" style="background:linear-gradient(135deg,${SUBJC[x.subj]||"#5A2DFF,#8E6BFF"})"><span>${x.n} ta savol</span></div><div class="bd"><b>${esc(x.title)}</b><small>${esc(x.subj||"")}${x.age?" · "+esc(x.age)+" yosh":""}</small></div></button>`).join("")||
+    `<div class="empty">${LIBTAB==="mine"?(q?"Hech narsa topilmadi.":"Hali testlaringiz yo'q.<br>«+ Yangi test» bilan o'zingiz tuzing yoki «Tayyor testlar»dan nusxa oling."):"Hech narsa topilmadi."}</div>`;
+  $("libGrid").querySelectorAll(".qcard").forEach(b=>b.onclick=()=>openPlay(b.dataset.id))}
+seg("libTab",b=>{LIBTAB=b.dataset.t;renderLib()});
+$("libQ").oninput=renderLib;
+async function openLib(){show("lib");$("libGrid").innerHTML='<div class="empty">Yuklanmoqda...</div>';await loadMine();renderLib()}
+$("goHost").onclick=()=>{if(!canHost){location.href="/kirish.html?next=/games/sinf/";return}openLib()};
+document.querySelectorAll(".dlg").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))d.hidden=true})});
+
+/* play sheet: pick a mode for the chosen quiz */
 $("modes").innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode" data-m="${k}" aria-pressed="${k===MODE}"><span class="ic">${m.ic}</span><b>${m.n}</b><small>${m.d}</small></button>`).join("");
 $("modes").querySelectorAll(".mode").forEach(b=>b.onclick=()=>{MODE=b.dataset.m;$("modes").querySelectorAll(".mode").forEach(x=>x.setAttribute("aria-pressed",x===b));$("teamPick").hidden=MODES[MODE].teams!==-1});
 seg("teamN",b=>TN=+b.dataset.n);
-seg("qsrc",b=>{$("genBox").hidden=b.dataset.s!=="gen";$("ownBox").hidden=b.dataset.s==="gen"});
-const gMix=seg("gMix"),gAge=seg("gAge"),gN=seg("gN"),durN=seg("durN");
-function parseQs(txt){const out=[];const lines=txt.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean);
-  for(let i=0;i<lines.length;i++){const p=lines[i].split(";").map(x=>x.trim()).filter(Boolean);if(p.length<3||p.length>5)return{err:`${i+1}-qatorda xato: savol va 2–4 ta javob kerak (nuqtali vergul bilan ajrating).`};const o=shuf(p.slice(1).map(x=>x.slice(0,80)));out.push({t:p[0].slice(0,200),o,a:o.indexOf(p[1].slice(0,80))})}
-  if(!out.length)return{err:"Kamida bitta savol yozing."};return{out:out.slice(0,30)}}
-function genQs(){const n=+gN().dataset.v,mix=gMix().dataset.v,age=gAge().dataset.v,out=[],seen=new Set();let g=0;
-  while(out.length<n&&g++<400){const q=KQ.next({d:Math.min(10,1+Math.floor(out.length*0.7)),n:4,age,mix});if(!q||q.o.length<2||seen.has(q.t))continue;seen.add(q.t);out.push({t:q.t,o:q.o.map(String),a:q.a})}return out}
-function getQs(){if($("ownBox").hidden)return{out:genQs()};return parseQs($("qs").value)}
+async function openPlay(id){try{CUR=await getQuiz(id)}catch(e){return toast(e.message)}if(!CUR)return toast("Test topilmadi");
+  $("dpTitle").textContent=CUR.title;$("dpInfo").textContent=`${CUR.questions.length} ta savol · ${CUR.subj||""}${CUR.age?" · "+CUR.age+" yosh":""}`;
+  const own=!id.startsWith("lib-");$("dpEdit").hidden=!own;$("dpDel").hidden=!own;$("dpCopy").textContent=own?"Nusxa olish":"Nusxa olib tahrirlash";$("dPlay").hidden=false}
+$("dpEdit").onclick=()=>{$("dPlay").hidden=true;openEditor(CUR)};
+$("dpCopy").onclick=async()=>{const c=JSON.parse(JSON.stringify(CUR));c.id=newId();c.title=(CUR.id.startsWith("lib-")?"":"Nusxa: ")+CUR.title;$("dPlay").hidden=true;openEditor(c,true)};
+$("dpDel").onclick=async()=>{if(!confirm(`«${CUR.title}» testi o'chirilsinmi?`))return;try{await delQuiz(CUR.id);$("dPlay").hidden=true;await loadMine();renderLib();toast("Test o'chirildi")}catch(e){toast(e.message)}};
+
+/* automatic quiz from the question generator */
+$("libAuto").onclick=()=>$("dAuto").hidden=false;
+const gMix=seg("gMix"),gAge=seg("gAge"),gN=seg("gN");
+$("gGo").onclick=()=>{const n=+gN().dataset.v,mix=gMix().dataset.v,age=gAge().dataset.v,out=[],seen=new Set();let g=0;
+  while(out.length<n&&g++<400){const q=KQ.next({d:Math.min(10,1+Math.floor(out.length*0.7)),n:4,age,mix});if(!q||q.o.length<2||seen.has(q.t))continue;seen.add(q.t);out.push({t:q.t,o:q.o.map(String),a:q.a,time:20,pts:1,type:"quiz",img:""})}
+  const nm={math:"Matematika",eng:"Ingliz tili",all:"Aralash"}[mix];$("dAuto").hidden=true;
+  openEditor({id:newId(),title:`${nm}: ${gAge().textContent} yosh`,subj:mix==="eng"?"Ingliz tili":mix==="math"?"Matematika":"Boshqa",age:gAge().textContent,questions:out},true)};
+
+/* ================= creator ================= */
+let E=null,EI=0,EDIRTY=false;
+const blankQ=type=>type==="tf"?{t:"",type:"tf",o:["To'g'ri","Noto'g'ri"],a:0,time:10,pts:1,img:""}:{t:"",type:"quiz",o:["","","",""],a:-1,time:20,pts:1,img:""};
+$("libNew").onclick=()=>openEditor({id:newId(),title:"",subj:"Matematika",age:"8–10",questions:[blankQ("quiz")]},true);
+function openEditor(q,dirty){E=q;EI=0;EDIRTY=!!dirty;E.questions=E.questions.map(x=>Object.assign(blankQ(x.type),x,{o:x.type==="tf"?["To'g'ri","Noto'g'ri"]:[...x.o,"","","",""].slice(0,4)}));
+  if(!E.questions.length)E.questions.push(blankQ("quiz"));
+  $("eTitle").value=E.title||"";$("eSubj").value=E.subj||"Matematika";$("eAge").value=E.age||"8–10";show("edit");drawSlides();drawQ()}
+function qBad(q){return !q.t.trim()||q.o.filter(x=>x.trim()).length<2||q.a<0||!(q.o[q.a]||"").trim()}
+function drawSlides(){$("eSlides").innerHTML=E.questions.map((q,i)=>`<div class="sl${i===EI?" on":""}${qBad(q)&&i!==EI?" bad":""}" data-i="${i}"><span class="no">${i+1}</span><div class="th">${esc(q.t.slice(0,46))||'<span style="color:#B3A9D9">Savol</span>'}${q.img?" 🖼️":""}<i>${q.o.map((o,k)=>o.trim()?`<u class="${k===q.a?"k":""}"></u>`:"").join("")}</i></div><span class="mv"><button data-up="${i}" aria-label="Yuqoriga">▲</button><button data-dn="${i}" aria-label="Pastga">▼</button></span></div>`).join("");
+  $("eSlides").querySelectorAll(".sl").forEach(el=>el.onclick=e=>{const up=e.target.closest("[data-up]"),dn=e.target.closest("[data-dn]");
+    if(up||dn){const i=+(up||dn).dataset[up?"up":"dn"],j=up?i-1:i+1;if(j<0||j>=E.questions.length)return;[E.questions[i],E.questions[j]]=[E.questions[j],E.questions[i]];EI=j;EDIRTY=true;drawSlides();drawQ();return}
+    EI=+el.dataset.i;drawSlides();drawQ()})}
+function drawQ(){const q=E.questions[EI];$("eQ").value=q.t;$("pTime").value=String(q.time);$("pPts").value=String(q.pts);
+  $("pType").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===q.type));
+  $("eMediaIn").innerHTML=q.img?`<img src="${q.img}" alt="Savol rasmi"><button class="rm" id="eRm">O'chirish</button>`:`<div style="padding:20px"><div style="font-size:42px">🖼️</div><button class="btn soft" id="eUp" style="min-height:44px;font-size:16px;margin-top:8px">Rasm qo'shish</button><div style="font-size:13px;margin-top:6px">ixtiyoriy · proyektorda ko'rinadi</div></div>`;
+  if($("eUp"))$("eUp").onclick=()=>$("eFile").click();if($("eRm"))$("eRm").onclick=()=>{q.img="";EDIRTY=true;drawQ();drawSlides()};
+  const tf=q.type==="tf";
+  $("eAns").innerHTML=q.o.map((o,k)=>tf&&k>1?"":`<div class="ea${k===q.a?" ok":""}"><span class="sh t${k}">${SHP[k]}</span><input data-k="${k}" maxlength="90" value="${esc(o)}" placeholder="${k<2?(k+1)+"-javob":(k+1)+"-javob (ixtiyoriy)"}" ${tf?"readonly":""}><button class="ck" data-k="${k}" aria-label="To'g'ri javob">${k===q.a?"✓":""}</button></div>`).join("");
+  $("eAns").querySelectorAll("input").forEach(inp=>inp.oninput=()=>{q.o[+inp.dataset.k]=inp.value;EDIRTY=true;drawSlides()});
+  $("eAns").querySelectorAll(".ck").forEach(b=>b.onclick=()=>{q.a=+b.dataset.k;EDIRTY=true;drawQ();drawSlides()});
+  $("eHint").textContent=q.a<0?"Doirachani bosib to'g'ri javobni belgilang.":"✓ To'g'ri javob belgilandi."}
+$("eQ").oninput=()=>{E.questions[EI].t=$("eQ").value;EDIRTY=true;drawSlides()};
+$("pTime").onchange=()=>{E.questions[EI].time=+$("pTime").value;EDIRTY=true};
+$("pPts").onchange=()=>{E.questions[EI].pts=+$("pPts").value;EDIRTY=true};
+$("pType").querySelectorAll("button").forEach(b=>b.onclick=()=>{const q=E.questions[EI];if(q.type===b.dataset.v)return;const n=blankQ(b.dataset.v);n.t=q.t;n.img=q.img;E.questions[EI]=n;EDIRTY=true;drawQ();drawSlides()});
+$("eAdd").onclick=()=>{E.questions.splice(EI+1,0,blankQ("quiz"));EI++;EDIRTY=true;drawSlides();drawQ();$("eQ").focus()};
+$("eAddTF").onclick=()=>{E.questions.splice(EI+1,0,blankQ("tf"));EI++;EDIRTY=true;drawSlides();drawQ();$("eQ").focus()};
+$("pDup").onclick=()=>{E.questions.splice(EI+1,0,JSON.parse(JSON.stringify(E.questions[EI])));EI++;EDIRTY=true;drawSlides();drawQ()};
+$("pDel").onclick=()=>{if(E.questions.length===1){E.questions[0]=blankQ("quiz")}else{E.questions.splice(EI,1);EI=Math.max(0,EI-1)}EDIRTY=true;drawSlides();drawQ()};
+$("eFile").onchange=async()=>{const f=$("eFile").files[0];$("eFile").value="";if(!f)return;
+  try{const img=await new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=u});
+    const sc=Math.min(1,720/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    let qv=.72,d=c.toDataURL("image/jpeg",qv);while(d.length>110000&&qv>.35){qv-=.1;d=c.toDataURL("image/jpeg",qv)}
+    E.questions[EI].img=d;EDIRTY=true;drawQ();drawSlides()}catch(e){toast("Rasmni ochib bo'lmadi")}};
+$("eImport").onclick=()=>{$("impErr").textContent="";$("dImport").hidden=false};
+$("impGo").onclick=()=>{const lines=$("impT").value.replace(/\r/g,"").split("\n").map(x=>x.trim()).filter(Boolean),add=[];
+  for(let i=0;i<lines.length;i++){const p=lines[i].split(";").map(x=>x.trim()).filter(Boolean);if(p.length<3||p.length>5)return $("impErr").textContent=`${i+1}-qatorda xato: savol va 2–4 ta javob kerak.`;
+    const o=shuf(p.slice(1)).slice(0,4);add.push(Object.assign(blankQ("quiz"),{t:p[0].slice(0,220),o:[...o,"","",""].slice(0,4),a:o.indexOf(p[1])}))}
+  if(!add.length)return $("impErr").textContent="Kamida bitta savol yozing.";
+  if(E.questions.length===1&&!E.questions[0].t.trim())E.questions=[];E.questions.push(...add);EI=E.questions.length-add.length;EDIRTY=true;$("dImport").hidden=true;$("impT").value="";drawSlides();drawQ();toast(add.length+" ta savol qo'shildi")};
+$("eSave").onclick=async()=>{E.title=$("eTitle").value.trim();E.subj=$("eSubj").value;E.age=$("eAge").value;
+  if(!E.title){$("eTitle").focus();return toast("Test nomini yozing")}
+  const bad=E.questions.findIndex(qBad);if(bad>=0){EI=bad;drawSlides();drawQ();return toast(`${bad+1}-savol to'liq emas: savol matni, kamida 2 ta javob va to'g'ri javob kerak`)}
+  const out=Object.assign({},E,{questions:E.questions.map(q=>Object.assign({},q,{o:q.type==="tf"?q.o:q.o.filter(x=>x.trim()),a:q.type==="tf"?q.a:q.o.filter(x=>x.trim()).indexOf(q.o[q.a])}))});
+  $("eSave").disabled=true;try{const r=await saveQuiz(out);E.id=r.id;EDIRTY=false;toast(SERVER?"Saqlandi ✓":"Saqlandi (shu qurilmada) ✓")}catch(e){toast(e.message)}$("eSave").disabled=false};
+$("eBack").onclick=async()=>{if(EDIRTY&&!confirm("O'zgarishlar saqlanmagan. Chiqib ketilsinmi?"))return;E=null;LIBTAB="mine";$("libTab").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t==="mine"));await openLib()};
+addEventListener("beforeunload",e=>{if(E&&EDIRTY){e.preventDefault();e.returnValue=""}});
 
 /* ================= host ================= */
 let H=null,rm=null,stopPeers=null,DEMO=false,tick=null;
-function blankHost(qs){return{mode:MODE,qs,dur:+durN().dataset.v,qi:-1,phase:"lobby",teamsN:MODES[MODE].teams===-1?TN:MODES[MODE].teams,
+function blankHost(qs){return{mode:MODE,qs,dur:20,qi:-1,phase:"lobby",teamsN:MODES[MODE].teams===-1?TN:MODES[MODE].teams,
   tm:{},sc:{},names:{},rope:0,cells:[],hp:0,maxHp:0,hearts:3,stats:[0,0,0,0],winner:null,deadline:0,bots:[],ver:0}}
 $("openLobby").onclick=()=>startHost(false);
 $("openDemo").onclick=()=>startHost(true);
 async function startHost(demo){
-  const r=getQs();if(r.err){$("setErr").textContent=r.err;return}$("setErr").textContent="";
-  DEMO=demo;H=blankHost(r.out);
+  if(!CUR||!CUR.questions.length)return;$("dPlay").hidden=true;
+  DEMO=demo;H=blankHost(CUR.questions.map(q=>({t:q.t,o:q.o.slice(),a:q.a,time:q.time||20,pts:q.pts==null?1:q.pts,img:q.img||""})));
   if(H.mode==="land"){H.cells=Array(LW*LH).fill(-1);const corners=[0,LW*LH-1,LW-1,LW*(LH-1)];for(let t=0;t<H.teamsN;t++)H.cells[corners[t]]=t}
   $("hMode").textContent=MODES[H.mode].ic+" "+MODES[H.mode].n;show("host");$("hLobby").hidden=false;$("hGame").hidden=true;$("hFinal").hidden=true;$("hCodeSmall").hidden=true;
   if(demo){H.code="DEMO";$("hCode").textContent="DEMO";H.bots=Array.from({length:12},(_,i)=>({peer:"bot"+i,presence:{role:"player",name:["Aziz","Malika","Sardor","Lola","Jasur","Madina","Bobur","Zarina","Otabek","Nilufar","Sherzod","Dilnoza"][i]}}));
     H.bots.forEach(b=>assign(b.peer,b.presence.name));renderLobby();return}
-  if(!room){toast("Internet ulanishi kerak");show("setup");return}
+  if(!room){toast("Internet ulanishi kerak");show("lib");return}
   for(let k=0;k<5;k++){H.code=String(1000+Math.floor(Math.random()*9000));try{rm=await room.join("sinf-"+H.code,{hub:true});break}catch(e){rm=null}}
-  if(!rm){toast("Xona ochilmadi. Internetni tekshirib, qayta urinib ko'ring.");show("setup");return}
+  if(!rm){toast("Xona ochilmadi. Internetni tekshirib, qayta urinib ko'ring.");show("lib");return}
   $("hCode").textContent=H.code;stopPeers=rm.onPeers(onPeers,()=>{});publish();renderLobby();
 }
 function players(){if(DEMO)return H.bots;return rm?rm.peers().filter(p=>!p.isMe&&p.presence&&p.presence.role==="player"):[]}
@@ -302,13 +461,13 @@ function renderLobby(){const ps=players(),n=Math.max(1,H.teamsN||1);$("hNum").te
 const seenN=new Set();
 $("hStart").onclick=()=>{const ps=players();if(H.mode==="boss"){H.maxHp=Math.max(400,Math.round(ps.length*H.qs.length*0.62*100));H.hp=H.maxHp}
   $("hLobby").hidden=true;$("hGame").hidden=false;$("hCodeSmall").hidden=DEMO;$("hCodeSmall").textContent="Kod: "+H.code;askQ(0)};
-function askQ(i){H.qi=i;H.phase="q";H.stats=[0,0,0,0];H.deadline=Date.now()+H.dur*1000;H.shownAt=Date.now();
+function askQ(i){H.qi=i;H.phase="q";H.stats=[0,0,0,0];H.dur=H.qs[i].time||20;H.deadline=Date.now()+H.dur*1000;H.shownAt=Date.now();
   players().forEach(p=>{if(H.sc[p.peer])H.sc[p.peer].last=0,H.sc[p.peer].gain=0});
-  const q=H.qs[i];$("hQi").textContent=`${i+1}/${H.qs.length}`;$("hQ").textContent=q.t;
+  const q=H.qs[i];$("hQi").textContent=`${i+1}/${H.qs.length}`;$("hQ").innerHTML=esc(q.t)+(q.img?`<img class="hImg" src="${q.img}" alt="">`:"");$("hQ").style.flexDirection=q.img?"column":"";$("hQ").style.gap=q.img?"10px":"";
   $("hTiles").innerHTML=q.o.map((o,k)=>`<div class="tile t${k}">${SHP[k]}<span>${esc(o)}</span><span class="n" hidden>0</span></div>`).join("");
   $("hNext").textContent="Javobni ko'rsatish";$("hAnswered").textContent="0";drawStage(false);publish();beep(520,.12);
   clearInterval(tick);tick=setInterval(()=>{const left=Math.max(0,H.deadline-Date.now());$("hTime").textContent=Math.ceil(left/1000);$("hTimer").style.setProperty("--p",(left/(H.dur*10))+"%");if(left<=0&&H.phase==="q")reveal()},200);
-  if(DEMO)H.bots.forEach((b,k)=>{const skill=.45+.45*((k*37)%10)/10;b.presence=Object.assign({},b.presence,{a:null});setTimeout(()=>{if(H.phase!=="q"||H.qi!==i)return;const ok=Math.random()<skill,c=ok?q.a:shuf(q.o.map((_,j)=>j).filter(j=>j!==q.a))[0];b.presence=Object.assign({},b.presence,{a:{qi:i,c,ms:Date.now()-H.shownAt}});countAnswers();if(allAnswered())reveal()},1500+Math.random()*H.dur*650)})}
+  if(DEMO)H.bots.forEach((b,k)=>{const skill=.45+.45*((k*37)%10)/10;b.presence=Object.assign({},b.presence,{a:null});setTimeout(()=>{if(!H||H.phase!=="q"||H.qi!==i)return;const ok=Math.random()<skill,c=ok?q.a:shuf(q.o.map((_,j)=>j).filter(j=>j!==q.a))[0];b.presence=Object.assign({},b.presence,{a:{qi:i,c,ms:Date.now()-H.shownAt}});countAnswers();if(allAnswered())reveal()},1500+Math.random()*H.dur*650)})}
 function answersNow(){return players().filter(p=>p.presence.a&&p.presence.a.qi===H.qi)}
 function countAnswers(){$("hAnswered").textContent=answersNow().length}
 function allAnswered(){const ps=players();return ps.length>0&&answersNow().length>=ps.length}
@@ -318,7 +477,7 @@ function reveal(){if(H.phase!=="q")return;H.phase="reveal";clearInterval(tick);c
   ps.forEach(p=>{const s=H.sc[p.peer]||(H.sc[p.peer]={t:0,s:0,ok:0}),a=p.presence.a,t=H.tm[p.peer]||0;tSize[t]++;
     const ok=!!(a&&a.qi===H.qi&&a.c===q.a);let gain=0;
     if(a&&a.qi===H.qi&&a.c>=0&&a.c<4)H.stats[a.c]++;
-    if(ok){s.s++;s.ok++;gain=Math.round(500+500*(1-Math.min(a.ms||dur,dur)/dur))+Math.min(300,(s.s-1)*100);classOk++;tOk[t]++;dmg+=Math.round(60+40*(1-Math.min(a.ms||dur,dur)/dur))}else s.s=0;
+    if(ok){s.s++;s.ok++;gain=(Math.round(500+500*(1-Math.min(a.ms||dur,dur)/dur))+Math.min(300,(s.s-1)*100))*(q.pts==null?1:q.pts);classOk++;tOk[t]++;dmg+=Math.round(60+40*(1-Math.min(a.ms||dur,dur)/dur))}else s.s=0;
     s.t+=gain;s.last=ok;s.gain=gain});
   /* mode effects */
   if(H.mode==="rope"){const r=t=>tSize[t]?tOk[t]/tSize[t]:0;H.rope=Math.max(-100,Math.min(100,H.rope+(r(1)-r(0))*34));if(Math.abs(H.rope)>=100)H.winner=H.rope<0?0:1}
@@ -371,9 +530,9 @@ function finish(){H.phase="end";clearInterval(tick);publish();$("hGame").hidden=
     else{if(w==null)w=H.rope===0?-1:H.rope<0?0:1;B.innerHTML=""}
     $("fTitle").innerHTML=w>=0?`🏆 <span style="color:${TEAMS[w].c};background:#fff;border-radius:18px;padding:0 16px">${TEAMS[w].n}</span> yutdi!`:"Durang!";B.insertAdjacentHTML("beforeend",`<p class="cnt" style="font-size:22px">Eng faol o'quvchilar:</p>`+podium)}
   beep(660,.12);setTimeout(()=>beep(880,.12),140);setTimeout(()=>beep(1175,.3),280)}
-$("fAgain").onclick=()=>{leave();show("setup")};
+$("fAgain").onclick=()=>{leave();openLib()};
 $("fHome").onclick=()=>{leave();show("home")};
-$("hEnd").onclick=()=>{if(H&&H.phase!=="lobby"&&H.phase!=="end")finish();else{leave();show("setup")}};
+$("hEnd").onclick=()=>{if(H&&H.phase!=="lobby"&&H.phase!=="end")finish();else{leave();openLib()}};
 function leave(){clearInterval(tick);if(stopPeers){stopPeers();stopPeers=null}if(rm){try{rm.leave()}catch(e){}rm=null}H=null;P=null}
 
 /* ================= player ================= */
