@@ -137,6 +137,7 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 @media(pointer:coarse){.keys{display:none}}
 @media(max-height:520px) and (orientation:landscape){.tasks{display:none}.mm{width:100px;height:100px}}
 </style>
+<script src="/games/shared/xp.js"></script>
 </head>
 <body>
 <canvas id="c" aria-label="Bilim shahri: 3D shahar"></canvas>
@@ -917,7 +918,7 @@ function quiz(o){/* shared runner for shop, cafe and school */
  return{n:0,ok:0,res:[],lock:false,open(){this.n=0;this.ok=0;this.res=[];this.lock=false;this.ask()},
   ask(){if(this.n>=o.total)return this.end();const q=this.q=o.gen(this.n);CUR={a:q.a};openPop(o.kind,o.view(q,this))},
   click(act,b){if(act==="again")return this.open();if(act!=="ans"||this.lock)return;this.lock=true;const i=+b.dataset.i,q=this.q,ok=i===q.a;markOpts(i,q.a);this.res.push(ok);this.n++;
-   const fb=$("fb");if(ok){this.ok++;ding();addCoins(o.coin);if(o.task)progress(o.task);fb.className="fb ok";fb.textContent=pick(o.praise)}else{buzz();fb.className="fb no";fb.textContent=o.fix(q)}
+   const fb=$("fb");if(ok){this.ok++;ding();window.KKXP&&KKXP(1);addCoins(o.coin);if(o.task)progress(o.task);fb.className="fb ok";fb.textContent=pick(o.praise)}else{buzz();fb.className="fb no";fb.textContent=o.fix(q)}
    setTimeout(()=>{this.lock=false;if(popKind===o.kind)this.ask()},ok?900:1800)},
   end(){CUR=null;if(o.done)o.done(this.ok);openPop(o.kind,`<h2>${o.endT}</h2><p class="sub">${o.endS(this.ok)}</p><button class="big org" data-act="again">${o.again}</button><button class="ghost" data-act="close">Shaharga qaytish</button>`)}}}
 PL.shop=quiz({kind:"shop",total:5,coin:10,task:"shop",gen:()=>shopQ(),praise:["To'g'ri! Xaridor xursand.","Zo'r kassirsan!","Barakalla!"],fix:q=>`To'g'ri javob: ${q.o[q.a]}`,

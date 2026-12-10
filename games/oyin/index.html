@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kodify Kids o'yini</title>
+<script src="/games/shared/xp.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -341,7 +342,7 @@ addEventListener("resize",resize);resize();
 function start(l){DIFF=l;applySeason(seasonOf(l));if(LT[l]==="bridge")return startBridge(l);clearBridge();G={l,qs:makeQs(l),i:0,hearts:3,ok:0,got:0};lane=1;mode="play";anim("sprint");speed=(S.age==="young"?14:18)+DIFF*.35+(lkind(l)==="boss"?2:0);dropGate();coins.splice(0).forEach(c=>scene.remove(c));nextQ();ui()}
 function nextQ(){const q=G.qs[G.i];gate=makeGate(q);spawnCoins(-40);if(q.word)setTimeout(()=>speak(q.word),250);ui()}
 function judge(){const q=gate.userData.q,good=q.opts[lane]===q.ansS;S[q.topic][1]++;
- if(good){mood=1.3;anim("jump",true);S[q.topic][0]++;G.ok++;G.got+=10;S.coins+=10;burst(hero.position.x,3,0,[0xFFC531,0xFF6A1A,0x5A2DFF,0xffffff],46);beep(660,.12);setTimeout(()=>beep(990,.18),110);fb(t("right"))}
+ if(good){mood=1.3;anim("jump",true);S[q.topic][0]++;G.ok++;window.KKXP&&KKXP(1);G.got+=10;S.coins+=10;burst(hero.position.x,3,0,[0xFFC531,0xFF6A1A,0x5A2DFF,0xffffff],46);beep(660,.12);setTimeout(()=>beep(990,.18),110);fb(t("right"))}
  else{mood=-1.1;anim("emote-no",true);G.hearts--;shake=.5;beep(160,.35,"sawtooth");$("flash").style.opacity=.35;setTimeout(()=>$("flash").style.opacity=0,200);fb(t("wrong"))}
  save();setTimeout(()=>{dropGate();G.i++;if(G.hearts<=0)return end(false);if(G.i>=G.qs.length)return end(true);speed+=.6;nextQ()},700);ui()}
 function fb(s){const f=$("fb");f.textContent=s;f.classList.add("show");setTimeout(()=>f.classList.remove("show"),650)}
@@ -391,7 +392,7 @@ function addPlank(fall){const i=G.planks,z=-6.95-i*1.95,p=new THREE.Mesh(new THR
 function startBridge(l){G={l,qs:makeQs(l),i:0,hearts:3,ok:0,got:0,planks:0,bridge:true,busy:false,cross:false};mode="bridge";dropGate();coins.splice(0).forEach(c=>scene.remove(c));buildBridge();tz=-5.2;askB()}
 function askB(){const q=G.qs[G.i%G.qs.length];if(q.word)setTimeout(()=>speak(q.word),250);ui()}
 function answerB(i){if(!G||G.busy||G.cross||mode!=="bridge")return;const q=G.qs[G.i%G.qs.length],good=q.opts[i]===q.ansS;S[q.topic][1]++;G.busy=true;
- if(good){S[q.topic][0]++;G.ok++;G.got+=10;S.coins+=10;addPlank(false);G.planks++;tz=-6.95-(G.planks-1)*1.95;fb(t("right"));beep(660,.12);setTimeout(()=>beep(990,.18),110);mood=1.3;anim("jump",true);setTimeout(()=>burst(0,1,tz,[0xFFC531,0xA86B3C,0xffffff],30),350)}
+ if(good){S[q.topic][0]++;G.ok++;window.KKXP&&KKXP(1);G.got+=10;S.coins+=10;addPlank(false);G.planks++;tz=-6.95-(G.planks-1)*1.95;fb(t("right"));beep(660,.12);setTimeout(()=>beep(990,.18),110);mood=1.3;anim("jump",true);setTimeout(()=>burst(0,1,tz,[0xFFC531,0xA86B3C,0xffffff],30),350)}
  else{addPlank(true);G.hearts--;shake=.4;fb(t("wrong"));beep(160,.35,"sawtooth");mood=-1.1;anim("emote-no",true);setTimeout(()=>burst(0,.2,-6.95-G.planks*1.95,[0x8FD3FF,0xffffff],34),550)}
  save();G.i++;
  setTimeout(()=>{G.busy=false;if(G.hearts<=0)return end(false);if(G.planks>=NEED){G.cross=true;tz=-21;beep(523,.15);setTimeout(()=>beep(784,.25),160);ui();setTimeout(()=>{if(mode==="bridge")end(true)},3400);return}askB()},800);ui()}

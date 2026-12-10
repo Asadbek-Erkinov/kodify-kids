@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kodify Sinf Poygasi</title>
+<script src="/games/shared/xp.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -261,7 +262,7 @@ function fb(s){const f=$("fb");f.textContent=s;f.classList.add("on");clearTimeou
 let lastSend=0;
 function loop(now){if(!G||$("race").hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;
  if(!G.done){G.z+=G.v*dt;const g=G.gates[G.i];
-  if(g&&G.z>=g.z){g.done=true;const good=g.ord[G.lane]===0;if(good){G.ok++;G.v=Math.min(24,G.v+3);fb(t("right"));beep(660,.1);setTimeout(()=>beep(990,.16),100);G.fx=1}else{G.v=Math.max(4,G.v-3.5);fb(t("wrong"));beep(170,.3,"sawtooth");G.flash=1}G.i++;updHud()}
+  if(g&&G.z>=g.z){g.done=true;const good=g.ord[G.lane]===0;if(good){G.ok++;window.KKXP&&KKXP(1);G.v=Math.min(24,G.v+3);fb(t("right"));beep(660,.1);setTimeout(()=>beep(990,.16),100);G.fx=1}else{G.v=Math.max(4,G.v-3.5);fb(t("wrong"));beep(170,.3,"sawtooth");G.flash=1}G.i++;updHud()}
   G.coins.forEach(c=>{if(!c.got&&Math.abs(c.z-G.z)<1.2&&c.lane===G.lane){c.got=true;G.coin++;beep(1250,.05,"square");updHud()}});
   if(G.z>=G.fin){G.done=true;G.ft=Math.round(now-G.t0);onFinish()}}
  G.bots.forEach(b=>{if(b.done)return;b.z+=b.v*dt;const gi=Math.floor((b.z-FIRST)/GAP);if(gi>=0&&(b.seen||0)<=gi){b.seen=gi+1;if(Math.random()<.7){b.ok++;b.v=Math.min(22,b.v+2.5)}else{b.miss=(b.miss||0)+1;b.v=Math.max(4,b.v-3)}}if(b.z>=G.fin){b.done=true;b.ft=Math.round(now-G.t0)}});

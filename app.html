@@ -65,6 +65,27 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 .install p b{display:block;color:#fff;font-size:16px}
 .install button{border:0;background:var(--yel);color:var(--deep);font:800 15px 'Nunito',sans-serif;border-radius:12px;padding:10px 14px;white-space:nowrap}
 .off{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);margin-top:8px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;z-index:9}
+.lgTiers{display:flex;gap:8px}
+.lgTiers div{flex:1;border-radius:16px;padding:10px 4px;text-align:center;background:#fff;box-shadow:0 2px 0 var(--line);font-weight:800;font-size:12px;color:var(--mut);opacity:.55}
+.lgTiers div i{display:block;font-style:normal;font-size:26px;line-height:1.1}
+.lgTiers div.on{opacity:1;color:var(--deep);outline:3px solid var(--brand)}
+.lgInfo{background:var(--deep);color:#fff;border-radius:20px;padding:14px 16px;font-weight:700;color:#D9D1FF}
+.lgInfo b{color:#fff;font:800 20px 'Baloo 2',sans-serif;display:block}
+.lgList{display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 2px 0 var(--line);overflow:hidden}
+.lgRow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-weight:800}
+.lgRow:first-child{border-top:0}
+.lgRow .n{width:28px;text-align:center;font:800 18px 'Baloo 2',sans-serif;color:var(--mut)}
+.lgRow .nm{flex:1;color:var(--ink)}
+.lgRow .xp{color:var(--brand)}
+.lgRow.me{background:#FFF4D6}
+.lgRow.up .n{color:#16A34A}.lgRow.dn .n{color:#DC2626}
+.lgSep{padding:6px 16px;font-size:12px;font-weight:800;color:#16A34A;background:#F0FDF4;border-top:1px solid var(--line)}
+.lgSep.dn{color:#DC2626;background:#FEF2F2}
+.week{display:flex;gap:6px;margin-top:10px}
+.week span{flex:1;text-align:center;font-weight:800;font-size:12px;color:var(--mut)}
+.week span i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px}
+.week span.on i{background:var(--org);color:#fff}
+.week span.today i{outline:3px solid var(--yel)}
 </style>
 </head>
 <body>
@@ -75,8 +96,8 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
     <span class="chip" id="daysChip" hidden></span>
   </div>
   <div class="stats">
-    <div class="st"><b id="streak">1 kun</b><span>ketma-ket o'ynading</span></div>
-    <div class="st"><b id="played">0</b><span>o'yin ochding</span></div>
+    <div class="st"><b id="streak">🔥 0</b><span id="streakTxt">kunlik seriya</span></div>
+    <div class="st"><b id="played">0</b><span id="playedTxt">o'yin ochding</span></div>
   </div>
 </div></header>
 
@@ -91,6 +112,14 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
     <h1 style="font-size:32px">O'yinlar</h1>
     <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="online" aria-pressed="false">Online</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div>
     <div class="games" id="allGames"></div>
+  </section>
+  <section class="view" id="v-league" aria-label="Liga">
+    <h1 style="font-size:32px">Haftalik liga</h1>
+    <div class="card"><p style="margin:0;font-weight:800;color:var(--deep)" id="skTitle">Seriyani boshlash uchun bugun bitta o'yin o'yna!</p><div class="week" id="week"></div></div>
+    <div class="lgTiers" id="tiers"></div>
+    <div class="lgInfo" id="lgInfo"><b>Liga yuklanmoqda...</b></div>
+    <div class="lgList" id="lgList"></div>
+    <p style="margin:0;font-weight:700;color:var(--mut);font-size:14px">Har to'g'ri javob — 10 XP. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.</p>
   </section>
   <section class="view" id="v-me" aria-label="Hisob">
     <h1 style="font-size:32px">Hisob</h1>
@@ -110,6 +139,7 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 <nav class="tabs" aria-label="Menyu">
   <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Bosh</button>
   <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/></svg>O'yinlar</button>
+  <button data-v="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg>Liga</button>
   <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hisob</button>
 </nav>
 <div class="off" id="off" hidden>Internet yo'q — saqlangan o'yinlar ochiladi</div>
@@ -129,11 +159,6 @@ const GAMES=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-/* streak: days in a row the app was opened (kept on this device) */
-const today=new Date(Date.now()+5*36e5).toISOString().slice(0,10);
-let S=LS.get("kk_streak",{last:"",n:0});
-if(S.last!==today){const y=new Date(Date.parse(today)-864e5).toISOString().slice(0,10);S={last:today,n:S.last===y?S.n+1:1};LS.set("kk_streak",S)}
-$("streak").textContent=S.n+" kun";
 $("played").textContent=LS.get("kk_played",0);
 function card(g){const sub=g.tags.slice(0,2).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="480" height="300"></div><div class="bd"><b>${esc(g.t)}</b><small>${esc(sub)}</small></div></a>`}
 function draw(el,list){el.innerHTML=list.map(card).join("");el.querySelectorAll(".game").forEach(a=>a.onclick=()=>{LS.set("kk_last",a.dataset.id);LS.set("kk_played",LS.get("kk_played",0)+1)})}
@@ -144,7 +169,23 @@ if(last){$("cont").hidden=false;$("cont").href=last.href;$("contImg").src="/"+la
 /* tabs */
 function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll(".tabs button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});scrollTo(0,0);history.replaceState(null,"","#"+v)}
 document.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>show(x.dataset.v));
-if(["games","me"].includes(location.hash.slice(1)))show(location.hash.slice(1));
+if(["games","league","me"].includes(location.hash.slice(1)))show(location.hash.slice(1));
+/* streak + weekly league (server) */
+const TI=["🥉","🥈","🥇","💎"],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+function league(j){
+  $("streak").textContent="🔥 "+j.streak;$("streakTxt").textContent=j.playedToday?"kunlik seriya":"bugun o'ynab saqla!";
+  $("played").textContent=j.weekXp;$("playedTxt").textContent="XP bu hafta";
+  $("skTitle").textContent=j.streak?(j.playedToday?`🔥 ${j.streak} kunlik seriya! Ertaga ham qayt.`:`🔥 ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
+  const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]);
+  $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?"🔥":""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
+  $("tiers").innerHTML=j.tiers.map((n,i)=>`<div class="${i===j.tier?"on":""}"><i>${TI[i]}</i>${esc(n)}</div>`).join("");
+  const left=Math.max(0,Math.round((Date.parse(j.weekEnds+"T00:00:00Z")-t0)/864e5)+1);
+  $("lgInfo").innerHTML=`<b>${TI[j.tier]} ${esc(j.tierName)} ligasi</b>${j.rank?`Sen ${j.rank}-o'rindasan · ${j.weekXp} XP`:"Bu hafta hali XP yo'q — birinchi to'g'ri javob seni ro'yxatga qo'shadi"} · tugashiga ${left} kun${j.moved==="up"?"<br>🎉 O'tgan hafta zo'r o'ynading — yangi ligaga ko'tarilding!":j.moved==="down"?"<br>Bu hafta ko'proq o'ynab, ligangni qaytar!":""}`;
+  const rows=j.top.map((r,i)=>{const n=i+1,up=n<=j.up&&j.tier<3,dn=j.down&&n>j.size-j.down;return (n===j.up+1&&j.tier<3&&j.top.length>j.up?`<div class="lgSep">▲ Yuqoridagilar keyingi ligaga o'tadi</div>`:"")+`<div class="lgRow${r.me?" me":""}${up?" up":dn?" dn":""}"><span class="n">${n<=3?["🥇","🥈","🥉"][n-1]:n}</span><span class="nm">${esc(r.name)}${r.me?" (sen)":""}</span><span class="xp">${r.xp} XP</span></div>`}).join("");
+  const meIn=j.top.some(r=>r.me);
+  $("lgList").innerHTML=(rows||`<div class="lgRow"><span class="nm">Bu hafta hali hech kim o'ynamadi. Birinchi bo'l!</span></div>`)+(!meIn&&j.rank?`<div class="lgRow me"><span class="n">${j.rank}</span><span class="nm">Sen</span><span class="xp">${j.weekXp} XP</span></div>`:"");
+}
+fetch("/api/xp",{credentials:"same-origin",cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.configured)league(j);else{$("lgInfo").innerHTML="<b>Liga</b>Liga kirgan foydalanuvchilar uchun ishlaydi."}}).catch(()=>{});
 /* account */
 const h=new Date().getHours();$("greet").textContent=(h<11?"Xayrli tong,":h<18?"Xayrli kun,":"Xayrli kech,");
 fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{

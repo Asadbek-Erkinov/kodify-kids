@@ -62,6 +62,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}.top h1{display:none}.panel .hint,.legend{display:none}.ans{grid-template-columns:repeat(3,minmax(0,1fr))}.ans button{font-size:18px}.panel h2{font-size:20px}.q{min-height:64px}}
 @media(max-height:520px) and (orientation:landscape){.main{grid-template-columns:minmax(0,1.5fr) minmax(230px,1fr)}.panel .hint,.legend,.panel h2{display:none}.ans{grid-template-columns:minmax(0,1fr)}.ans button{min-height:44px;padding:6px}}
 </style>
+<script src="/games/shared/xp.js"></script>
 </head>
 <body>
 <header class="top">
@@ -131,7 +132,7 @@ function spawn(k){const t=ET[k],s=(1+.18*(G.wave-1))*(AGEHP[KQ.age()]||1);G.en.p
 let Q=null,lock=false;
 function ask(){Q=KQ.next({d:Math.min(10,G.wave),n:3});$("q").textContent=Q.t;const box=$("ans");box.innerHTML="";Q.o.forEach((o,i)=>{const b=document.createElement("button");b.dataset.a=i;b.textContent=o;box.appendChild(b)});lock=false}
 $("ans").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||lock)return;lock=true;const ok=+b.dataset.a===Q.a;
- if(ok){G.streak++;const bonus=G.streak%3===0?9:0;G.coins+=12+bonus;b.classList.add("ok");beep(700,.08);setTimeout(()=>beep(1000,.12),80);if(bonus)toast(`3 ta ketma-ket! +${bonus} bonus tanga`)}
+ if(ok){G.streak++;window.KKXP&&KKXP(1);const bonus=G.streak%3===0?9:0;G.coins+=12+bonus;b.classList.add("ok");beep(700,.08);setTimeout(()=>beep(1000,.12),80);if(bonus)toast(`3 ta ketma-ket! +${bonus} bonus tanga`)}
  else{G.streak=0;b.classList.add("no");$("ans").children[Q.a].classList.add("ok");beep(180,.25,"sawtooth")}
  hud();setTimeout(ask,ok?450:1300)});
 /* ---------- popups ---------- */

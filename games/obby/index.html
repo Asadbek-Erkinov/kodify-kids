@@ -44,6 +44,7 @@ select{font:800 14px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 .stars{display:flex;justify-content:center;gap:8px;margin:12px 0}
 .ld{position:fixed;inset:0;display:grid;place-items:center;font:800 26px 'Baloo 2',sans-serif;color:#FFC531}
 </style>
+<script src="/games/shared/xp.js"></script>
 </head>
 <body>
 <canvas id="c" aria-label="Lava obby: 3D minora"></canvas>
@@ -114,7 +115,7 @@ function nextStep(){hud();const k=cur+1;if(PLAN[k]==="q"){const q=Qs[k];qn=PLAN.
 function jumpTo(k,l){const from=player.position.clone(),to=standPos(k,l);jump={from,to,t:0,k,l};play("jump",true);beep(520,.08);[...$("ans").children].forEach(b=>b.disabled=true)}
 function land(){const {k,l}=jump;jump=null;const kind=PLAN[k];
  if(kind==="q"){const q=Qs[k],ok=l===q.a,row=rows[k];
-  if(ok){cur=k;fb("To'g'ri!","#7CF29A");beep(660,.1);setTimeout(()=>beep(990,.15),90);row.userData.tiles.forEach(t=>{if(t.userData.l!==l)t.userData.gone=true;else t.material[2].emissive=new THREE.Color(0x1a7a3a)});play("emote-yes",true);setTimeout(()=>{if(state==="play")nextStep()},650)}
+  if(ok){cur=k;window.KKXP&&KKXP(1);fb("To'g'ri!","#7CF29A");beep(660,.1);setTimeout(()=>beep(990,.15),90);row.userData.tiles.forEach(t=>{if(t.userData.l!==l)t.userData.gone=true;else t.material[2].emissive=new THREE.Color(0x1a7a3a)});play("emote-yes",true);setTimeout(()=>{if(state==="play")nextStep()},650)}
   else{fb("Plita sindi!","#FF8A80");beep(160,.4,"sawtooth");row.userData.tiles.forEach(t=>t.userData.gone=true);startFall()}}
  else if(kind==="cp"){cur=k;cp=k;lavaY=Math.min(lavaY,rowPos(k).y-7);fb("Nazorat nuqtasi!","#FFC531");[523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,.12),i*90));setTimeout(()=>{if(state==="play")nextStep()},800)}
  else if(kind==="top"){cur=k;hud();win()}}

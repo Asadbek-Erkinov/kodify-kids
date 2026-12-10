@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kodify Minora Jangi</title>
+<script src="/games/shared/xp.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
 <style>
@@ -379,7 +380,7 @@ function renderReveal(hp){const q=hp.q||{o:[]};const mine=P.ans,ok=mine!=null&&m
  if(!ok)P.streak=0;
  if(mine==null){$("pMain").innerHTML=`<div class="fbig bad">${t("late")}</div>`+html+boardHTML();return}
  if(!ok){setB(myB()-1);beep(170,.35,"sawtooth");$("pMain").innerHTML=`<div class="fbig bad">${t("wrong")}</div><div class="info">${t("wrongS")}</div>`+html+boardHTML();return}
- {P.streak=(P.streak|0)+1;let bonus=0;if(P.streak%3===0){bonus+=3;toast(t("streak3"))}
+ {P.streak=(P.streak|0)+1;window.KKXP&&KKXP(1);let bonus=0;if(P.streak%3===0){bonus+=3;toast(t("streak3"))}
   const corr=net.players().filter(p=>p.presence.a&&p.presence.a.qi===P.qi&&p.presence.a.c===hp.ans).map(p=>({me:p.isMe&&p.sameTab,ms:p.presence.a.ms==null?1e9:p.presence.a.ms}));
   if(corr.length>1){const mn=Math.min(...corr.map(c=>c.ms)),f=corr.filter(c=>c.ms===mn);if(f.length===1&&f[0].me){bonus+=1;toast(t("fast"))}}
   if(bonus)setB(myB()+bonus)}
