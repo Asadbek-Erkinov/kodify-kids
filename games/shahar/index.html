@@ -193,7 +193,7 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
   </div>
 </div>
 <div class="phr" id="phr" hidden></div>
-<div class="keys" id="keys">W A S D — yurish · Shift — yugurish · Probel — sakrash · E — kirish · F — transport · sichqonchani torting — aylantirish</div>
+<div class="keys" id="keys">W A S D — yurish · Shift — yugurish · Probel — sakrash · E — kirish · F — transport · sichqonchani torting — atrofga va tepaga qarash · g'ildirak — yaqinlashtirish</div>
 <div class="toast" id="toast" hidden></div>
 <div class="pop" id="pop" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <div class="pop" id="start"><div class="box">
@@ -750,7 +750,7 @@ function collide(p,r){for(const c of nearby(p.x,p.z)){if(c.x0!==undefined){const
  for(const c of CARS){const ox=p.x-c.x,oz=p.z-c.z;if(ox*ox+oz*oz>60)continue;const hx=Math.sin(c.ry),hz=Math.cos(c.ry),al=ox*hx+oz*hz,ac=-ox*hz+oz*hx,Lh=c.len/2+r,Wd=(c.kind==="bus"?1.15:.82)+r;
   if(Math.abs(al)<Lh&&Math.abs(ac)<Wd){const pl=Lh-Math.abs(al),pw=Wd-Math.abs(ac);if(pl<pw){const sg=Math.sign(al)||1;p.x+=hx*pl*sg;p.z+=hz*pl*sg}else{const sg=Math.sign(ac)||1;p.x+=-hz*pw*sg;p.z+=hx*pw*sg}}}
  p.x=Math.max(-110.6,Math.min(110.6,p.x));p.z=Math.max(-110.6,Math.min(110.6,p.z))}
-const K={};let yaw=0,paused=true,started=false,camInit=false;
+const K={};let yaw=0,pitch=.58,zoom=1,paused=true,started=false,camInit=false;
 const KEYMAP={KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",ShiftLeft:"shift",ShiftRight:"shift"};
 addEventListener("keydown",e=>{const tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="SELECT")return;
  if(e.code==="Escape"){if(!$("pop").hidden&&popKind!=="letter")closePop();$("phr").hidden=true;return}
@@ -759,9 +759,14 @@ addEventListener("keydown",e=>{const tg=e.target&&e.target.tagName;if(tg==="INPU
 addEventListener("keyup",e=>{const k=KEYMAP[e.code];if(k)K[k]=false});
 addEventListener("blur",()=>{for(const k in K)K[k]=false});
 let drag=null;const cv=$("c");
-cv.addEventListener("pointerdown",e=>{drag={id:e.pointerId,x:e.clientX};try{cv.setPointerCapture(e.pointerId)}catch(x){}$("phr").hidden=true});
-cv.addEventListener("pointermove",e=>{if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0075;drag.x=e.clientX});
-const endDrag=e=>{if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
+/* drag: left-right turns, up-down looks up or down; two fingers or the mouse wheel zoom */
+const PTR=new Map();let pinch=0;const clampCam=()=>{pitch=Math.max(.02,Math.min(1.25,pitch));zoom=Math.max(.55,Math.min(1.7,zoom))};
+cv.addEventListener("pointerdown",e=>{PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PTR.size===2){const [a,b]=[...PTR.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);drag=null}else drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}$("phr").hidden=true});
+cv.addEventListener("pointermove",e=>{if(PTR.has(e.pointerId))PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(PTR.size===2){const [a,b]=[...PTR.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch>0){zoom*=pinch/d;clampCam()}pinch=d;return}
+ if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0075;pitch+=(e.clientY-drag.y)*.005;clampCam();drag.x=e.clientX;drag.y=e.clientY});
+cv.addEventListener("wheel",e=>{zoom*=Math.exp(e.deltaY*.001);clampCam();e.preventDefault()},{passive:false});
+const endDrag=e=>{PTR.delete(e.pointerId);if(PTR.size<2)pinch=0;if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
 const JOY={x:0,y:0,m:0,id:null},joy=$("joy"),knob=$("knob");
 function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,RR=r.width/2-12;let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy);if(l>RR){dx*=RR/l;dy*=RR/l}knob.style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/RR;JOY.y=-dy/RR;JOY.m=Math.min(1,l/RR)}
 function joyEnd(){JOY.id=null;JOY.x=JOY.y=JOY.m=0;knob.style.transform=""}
@@ -786,11 +791,12 @@ function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)i
  let st=veh?(veh.stand?"idle":"drive"):!P.ground?"jump":P.speed>6.4?"sprint":P.speed>.5?"walk":"idle";
  if(st==="idle"&&!veh&&P.emoteT>performance.now())st="emote";
  if(hero&&st!==P.anim){P.anim=st;if(st==="emote")play(hero,"emote-yes",true);else play(hero,st,st==="jump")}}
-function updateCamera(dt){const car=P.ride==="car",port=innerWidth<innerHeight,dist=(car?12.5:10)*(port?1.25:1),h=(car?7.8:6.6)*(port?1.1:1);
+function updateCamera(dt){const car=P.ride==="car",port=innerWidth<innerHeight,D=Math.hypot((car?12.5:10)*(port?1.25:1),(car?7.8:6.6)*(port?1.1:1))*zoom,
+  el=pitch,dist=D*Math.cos(el),h=Math.max(.7,D*Math.sin(el)),up=Math.max(0,.4-el)*22;
  if(!started)yaw+=dt*.12;
  const tx=P.pos.x+Math.sin(yaw)*dist,tz=P.pos.z+Math.cos(yaw)*dist,ty=playerG.position.y+h;
  if(!camInit){cam.position.set(tx,ty,tz);camInit=true}else{const k=1-Math.exp(-dt*6);cam.position.x+=(tx-cam.position.x)*k;cam.position.y+=(ty-cam.position.y)*k;cam.position.z+=(tz-cam.position.z)*k}
- cam.lookAt(P.pos.x,playerG.position.y+1.3,P.pos.z);sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z)}
+ cam.lookAt(P.pos.x,playerG.position.y+1.3+up,P.pos.z);sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z)}
 const _ray=new THREE.Ray(),_hit=new THREE.Vector3();
 function occlusion(dt){_v.set(P.pos.x,playerG.position.y+1.1,P.pos.z);_ray.origin.copy(cam.position);_ray.direction.copy(_v).sub(cam.position);const dist=_ray.direction.length();_ray.direction.normalize();
  for(const b of BUILD){const hit=_ray.intersectBox(b.box,_hit);const cp=cam.position,inside=cp.x>b.box.min.x&&cp.x<b.box.max.x&&cp.z>b.box.min.z&&cp.z<b.box.max.z&&cp.y<b.box.max.y+5,want=inside?0:hit&&_hit.distanceTo(cam.position)<dist-.4?.25:1;if(Math.abs(b.fade-want)<.005)continue;
@@ -1360,7 +1366,7 @@ function boot(){buildWorld();MMS=drawMapStatic();setLights(0);hudCoins();hudTask
 Promise.race([document.fonts&&document.fonts.load?document.fonts.load("800 40px 'Baloo 2'").catch(()=>{}):null,new Promise(r=>setTimeout(r,1800))]).then(boot);
 if(TEST)window.__city={P,ev:c=>eval(c),scene:()=>scene,cam:()=>cam.position.toArray().map(v=>+v.toFixed(2)),camIn:()=>{const out=[],bb=new THREE.Box3();scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry){bb.setFromObject(o);if(bb.containsPoint(cam.position)&&bb.max.x-bb.min.x<60)out.push({n:o.name,col:o.material&&o.material.color&&o.material.color.getHexString(),op:o.material.opacity,tr:o.material.transparent,min:bb.min.toArray().map(v=>+v.toFixed(1)),max:bb.max.toArray().map(v=>+v.toFixed(1))})}});return out},SV:()=>SV,tp:(x,z)=>{P.pos.set(x,0,z);P.speed=0},doors:()=>DOORS.map(d=>({id:d.id,num:d.num,x:d.x,z:d.z})),act:()=>{const n=near&&near.id;if(near)doAction(near);return n},
  cur:()=>CUR?CUR.a:-1,letter:()=>LETTER&&{num:LETTER.num,expr:LETTER.expr},kind:()=>popKind,begin,remotes:()=>[...REM.values()].map(r=>({name:r.name,x:r.cur.x,z:r.cur.z,anim:r.anim,v:r.vk,loaded:!!r.C})),
- onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,ball:()=>({x:BALL.x,z:BALL.z}),
+ onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},setPitch:(v,z)=>{pitch=v;if(z)zoom=z},npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,ball:()=>({x:BALL.x,z:BALL.z}),
  coins:v=>{SV.coins=v;save();hudCoins()},live:()=>({houses:HOUSES.length,parked:PARKED.length,live:LIVE.length,fruit:FRUITT.length,wise:WISE.map(w=>[+w.x.toFixed(1),+w.z.toFixed(1)]),pool:LV.pool.length,busy:LV.busy.size,house:LV.house&&LV.house.o.num,host:!!(LV.house&&LV.house.host),stops:STOPS.map(s=>[s.x,s.z,s.bx,s.bz,!!s.waiter,!!s.rider]),near:near&&(near.label||near.id)}),LV,LIVE,HOUSES,PARKED,WISE,FRUITT,PIGEONS,PETS};
 window.KCITY={PL,PHR,openPop,closePop,addCoins,progress,toast,ding,buzz,face,esc,confetti,bubble,NPCS,P,st:()=>({paused,started,popKind,near:!!near}),age:()=>KQ.age()};
 }
