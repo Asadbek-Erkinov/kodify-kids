@@ -317,7 +317,7 @@ function confetti(){const c=$("conf"),cols=["#FFC531","#FF6A1A","#5A2DFF","#16A3
 
 if(TEST)window.__eshik={setDay:d=>{dayOverride=d;render()},P:()=>P,q:(s,g)=>makeQ(s,g),open:openDoor,state:()=>G,answerRight:()=>{const q=G.qs[G.i];answer(q.a,$("opts").querySelectorAll("button")[q.a])},server:()=>SERVER};
 load();
-if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 })();
 </script>
 </body>

@@ -1,5 +1,5 @@
 // Kodify Kids service worker: the app opens fast and works on weak internet.
-const V = "kk-v19";
+const V = "kk-v20";
 const SHELL = ["/app.html", "/kirish.html", "/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
   "/thumbs/shahar.jpg", "/thumbs/duel.jpg", "/thumbs/qala.jpg", "/thumbs/bog.jpg", "/thumbs/obby.jpg", "/thumbs/oyin.png", "/thumbs/poyga.png", "/thumbs/minora.png", "/thumbs/eshiklar.jpg", "/thumbs/sinf.jpg"];
 const CDN = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"];
@@ -34,7 +34,16 @@ self.addEventListener("fetch", (e) => {
     }).catch(() => caches.match(req).then((hit) => hit || caches.match("/app.html"))));
     return;
   }
-  // game models, pictures, scripts: show the cached copy at once, refresh it in the background
+  // code (scripts, styles, data): always try the network first so a new version never mixes with old files
+  const code = /\.(js|mjs|css|json|webmanifest)$/.test(url.pathname) && !url.pathname.startsWith("/models/");
+  if (code) {
+    e.respondWith(fetch(req, { cache: "no-cache" }).then((res) => {
+      if (res.ok) { const cp = res.clone(); caches.open(V).then((c) => c.put(req, cp)); }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.error())));
+    return;
+  }
+  // models and pictures: show the cached copy at once, refresh it in the background
   e.respondWith(caches.match(req).then((hit) => {
     const net = fetch(req).then((res) => {
       if (res.ok) { const cp = res.clone(); caches.open(V).then((c) => c.put(req, cp)); }

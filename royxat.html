@@ -118,7 +118,7 @@ $("f").onsubmit=async e=>{e.preventDefault();const b=$("go");b.disabled=true;b.t
     show(j.error||(j.configured===false?"Ro'yxatdan o'tish hali yoqilmagan.":"Xatolik. Qayta urinib ko'ring."))}
   catch(err){show("Internet aloqasini tekshirib, qayta urinib ko'ring.")}
   b.disabled=false;b.textContent="So'rov yuborish"};
-if("serviceWorker"in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});
+if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 </script>
 </body>
 </html>
