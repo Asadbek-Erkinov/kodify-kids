@@ -528,7 +528,7 @@ function carBake(kind,col,B,ox,oz,ry,wheels){B=B||new Bake();ox=ox||0;oz=oz||0;r
   if(wheels!==false)[[-1.05,3],[1.05,3],[-1.05,-3],[1.05,-3]].forEach(([x,z])=>{A(GC(14),x,.5,z,.5,.3,.5,dark,0,Math.PI/2);A(GC(10),x,.5,z,.28,.32,.28,0xB0BEC5,0,Math.PI/2)});return B}
  const T=CARP[kind==="taxi"||kind==="sedan"?"sedan":"van"],key=kind==="taxi"||kind==="sedan"?"sedan":"van";
  A(profGeo("car_"+key+"_low",T.low,key==="sedan"?1.5:1.46,.06),0,0,0,1,1,1,col);
- A(profGeo("car_"+key+"_cab",T.cab,key==="sedan"?1.32:1.4,.04),0,0,0,1,1,1,glass);
+ if(!NOGLASS)A(profGeo("car_"+key+"_cab",T.cab,key==="sedan"?1.32:1.4,.04),0,0,0,1,1,1,glass);
  if(key==="sedan"){bx(1.36,.07,.9,0,1.22,-.22,col);[-.66,.66].forEach(x=>bx(.06,.34,.09,x,1.02,-.2,col))}
  else{bx(1.5,.08,1.9,0,1.78,-.28,col);[-.71,.71].forEach(x=>{bx(.05,.75,.12,x,1.35,-.35,col);bx(.05,.75,.12,x,1.35,.25,col)})}
  const fz=T.len/2+.02;[[.5,fz],[-.5,fz]].forEach(([x,z])=>bx(.32,.14,.06,x,.66,z,lite));[[.52,-fz],[-.52,-fz]].forEach(([x,z])=>bx(.3,.12,.06,x,.68,-fz+.01,red));
@@ -538,12 +538,42 @@ function carBake(kind,col,B,ox,oz,ry,wheels){B=B||new Bake();ox=ox||0;oz=oz||0;r
  if(wheels!==false)[[-.76,T.wz],[.76,T.wz],[-.76,-T.wz],[.76,-T.wz]].forEach(([x,z])=>{A(GC(14),x,.34,z,.34,.26,.34,dark,0,Math.PI/2);A(GC(10),x,.34,z,.2,.28,.2,0xB0BEC5,0,Math.PI/2)});
  return B}
 const CARLEN={sedan:3,taxi:3,van:2.6,amb:2.6,bus:8.9};
+let NOGLASS=false;
+/* a car you sit in: see-through glass, seats, steering wheel, dashboard; plus a cockpit (hood, pillars, roof) shown from the driver's seat */
+const GLASSM=new THREE.MeshPhongMaterial({color:0x9FD8F5,transparent:true,opacity:.32,shininess:90,depthWrite:false,side:THREE.DoubleSide});
+function dressCar(g,kind,col,body){const key=kind==="sedan"||kind==="taxi"||kind==="car"?"sedan":"van",T=CARP[key],cab=T.cab,rb=cab[0],rt=cab[1],ft=cab[2],fb=cab[3],top=fb[1],hw=key==="sedan"?.66:.7;
+ const glass=new THREE.Mesh(profGeo("car_"+key+"_cab",cab,hw*2,.04),GLASSM);glass.renderOrder=2;g.add(glass);
+ const seatC=pick([0x5A2DFF,0x6D4C41,0x37474F,0xC62828]),dark=0x2F3640,I=new Bake(),seatZ=(ft[0]+rt[0])/2-.08;
+ [-.33,.33].forEach(x=>{I.box(.44,.1,.46,x,top-.34,seatZ,seatC);I.box(.44,.55,.1,x,top-.04,seatZ-.25,seatC,0,-.14);I.box(.26,.14,.08,x,top+.29,seatZ-.3,shade(seatC,.85))});
+ I.box(hw*1.8,.36,.1,0,top-.06,rb[0]+.2,seatC);I.box(hw*1.8,.1,.36,0,top-.34,rb[0]+.38,seatC);
+ I.box(hw*2,.16,.3,0,top+.02,fb[0]-.14,dark);I.box(hw*2,.04,.34,0,top+.11,fb[0]-.14,0x3B4250);
+ I.box(.04,.05,.3,.33,top+.08,fb[0]-.34,0x222222,0,.6);I.box(.035,.14,.035,0,top-.22,fb[0]-.5,0x222222);I.ball(.04,0,top-.13,fb[0]-.5,0xE53935,1);
+ I.box(1.3,.02,1.6,0,.36,(fb[0]+rb[0])/2,0x424242);g.add(I.mesh());
+ /* steering wheel that turns with the steering */
+ const wg=new THREE.Group();wg.position.set(.33,top+.1,fb[0]-.36);wg.rotation.x=.5;wg.scale.setScalar(.8);const spin=new THREE.Group();wg.add(spin);
+ const tor=new THREE.Mesh(new THREE.TorusGeometry(.16,.025,6,20),LM0(0x1B1B1F));spin.add(tor);const sp=new THREE.Mesh(GB(),LM0(0x444444));sp.scale.set(.3,.035,.02);spin.add(sp);const sp2=sp.clone();sp2.scale.set(.035,.15,.02);sp2.position.y=-.08;spin.add(sp2);
+ const hub=new THREE.Mesh(GB(),LM0(0xE53935));hub.scale.set(.07,.07,.03);spin.add(hub);g.add(wg);
+ /* speedometer and radio screen face the driver */
+ const panel=new THREE.Group();panel.position.set(0,top+.135,fb[0]-.3);panel.rotation.order="YXZ";panel.rotation.set(-1.1,Math.PI,0);g.add(panel);
+ const dial=new THREE.Mesh(new THREE.CircleGeometry(.075,20),new THREE.MeshBasicMaterial({color:0xFFFFFF}));dial.position.set(-.33,0,0);panel.add(dial);
+ const needle=new THREE.Mesh(GB(),new THREE.MeshBasicMaterial({color:0xE53935}));needle.scale.set(.008,.065,.004);needle.geometry=needle.geometry;const nd=new THREE.Group();nd.position.set(-.33,0,.003);needle.position.y=.03;nd.add(needle);panel.add(nd);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(.2,.08),new THREE.MeshBasicMaterial({color:0x4DD0E1}));scr.position.set(0,0,.002);panel.add(scr);
+ /* mirror with a swinging charm */
+ const mir=new THREE.Mesh(GB(),LM0(0x263238));mir.scale.set(.2,.05,.03);mir.position.set(0,ft[1]-.08,ft[0]+.06);g.add(mir);
+ const charm=new THREE.Group();charm.position.set(0,ft[1]-.12,ft[0]+.06);const str=new THREE.Mesh(GB(),LM0(0xffffff));str.scale.set(.006,.09,.006);str.position.y=-.045;charm.add(str);const st=new THREE.Mesh(new THREE.OctahedronGeometry(.04),LM0(0xFFC531));st.position.y=-.1;charm.add(st);g.add(charm);
+ /* cockpit only for the driver's view */
+ const C=new Bake(),len=T.len/2,pil=(x,a,b)=>{const dz=b[0]-a[0],dy=b[1]-a[1];C.box(.06,Math.hypot(dz,dy),.06,x,(a[1]+b[1])/2,(a[0]+b[0])/2,col,0,Math.atan2(dz,dy))};
+ C.box(hw*2+.12,.06,len-fb[0]+.02,0,top-.03,(len+fb[0])/2,col,0,.12);[-1,1].forEach(sx=>{pil(sx*(hw-.02),fb,ft);pil(sx*(hw-.02),rb,rt);C.box(.05,top-.32,fb[0]-rb[0],sx*(hw+.04),(top+.32)/2,(fb[0]+rb[0])/2,col);C.box(.1,.04,fb[0]-rb[0],sx*(hw+.02),top+.01,(fb[0]+rb[0])/2,shade(col,.8));C.box(.06,ft[1]-top,.08,sx*(hw-.02),(ft[1]+top)/2,(ft[0]+rt[0])/2-.1,col)});
+ C.box(hw*2+.08,.07,.12,0,ft[1]-.01,ft[0]-.03,col);[-1,1].forEach(sx=>C.box(.1,.06,ft[0]-rt[0],sx*(hw-.02),ft[1]-.01,(ft[0]+rt[0])/2,col));
+ C.box(hw*2,top-.36,.05,0,(top+.36)/2,fb[0]-.05,0x263238);C.box(hw*2,.03,fb[0]-rb[0],0,.37,(fb[0]+rb[0])/2,0x3A3A3A);[-1,1].forEach(sx=>C.box(.03,top-.36,fb[0]-rb[0],sx*(hw-.01),(top+.36)/2,(fb[0]+rb[0])/2,shade(col,.7)));const cock=C.mesh();cock.visible=false;g.add(cock);
+ Object.assign(g.userData,{cock,body:body||[],glass,spin,nd,charm,eye:top+(ft[1]-top)*.7,seatZ,seat:{x:.3,y:.35,z:seatZ+.05}})}
+const LM0=c=>new THREE.MeshLambertMaterial({color:c});
 function carMesh(kind,col){const m=carBake(kind,col).mesh();m.castShadow=true;return m}
 function carColl(kind,x,z,ry){const l=CARLEN[kind]/2+.1,w=.85;return Math.abs(Math.sin(ry))>.7?{x0:x-l,x1:x+l,z0:z-w,z1:z+w}:{x0:x-w,x1:x+w,z0:z-l,z1:z+l}}
 function staticCar(kind,col,x,z,ry){const m=carMesh(kind,col);m.position.set(x,0,z);m.rotation.y=ry;m.receiveShadow=true;scene.add(m);const coll=carColl(kind,x,z,ry);COLL.push(coll);PARKED.push({kind,col,x,z,ry,m,coll})}
 const WHEEL=(()=>{const B=new Bake();B.add(GC(14),0,0,0,.34,.26,.34,0x23262B,0,0,Math.PI/2);B.add(GC(10),0,0,0,.2,.28,.2,0xB0BEC5,0,0,Math.PI/2);return B.geo()})();
 function makeVehicle(kind,col){const g=new THREE.Group(),wheels=[];col=col!=null?col:0xE53935;
- if(kind==="car"){const body=carBake("sedan",col,null,0,0,0,false).mesh();body.castShadow=true;g.add(body);[[-.76,.95],[.76,.95],[-.76,-.95],[.76,-.95]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});g.userData.seat={y:.35,z:-.2}}
+ if(kind==="car"){NOGLASS=true;const body=carBake("sedan",col,null,0,0,0,false).mesh();NOGLASS=false;body.castShadow=true;g.add(body);[[-.76,.95],[.76,.95],[-.76,-.95],[.76,-.95]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});dressCar(g,"sedan",col,[body])}
  else{const B=new Bake(),dark=0x263238;
   if(kind==="bike"){
    B.box(.07,.07,1.05,0,.62,.05,col,0,-.32);B.box(.07,.07,.75,0,.82,.12,col);B.box(.07,.6,.07,0,.6,-.28,col,0,.25);B.box(.06,.6,.06,0,.62,.56,col,0,-.2);B.box(.07,.07,.6,0,.36,-.42,col,0,.35);
@@ -743,8 +773,8 @@ function buildWorld(){
 /* =================== player =================== */
 const P={pos:new THREE.Vector3(4.2,0,8),ry:Math.PI,speed:0,dir:new THREE.Vector3(0,0,-1),y:0,vy:0,ground:true,ride:"",anim:"",emoteT:0};
 const playerG=new THREE.Group();scene.add(playerG);let hero=null,rideG=null;
-function setRide(k){if(P.borrow)parkBorrow();P.ride=k&&VEH[k]&&SV.own.includes(k)?k:"";if(rideG){playerG.remove(rideG);rideG=null}if(P.ride){rideG=makeVehicle(P.ride,CARCOL[SV.carCol]);playerG.add(rideG)}
- if(hero){const s=rideG?rideG.userData.seat:null;hero.g.position.set(0,s?s.y:0,s?s.z:0)}P.anim="";P.y=0;P.vy=0;P.ground=true;hudVeh();if(ONL.on)sendPres(true)}
+function setRide(k){if(P.borrow)parkBorrow();P.ride=k&&VEH[k]&&SV.own.includes(k)?k:"";if(rideG){playerG.remove(rideG);rideG=null}if(P.ride){rideG=makeVehicle(P.ride,CARCOL[SV.carCol]);playerG.add(rideG);if(P.ride==="car"&&started)toast("Oldinga — gaz, orqaga — tormoz, chap/o'ng — rul.",3000)}
+ if(hero){const s=rideG?rideG.userData.seat:null;hero.g.position.set(s&&s.x||0,s?s.y:0,s?s.z:0)}P.anim="";P.y=0;P.vy=0;P.ground=true;hudVeh();if(ONL.on)sendPres(true)}
 function groundY(x,z){for(const s of SIDE)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1)return s.h;return 0}
 function collide(p,r){for(const c of nearby(p.x,p.z)){if(c.x0!==undefined){const cx=Math.max(c.x0,Math.min(p.x,c.x1)),cz=Math.max(c.z0,Math.min(p.z,c.z1)),dx=p.x-cx,dz=p.z-cz,d2=dx*dx+dz*dz;
   if(d2<r*r){if(d2>1e-6){const d=Math.sqrt(d2),k=(r-d)/d;p.x+=dx*k;p.z+=dz*k}else{const l=p.x-c.x0,rr=c.x1-p.x,t=p.z-c.z0,b=c.z1-p.z,m=Math.min(l,rr,t,b);if(m===l)p.x=c.x0-r;else if(m===rr)p.x=c.x1+r;else if(m===t)p.z=c.z0-r;else p.z=c.z1+r}}}
@@ -767,7 +797,7 @@ const PTR=new Map();let pinch=0;const clampCam=()=>{pitch=Math.max(.02,Math.min(
 cv.addEventListener("pointerdown",e=>{PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});if(PTR.size===2){const [a,b]=[...PTR.values()];pinch=Math.hypot(a.x-b.x,a.y-b.y);drag=null}else drag={id:e.pointerId,x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}$("phr").hidden=true});
 cv.addEventListener("pointermove",e=>{if(PTR.has(e.pointerId))PTR.set(e.pointerId,{x:e.clientX,y:e.clientY});
  if(PTR.size===2){const [a,b]=[...PTR.values()],d=Math.hypot(a.x-b.x,a.y-b.y);if(pinch>0){zoom*=pinch/d;clampCam()}pinch=d;return}
- if(!drag||drag.id!==e.pointerId)return;yaw-=(e.clientX-drag.x)*.0075;pitch+=(e.clientY-drag.y)*.005;clampCam();drag.x=e.clientX;drag.y=e.clientY});
+ if(!drag||drag.id!==e.pointerId)return;if(P.ride!=="car")yaw-=(e.clientX-drag.x)*.0075;pitch+=(e.clientY-drag.y)*.005;clampCam();drag.x=e.clientX;drag.y=e.clientY});
 cv.addEventListener("wheel",e=>{zoom*=Math.exp(e.deltaY*.001);clampCam();e.preventDefault()},{passive:false});
 const endDrag=e=>{PTR.delete(e.pointerId);if(PTR.size<2)pinch=0;if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
 const JOY={x:0,y:0,m:0,id:null},joy=$("joy"),knob=$("knob");
@@ -785,11 +815,14 @@ $("bEye").onclick=()=>setFP(!FP);
 const nearTramp=()=>SV.yard.includes("tramp")&&Math.hypot(P.pos.x+44.8,P.pos.z-36)<1.25;
 function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)ix+=1;if(K.up)iy+=1;if(K.down)iy-=1;ix+=JOY.x;iy+=JOY.y}
  const mag=Math.min(1,Math.hypot(ix,iy)),veh=VEH[P.ride],run=K.shift||JOY.m>.93,maxS=veh?veh.speed:(run?9.2:5.6);
- if(mag>.08){const sy=Math.sin(yaw),cy=Math.cos(yaw);let dx=-sy*iy+cy*ix,dz=-cy*iy-sy*ix;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;
+ if(P.ride==="car"){const thr=Math.max(-1,Math.min(1,iy)),st=Math.max(-1,Math.min(1,ix));P.steer=(P.steer||0)+(st-(P.steer||0))*Math.min(1,dt*5);
+  const tgt=thr>.05?maxS*thr:thr<-.05?(P.speed>.4?0:-6*-thr):0,rate=thr<-.05&&P.speed>.4?4:Math.abs(thr)<.05?1.1:2.2;P.speed+=(tgt-P.speed)*Math.min(1,dt*rate);
+  const k=Math.max(-1,Math.min(1,P.speed/5));P.ry-=P.steer*1.9*k*dt;P.dir.set(Math.sin(P.ry),0,Math.cos(P.ry))}
+ else if(mag>.08){const sy=Math.sin(yaw),cy=Math.cos(yaw);let dx=-sy*iy+cy*ix,dz=-cy*iy-sy*ix;const l=Math.hypot(dx,dz)||1;dx/=l;dz/=l;
   P.ry=lerpAng(P.ry,Math.atan2(dx,dz),Math.min(1,dt*(veh?5:12)));if(veh)P.dir.set(Math.sin(P.ry),0,Math.cos(P.ry));else P.dir.set(dx,0,dz);
   P.speed+=(maxS*mag-P.speed)*Math.min(1,dt*(veh?2.5:10))}
  else P.speed+=(0-P.speed)*Math.min(1,dt*(veh?2.2:12));
- if(P.speed>.01){P.pos.x+=P.dir.x*P.speed*dt;P.pos.z+=P.dir.z*P.speed*dt}
+ if(Math.abs(P.speed)>.01){P.pos.x+=P.dir.x*P.speed*dt;P.pos.z+=P.dir.z*P.speed*dt}
  _v2.copy(P.pos);collide(P.pos,veh?veh.r:.42);if(veh&&_v2.distanceToSquared(P.pos)>1e-6)P.speed*=.92;
  if(!P.ground){P.vy-=20*dt;P.y+=P.vy*dt;if(P.y<=0){P.y=0;P.vy=0;P.ground=true}}
  if(P.ground&&!veh&&nearTramp()){P.vy=9.5;P.ground=false;beep(620,.08)}
@@ -801,10 +834,14 @@ function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)i
 function updateCamera(dt){const car=P.ride==="car",port=innerWidth<innerHeight,D=Math.hypot((car?12.5:10)*(port?1.25:1),(car?7.8:6.6)*(port?1.1:1))*zoom,
   el=pitch,dist=D*Math.cos(el),h=Math.max(.7,D*Math.sin(el)),up=Math.max(0,.4-el)*22;
  if(!started)yaw+=dt*.12;
- if(hero)hero.g.visible=!FP;if(rideG)rideG.visible=!(FP&&P.ride==="car");
- if(FP&&started){const walk=P.speed>.5&&!P.ride&&P.ground,ey=playerG.position.y+(P.ride==="car"?1.15:P.ride?1.85:1.62)+(walk?Math.abs(Math.sin(tt*P.speed*1.5))*.07:0);
+ if(hero)hero.g.visible=!FP;
+ if(P.ride==="car"&&started)yaw=lerpAng(yaw,P.ry+Math.PI,Math.min(1,dt*(FP?12:3)));
+ const RU=rideG&&rideG.userData;if(RU&&RU.cock){const fp=FP&&P.ride==="car";RU.body.forEach(m=>m.visible=!fp);RU.cock.visible=fp;RU.spin.rotation.z=(P.steer||0)*1.8;RU.nd.rotation.z=1.2-Math.min(1,Math.abs(P.speed)/19)*2.4;
+  RU.charm.rotation.z=Math.sin(tt*3)*.08+(P.steer||0)*.35*Math.min(1,Math.abs(P.speed)/8);RU.charm.rotation.x=Math.sin(tt*2.3)*.05}
+ else if(rideG)rideG.visible=!(FP&&P.ride==="car");
+ if(FP&&started){const walk=P.speed>.5&&!P.ride&&P.ground,ey=playerG.position.y+(P.ride==="car"?(RU&&RU.eye||1.1):P.ride?1.85:1.62)+(walk?Math.abs(Math.sin(tt*P.speed*1.5))*.07:0);
   const fx=-Math.sin(yaw),fz=-Math.cos(yaw),la=-(pitch-.45)*1.6,c=Math.cos(la);
-  cam.position.set(P.pos.x+fx*.3,ey,P.pos.z+fz*.3);cam.lookAt(cam.position.x+fx*c,ey+Math.sin(la),cam.position.z+fz*c);
+  if(P.ride==="car"&&RU&&RU.cock){const sr=Math.sin(P.ry),cr=Math.cos(P.ry),sx=.33,sz=RU.seatZ-.12;cam.position.set(P.pos.x+sx*cr+sz*sr,ey,P.pos.z-sx*sr+sz*cr)}else cam.position.set(P.pos.x+fx*.3,ey,P.pos.z+fz*.3);cam.lookAt(cam.position.x+fx*c,ey+Math.sin(la),cam.position.z+fz*c);
   if(P.speed<.3&&!P.ride)P.ry=lerpAng(P.ry,yaw+Math.PI,Math.min(1,dt*8));
   sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z);return}
  const tx=P.pos.x+Math.sin(yaw)*dist,tz=P.pos.z+Math.cos(yaw)*dist,ty=playerG.position.y+h;
@@ -1011,13 +1048,13 @@ function liveParked(pc){const s=Math.sin(pc.ry),c=Math.cos(pc.ry),key=pc.kind===
  pc.g=g;pc.door={piv,hole,a:0,want:0};pcGeom(pc);
  LIVE.push({get x(){return pc.x},get z(){return pc.z},r:3.2,label:"Haydash",get small(){return {sedan:"mashina",taxi:"taksi",van:"furgon",amb:"tez yordam"}[pc.kind]||"mashina"},ok:()=>!P.ride&&!pc.out,act:()=>borrowCar(pc)})}
 /* drive any parked car, then park it wherever you stop */
-function rideOf(pc){const g=new THREE.Group(),wheels=[],key=pc.kind==="sedan"||pc.kind==="taxi"?"sedan":"van",wz=CARP[key].wz;const body=carBake(pc.kind,pc.col,null,0,0,0,false).mesh();body.castShadow=true;g.add(body);
- [[-.76,wz],[.76,wz],[-.76,-wz],[.76,-wz]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});addCarFace(g,key,pc.kind);g.userData.wheels=wheels;g.userData.seat={y:.35,z:-.2};return g}
+function rideOf(pc){const g=new THREE.Group(),wheels=[],key=pc.kind==="sedan"||pc.kind==="taxi"?"sedan":"van",wz=CARP[key].wz;NOGLASS=true;const body=carBake(pc.kind,pc.col,null,0,0,0,false).mesh();NOGLASS=false;body.castShadow=true;g.add(body);
+ [[-.76,wz],[.76,wz],[-.76,-wz],[.76,-wz]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});addCarFace(g,key,pc.kind);g.userData.wheels=wheels;dressCar(g,pc.kind,pc.col,[body,g.userData.face.F]);return g}
 function borrowCar(pc){if(P.ride)setRide("");if(LV.car===pc&&pc.driver){const C=pc.driver;bubble("drv",C.g,pc.kind==="amb"?"Ehtiyot bo'l, bu tez yordam!":"Mayli, ehtiyot hayda!",2200)}
  pc.out=true;pc.m.visible=false;pc.g.visible=false;const i=COLL.indexOf(pc.coll);if(i>=0)COLL.splice(i,1);rebuildHash();
  P.pos.set(pc.x,0,pc.z);P.ry=pc.ry;P.dir.set(Math.sin(pc.ry),0,Math.cos(pc.ry));P.speed=0;
- P.ride="car";P.borrow=pc;if(rideG){playerG.remove(rideG);rideG=null}rideG=rideOf(pc);playerG.add(rideG);if(hero){const st=rideG.userData.seat;hero.g.position.set(0,st.y,st.z)}
- P.anim="";P.y=0;P.vy=0;P.ground=true;near=null;$("act").hidden=true;hudVeh();beep(300,.06,"square",.04);setTimeout(()=>beep(420,.08,"square",.04),90);toast("Haydash: yurish tugmalari bilan. Tushish uchun «Tushish» tugmasi.",2600);if(ONL.on)sendPres(true)}
+ P.ride="car";P.borrow=pc;if(rideG){playerG.remove(rideG);rideG=null}rideG=rideOf(pc);playerG.add(rideG);if(hero){const st=rideG.userData.seat;hero.g.position.set(st.x||0,st.y,st.z)}
+ P.anim="";P.y=0;P.vy=0;P.ground=true;near=null;$("act").hidden=true;hudVeh();beep(300,.06,"square",.04);setTimeout(()=>beep(420,.08,"square",.04),90);toast("Oldinga — gaz, orqaga — tormoz, chap/o'ng — rul. Tushish: «Tushish».",3200);if(ONL.on)sendPres(true)}
 function parkBorrow(){const pc=P.borrow;if(!pc)return;P.borrow=null;pc.x=P.pos.x;pc.z=P.pos.z;pc.ry=P.ry;pc.out=false;
  pc.m.position.set(pc.x,0,pc.z);pc.m.rotation.y=pc.ry;pc.m.visible=true;pc.g.position.set(pc.x,0,pc.z);pc.g.rotation.y=pc.ry;pc.g.visible=true;pc.door.a=pc.door.want=0;
  pc.coll=carColl(pc.kind,pc.x,pc.z,pc.ry);COLL.push(pc.coll);rebuildHash();pcGeom(pc);
