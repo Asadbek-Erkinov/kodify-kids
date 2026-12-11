@@ -48,6 +48,7 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 .knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.2)}
 .btns{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .btns .row{display:flex;gap:10px;align-items:flex-end}
+.rb.on{background:#16A34A;color:#fff}.rb.on svg path{fill:#fff}
 .rb{width:62px;height:62px;border-radius:50%;background:#fff;color:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 5px 0 rgba(0,0,0,.2);font-weight:800;font-size:11px;line-height:1.05;text-align:center;padding:4px}
 .rb svg{width:30px;height:24px;flex:none}
 .act{min-width:160px;min-height:66px;border-radius:20px;background:var(--org);color:#fff;font:800 23px/1.05 'Baloo 2',sans-serif;box-shadow:0 6px 0 #A93C05;padding:10px 18px;text-align:center;animation:pulse 1.2s infinite}
@@ -189,11 +190,12 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
   <div class="row">
     <button class="rb" id="bSay" aria-label="Gapirish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="#5A2DFF"/><circle cx="8" cy="10.5" r="1.5" fill="#fff"/><circle cx="12" cy="10.5" r="1.5" fill="#fff"/><circle cx="16" cy="10.5" r="1.5" fill="#fff"/></svg>Gapir</button>
     <button class="rb" id="bVeh" hidden></button>
+    <button class="rb" id="bEye" aria-label="Personaj ko'zi bilan ko'rish" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z" fill="#16A34A"/><circle cx="12" cy="12" r="4.2" fill="#fff"/><circle cx="12" cy="12" r="2.2" fill="#22106E"/></svg><span id="eyeT">Ko'zim</span></button>
     <button class="rb" id="bJump" aria-label="Sakrash"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 9h-5v9H9v-9H4z" fill="#FF6A1A"/></svg>Sakra</button>
   </div>
 </div>
 <div class="phr" id="phr" hidden></div>
-<div class="keys" id="keys">W A S D — yurish · Shift — yugurish · Probel — sakrash · E — kirish · F — transport · sichqonchani torting — atrofga va tepaga qarash · g'ildirak — yaqinlashtirish</div>
+<div class="keys" id="keys">W A S D — yurish · Shift — yugurish · Probel — sakrash · E — kirish · F — transport · V — personaj ko'zi · sichqonchani torting — atrofga va tepaga qarash · g'ildirak — yaqinlashtirish</div>
 <div class="toast" id="toast" hidden></div>
 <div class="pop" id="pop" hidden><div class="box" id="box" role="dialog" aria-modal="true"></div></div>
 <div class="pop" id="start"><div class="box">
@@ -750,12 +752,12 @@ function collide(p,r){for(const c of nearby(p.x,p.z)){if(c.x0!==undefined){const
  for(const c of CARS){const ox=p.x-c.x,oz=p.z-c.z;if(ox*ox+oz*oz>60)continue;const hx=Math.sin(c.ry),hz=Math.cos(c.ry),al=ox*hx+oz*hz,ac=-ox*hz+oz*hx,Lh=c.len/2+r,Wd=(c.kind==="bus"?1.15:.82)+r;
   if(Math.abs(al)<Lh&&Math.abs(ac)<Wd){const pl=Lh-Math.abs(al),pw=Wd-Math.abs(ac);if(pl<pw){const sg=Math.sign(al)||1;p.x+=hx*pl*sg;p.z+=hz*pl*sg}else{const sg=Math.sign(ac)||1;p.x+=-hz*pw*sg;p.z+=hx*pw*sg}}}
  p.x=Math.max(-110.6,Math.min(110.6,p.x));p.z=Math.max(-110.6,Math.min(110.6,p.z))}
-const K={};let yaw=0,pitch=.58,zoom=1,paused=true,started=false,camInit=false;
+const K={};let FP=false,yaw=0,pitch=.58,zoom=1,paused=true,started=false,camInit=false;
 const KEYMAP={KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",ShiftLeft:"shift",ShiftRight:"shift"};
 addEventListener("keydown",e=>{const tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="SELECT")return;
  if(e.code==="Escape"){if(!$("pop").hidden&&popKind!=="letter")closePop();$("phr").hidden=true;return}
  if(paused)return;const k=KEYMAP[e.code];if(k){K[k]=true;e.preventDefault()}
- if(e.code==="Space"){jump();e.preventDefault()}if(e.code==="KeyE"||e.code==="Enter"){if(near){doAction(near);e.preventDefault()}}if(e.code==="KeyF")toggleRide();if(e.code==="KeyT")$("phr").hidden=!$("phr").hidden});
+ if(e.code==="Space"){jump();e.preventDefault()}if(e.code==="KeyE"||e.code==="Enter"){if(near){doAction(near);e.preventDefault()}}if(e.code==="KeyF")toggleRide();if(e.code==="KeyV")setFP(!FP);if(e.code==="KeyT")$("phr").hidden=!$("phr").hidden});
 addEventListener("keyup",e=>{const k=KEYMAP[e.code];if(k)K[k]=false});
 addEventListener("blur",()=>{for(const k in K)K[k]=false});
 let drag=null;const cv=$("c");
@@ -775,6 +777,10 @@ joy.addEventListener("pointermove",e=>{if(e.pointerId===JOY.id)joyMove(e)});joy.
 function resetInput(){for(const k in K)K[k]=false;joyEnd();drag=null}
 function jump(){if(paused||P.ride||!P.ground)return;P.vy=6.4;P.ground=false;beep(520,.07)}
 $("bJump").onclick=jump;
+/* first-person view: see the city through the character's own eyes */
+function setFP(on){FP=!!on;pitch=FP?.45:.58;const b=$("bEye");b.setAttribute("aria-pressed",FP);$("eyeT").textContent=FP?"Orqadan":"Ko'zim";b.classList.toggle("on",FP);
+ cam.fov=FP?72:(innerWidth<innerHeight?66:55);cam.near=FP?.05:.1;cam.updateProjectionMatrix();if(started)toast(FP?"Endi personajning ko'zi bilan ko'ryapsan!":"Yana orqadan ko'rinish",1600)}
+$("bEye").onclick=()=>setFP(!FP);
 const nearTramp=()=>SV.yard.includes("tramp")&&Math.hypot(P.pos.x+44.8,P.pos.z-36)<1.25;
 function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)ix+=1;if(K.up)iy+=1;if(K.down)iy-=1;ix+=JOY.x;iy+=JOY.y}
  const mag=Math.min(1,Math.hypot(ix,iy)),veh=VEH[P.ride],run=K.shift||JOY.m>.93,maxS=veh?veh.speed:(run?9.2:5.6);
@@ -794,6 +800,12 @@ function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)i
 function updateCamera(dt){const car=P.ride==="car",port=innerWidth<innerHeight,D=Math.hypot((car?12.5:10)*(port?1.25:1),(car?7.8:6.6)*(port?1.1:1))*zoom,
   el=pitch,dist=D*Math.cos(el),h=Math.max(.7,D*Math.sin(el)),up=Math.max(0,.4-el)*22;
  if(!started)yaw+=dt*.12;
+ if(hero)hero.g.visible=!FP;if(rideG)rideG.visible=!(FP&&P.ride==="car");
+ if(FP&&started){const walk=P.speed>.5&&!P.ride&&P.ground,ey=playerG.position.y+(P.ride==="car"?1.15:P.ride?1.85:1.62)+(walk?Math.abs(Math.sin(tt*P.speed*1.5))*.07:0);
+  const fx=-Math.sin(yaw),fz=-Math.cos(yaw),la=-(pitch-.45)*1.6,c=Math.cos(la);
+  cam.position.set(P.pos.x+fx*.3,ey,P.pos.z+fz*.3);cam.lookAt(cam.position.x+fx*c,ey+Math.sin(la),cam.position.z+fz*c);
+  if(P.speed<.3&&!P.ride)P.ry=lerpAng(P.ry,yaw+Math.PI,Math.min(1,dt*8));
+  sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z);return}
  const tx=P.pos.x+Math.sin(yaw)*dist,tz=P.pos.z+Math.cos(yaw)*dist,ty=playerG.position.y+h;
  if(!camInit){cam.position.set(tx,ty,tz);camInit=true}else{const k=1-Math.exp(-dt*6);cam.position.x+=(tx-cam.position.x)*k;cam.position.y+=(ty-cam.position.y)*k;cam.position.z+=(tz-cam.position.z)*k}
  cam.lookAt(P.pos.x,playerG.position.y+1.3+up,P.pos.z);sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z)}
@@ -1348,7 +1360,7 @@ $("code").addEventListener("keydown",e=>{if(e.key==="Enter")$("bJoin").click()})
 function begin(){if(started)return;$("start").hidden=true;started=true;paused=false;camInit=false;yaw=0;beep(523,.1);
  if(!SV.welcomed){SV.welcomed=1;save();setTimeout(()=>toast("Vazifalar chap tomonda. Eshik oldiga borsang, «Kirish» tugmasi chiqadi!",5000),700)}}
 const AGES=[...document.querySelectorAll(".agesel")];AGES.forEach(sel=>{sel.innerHTML=KQ.ages.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");sel.value=KQ.age();sel.onchange=e=>{KQ.setAge(e.target.value);AGES.forEach(x=>x.value=KQ.age())}});
-function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?66:55;cam.updateProjectionMatrix()}
+function size(){const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=FP?72:w<h?66:55;cam.updateProjectionMatrix()}
 addEventListener("resize",size);size();
 const clock=new THREE.Clock();let tt=0,FPS=60,fpsT=0,fpsN=0;
 function frame(){const dt=Math.min(.05,clock.getDelta());tt+=dt;SWAY.value=tt;fpsT+=dt;fpsN++;if(fpsT>1){FPS=fpsN/fpsT;fpsT=fpsN=0}
@@ -1366,7 +1378,7 @@ function boot(){buildWorld();MMS=drawMapStatic();setLights(0);hudCoins();hudTask
 Promise.race([document.fonts&&document.fonts.load?document.fonts.load("800 40px 'Baloo 2'").catch(()=>{}):null,new Promise(r=>setTimeout(r,1800))]).then(boot);
 if(TEST)window.__city={P,ev:c=>eval(c),scene:()=>scene,cam:()=>cam.position.toArray().map(v=>+v.toFixed(2)),camIn:()=>{const out=[],bb=new THREE.Box3();scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry){bb.setFromObject(o);if(bb.containsPoint(cam.position)&&bb.max.x-bb.min.x<60)out.push({n:o.name,col:o.material&&o.material.color&&o.material.color.getHexString(),op:o.material.opacity,tr:o.material.transparent,min:bb.min.toArray().map(v=>+v.toFixed(1)),max:bb.max.toArray().map(v=>+v.toFixed(1))})}});return out},SV:()=>SV,tp:(x,z)=>{P.pos.set(x,0,z);P.speed=0},doors:()=>DOORS.map(d=>({id:d.id,num:d.num,x:d.x,z:d.z})),act:()=>{const n=near&&near.id;if(near)doAction(near);return n},
  cur:()=>CUR?CUR.a:-1,letter:()=>LETTER&&{num:LETTER.num,expr:LETTER.expr},kind:()=>popKind,begin,remotes:()=>[...REM.values()].map(r=>({name:r.name,x:r.cur.x,z:r.cur.z,anim:r.anim,v:r.vk,loaded:!!r.C})),
- onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},setPitch:(v,z)=>{pitch=v;if(z)zoom=z},npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,ball:()=>({x:BALL.x,z:BALL.z}),
+ onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},setPitch:(v,z)=>{pitch=v;if(z)zoom=z},setFP,npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,ball:()=>({x:BALL.x,z:BALL.z}),
  coins:v=>{SV.coins=v;save();hudCoins()},live:()=>({houses:HOUSES.length,parked:PARKED.length,live:LIVE.length,fruit:FRUITT.length,wise:WISE.map(w=>[+w.x.toFixed(1),+w.z.toFixed(1)]),pool:LV.pool.length,busy:LV.busy.size,house:LV.house&&LV.house.o.num,host:!!(LV.house&&LV.house.host),stops:STOPS.map(s=>[s.x,s.z,s.bx,s.bz,!!s.waiter,!!s.rider]),near:near&&(near.label||near.id)}),LV,LIVE,HOUSES,PARKED,WISE,FRUITT,PIGEONS,PETS};
 window.KCITY={PL,PHR,openPop,closePop,addCoins,progress,toast,ding,buzz,face,esc,confetti,bubble,NPCS,P,st:()=>({paused,started,popKind,near:!!near}),age:()=>KQ.age()};
 }
