@@ -539,7 +539,8 @@ function carBake(kind,col,B,ox,oz,ry,wheels){B=B||new Bake();ox=ox||0;oz=oz||0;r
  return B}
 const CARLEN={sedan:3,taxi:3,van:2.6,amb:2.6,bus:8.9};
 function carMesh(kind,col){const m=carBake(kind,col).mesh();m.castShadow=true;return m}
-function staticCar(kind,col,x,z,ry){carBake(kind,col,WC,x,z,ry);PARKED.push({kind,col,x,z,ry});const l=CARLEN[kind]/2+.1,w=.85;if(Math.abs(Math.sin(ry))>.7)addBox(x-l,x+l,z-w,z+w);else addBox(x-w,x+w,z-l,z+l)}
+function carColl(kind,x,z,ry){const l=CARLEN[kind]/2+.1,w=.85;return Math.abs(Math.sin(ry))>.7?{x0:x-l,x1:x+l,z0:z-w,z1:z+w}:{x0:x-w,x1:x+w,z0:z-l,z1:z+l}}
+function staticCar(kind,col,x,z,ry){const m=carMesh(kind,col);m.position.set(x,0,z);m.rotation.y=ry;m.receiveShadow=true;scene.add(m);const coll=carColl(kind,x,z,ry);COLL.push(coll);PARKED.push({kind,col,x,z,ry,m,coll})}
 const WHEEL=(()=>{const B=new Bake();B.add(GC(14),0,0,0,.34,.26,.34,0x23262B,0,0,Math.PI/2);B.add(GC(10),0,0,0,.2,.28,.2,0xB0BEC5,0,0,Math.PI/2);return B.geo()})();
 function makeVehicle(kind,col){const g=new THREE.Group(),wheels=[];col=col!=null?col:0xE53935;
  if(kind==="car"){const body=carBake("sedan",col,null,0,0,0,false).mesh();body.castShadow=true;g.add(body);[[-.76,.95],[.76,.95],[-.76,-.95],[.76,-.95]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});g.userData.seat={y:.35,z:-.2}}
@@ -742,7 +743,7 @@ function buildWorld(){
 /* =================== player =================== */
 const P={pos:new THREE.Vector3(4.2,0,8),ry:Math.PI,speed:0,dir:new THREE.Vector3(0,0,-1),y:0,vy:0,ground:true,ride:"",anim:"",emoteT:0};
 const playerG=new THREE.Group();scene.add(playerG);let hero=null,rideG=null;
-function setRide(k){P.ride=k&&VEH[k]&&SV.own.includes(k)?k:"";if(rideG){playerG.remove(rideG);rideG=null}if(P.ride){rideG=makeVehicle(P.ride,CARCOL[SV.carCol]);playerG.add(rideG)}
+function setRide(k){if(P.borrow)parkBorrow();P.ride=k&&VEH[k]&&SV.own.includes(k)?k:"";if(rideG){playerG.remove(rideG);rideG=null}if(P.ride){rideG=makeVehicle(P.ride,CARCOL[SV.carCol]);playerG.add(rideG)}
  if(hero){const s=rideG?rideG.userData.seat:null;hero.g.position.set(0,s?s.y:0,s?s.z:0)}P.anim="";P.y=0;P.vy=0;P.ground=true;hudVeh();if(ONL.on)sendPres(true)}
 function groundY(x,z){for(const s of SIDE)if(x>=s.x0&&x<=s.x1&&z>=s.z0&&z<=s.z1)return s.h;return 0}
 function collide(p,r){for(const c of nearby(p.x,p.z)){if(c.x0!==undefined){const cx=Math.max(c.x0,Math.min(p.x,c.x1)),cz=Math.max(c.z0,Math.min(p.z,c.z1)),dx=p.x-cx,dz=p.z-cz,d2=dx*dx+dz*dz;
@@ -1000,16 +1001,30 @@ function closeHouse(h){const C=h.host;h.host=null;if(!C){h.door.want=0;return}bu
 function roomHtml(h){const wall=h?h.o.col:"#FFE0B2";return `<div class="room" style="--wall:${wall}" aria-hidden="true"><div class="rwin"><i></i><i></i></div><div class="rpic"></div><div class="rlamp"></div><div class="rtv"><i></i></div><div class="rsofa"><i></i></div><div class="rtable"><b></b><b></b><b></b><u></u></div><div class="rcat"></div></div>`}
 
 /* ---------- PARKED CARS: driver gets out and says hi ---------- */
+function pcGeom(pc){const s=Math.sin(pc.ry),c=Math.cos(pc.ry),key=pc.kind==="sedan"||pc.kind==="taxi"?"sedan":"van",hz=key==="sedan"?.72:.55,dl=key==="sedan"?1.05:.95;pc.side=[pc.x+1.6*c+(hz-dl*.7)*s,pc.z-1.6*s+(hz-dl*.7)*c];pc.seat=[pc.x+.35*c+(hz-dl*.6)*s,pc.z-.35*s+(hz-dl*.6)*c]}
 function liveParked(pc){const s=Math.sin(pc.ry),c=Math.cos(pc.ry),key=pc.kind==="sedan"||pc.kind==="taxi"?"sedan":"van";
  const g=new THREE.Group();g.position.set(pc.x,0,pc.z);g.rotation.y=pc.ry;scene.add(g);
  const piv=new THREE.Group(),hz=key==="sedan"?.72:.55;piv.position.set(.77,0,hz);g.add(piv);
  const B=new Bake(),dl=key==="sedan"?1.05:.95;B.box(.06,key==="sedan"?.5:.6,dl,.01,key==="sedan"?.62:.66,-dl/2,pc.col);B.box(.05,key==="sedan"?.3:.6,dl*.8,.01,key==="sedan"?1.02:1.32,-dl*.55,0x2E4057);B.box(.04,.04,.14,.05,.72,-dl*.8,0xB0BEC5);
  piv.add(B.mesh());const hole=new THREE.Mesh(GB(),BM(0x1F2228));hole.scale.set(.02,key==="sedan"?.8:1.1,dl*.95);hole.position.set(.765,key==="sedan"?.8:.95,hz-dl/2);hole.visible=false;g.add(hole);
  addCarFace(g,key,pc.kind);
- pc.g=g;pc.door={piv,hole,a:0,want:0};pc.side=[pc.x+(1.6)*c+(hz-dl*.7)*s,pc.z-(1.6)*s+(hz-dl*.7)*c];pc.seat=[pc.x+.35*c+(hz-dl*.6)*s,pc.z-.35*s+(hz-dl*.6)*c]}
-function updateParked(dt,t){let best=null,bd=5;for(const pc of PARKED){const d=pdist(pc.x,pc.z);if(d<bd&&started&&!P.ride){bd=d;best=pc}}
+ pc.g=g;pc.door={piv,hole,a:0,want:0};pcGeom(pc);
+ LIVE.push({get x(){return pc.x},get z(){return pc.z},r:3.2,label:"Haydash",get small(){return {sedan:"mashina",taxi:"taksi",van:"furgon",amb:"tez yordam"}[pc.kind]||"mashina"},ok:()=>!P.ride&&!pc.out,act:()=>borrowCar(pc)})}
+/* drive any parked car, then park it wherever you stop */
+function rideOf(pc){const g=new THREE.Group(),wheels=[],key=pc.kind==="sedan"||pc.kind==="taxi"?"sedan":"van",wz=CARP[key].wz;const body=carBake(pc.kind,pc.col,null,0,0,0,false).mesh();body.castShadow=true;g.add(body);
+ [[-.76,wz],[.76,wz],[-.76,-wz],[.76,-wz]].forEach(([x,z])=>{const w=new THREE.Mesh(WHEEL,VCM);w.position.set(x,.34,z);g.add(w);wheels.push(w)});addCarFace(g,key,pc.kind);g.userData.wheels=wheels;g.userData.seat={y:.35,z:-.2};return g}
+function borrowCar(pc){if(P.ride)setRide("");if(LV.car===pc&&pc.driver){const C=pc.driver;bubble("drv",C.g,pc.kind==="amb"?"Ehtiyot bo'l, bu tez yordam!":"Mayli, ehtiyot hayda!",2200)}
+ pc.out=true;pc.m.visible=false;pc.g.visible=false;const i=COLL.indexOf(pc.coll);if(i>=0)COLL.splice(i,1);rebuildHash();
+ P.pos.set(pc.x,0,pc.z);P.ry=pc.ry;P.dir.set(Math.sin(pc.ry),0,Math.cos(pc.ry));P.speed=0;
+ P.ride="car";P.borrow=pc;if(rideG){playerG.remove(rideG);rideG=null}rideG=rideOf(pc);playerG.add(rideG);if(hero){const st=rideG.userData.seat;hero.g.position.set(0,st.y,st.z)}
+ P.anim="";P.y=0;P.vy=0;P.ground=true;near=null;$("act").hidden=true;hudVeh();beep(300,.06,"square",.04);setTimeout(()=>beep(420,.08,"square",.04),90);toast("Haydash: yurish tugmalari bilan. Tushish uchun «Tushish» tugmasi.",2600);if(ONL.on)sendPres(true)}
+function parkBorrow(){const pc=P.borrow;if(!pc)return;P.borrow=null;pc.x=P.pos.x;pc.z=P.pos.z;pc.ry=P.ry;pc.out=false;
+ pc.m.position.set(pc.x,0,pc.z);pc.m.rotation.y=pc.ry;pc.m.visible=true;pc.g.position.set(pc.x,0,pc.z);pc.g.rotation.y=pc.ry;pc.g.visible=true;pc.door.a=pc.door.want=0;
+ pc.coll=carColl(pc.kind,pc.x,pc.z,pc.ry);COLL.push(pc.coll);rebuildHash();pcGeom(pc);
+ P.pos.set(pc.side[0],0,pc.side[1]);P.speed=0;beep(240,.06,"square",.04)}
+function updateParked(dt,t){let best=null,bd=5;for(const pc of PARKED){if(pc.out)continue;const d=pdist(pc.x,pc.z);if(d<bd&&started&&!P.ride){bd=d;best=pc}}
  if(LV.car!==best){if(LV.car)carBack(LV.car);LV.car=best;if(best)carOut(best)}
- for(const pc of PARKED){const D0=pc.door,d=pdist(pc.x,pc.z);if(d>40&&D0.a===0)continue;D0.a+=(D0.want-D0.a)*Math.min(1,dt*5);D0.piv.rotation.y=D0.a*1.15;D0.hole.visible=D0.a>.03;if(pc.g.userData.face)updateCarFace(pc.g,t,d,true,dt)}
+ for(const pc of PARKED){if(pc.out)continue;const D0=pc.door,d=pdist(pc.x,pc.z);if(d>40&&D0.a===0)continue;D0.a+=(D0.want-D0.a)*Math.min(1,dt*5);D0.piv.rotation.y=D0.a*1.15;D0.hole.visible=D0.a>.03;if(pc.g.userData.face)updateCarFace(pc.g,t,d,true,dt)}
  if(LV.car&&LV.car.driver){const C=LV.car.driver;if(!C.walk)faceTo(C.g,P.pos.x,P.pos.z,dt)}}
 function carOut(pc){pc.door.want=1;beep(300,.05,"square",.03);clearTimeout(pc.tm);pc.tm=setTimeout(()=>{if(LV.car!==pc)return;const C=takeChar();if(!C)return;pc.driver=C;C.g.position.set(pc.seat[0],0,pc.seat[1]);C.g.rotation.y=pc.ry+Math.PI/2;
   walkTo(C,pc.side[0],pc.side[1],1.4,()=>{play(C,"emote-yes",true);C.onFinish=()=>play(C,"idle");const say=pc.kind==="amb"?"Sog'-salomatmisiz?":pc.kind==="taxi"?"Taksi kerakmi? Bip-bip!":pick(["Salom! Mashinam yoqdimi?","Salom! Yo'lda ehtiyot bo'l!","Bip-bip! Salom!"]);bubble("drv",C.g,say,3000)})},300)}
@@ -1278,8 +1293,8 @@ PL.onl={click(act){if(act==="leave"){closePop();leaveCity()}}};
 
 /* ---------- HUD ---------- */
 function curVeh(){return SV.pick&&SV.own.includes(SV.pick)?SV.pick:SV.own[SV.own.length-1]}
-function hudVeh(){const b=$("bVeh"),k=curVeh();if(!k){b.hidden=true;return}b.hidden=false;b.innerHTML=P.ride?WALK+"Tushish":vehSvg(k)+VEH[k].n}
-function toggleRide(){if(paused)return;const k=curVeh();if(!k)return;setRide(P.ride?"":k)}
+function hudVeh(){const b=$("bVeh"),k=curVeh();if(P.borrow){b.hidden=false;b.innerHTML=WALK+"Tushish";return}if(!k){b.hidden=true;return}b.hidden=false;b.innerHTML=P.ride?WALK+"Tushish":vehSvg(k)+VEH[k].n}
+function toggleRide(){if(paused)return;if(P.borrow){setRide("");return}const k=curVeh();if(!k)return;setRide(P.ride?"":k)}
 $("bVeh").onclick=toggleRide;
 $("tasksT").onclick=()=>$("tasks").classList.toggle("closed");if(innerWidth<640)$("tasks").classList.add("closed");
 $("mm").onclick=()=>$("mm").classList.toggle("big");
