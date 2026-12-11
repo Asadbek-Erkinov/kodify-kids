@@ -14,6 +14,7 @@ function sanitize(q) {
     id: /^[a-z0-9]{6,20}$/.test(q.id || "") ? q.id : Math.random().toString(36).slice(2, 12),
     title: clean(q.title, 90) || "Nomsiz test",
     subj: clean(q.subj, 30), age: clean(q.age, 10),
+    theme: ["sinf", "kosmos", "tabiat", "okean", "quyosh"].includes(q.theme) ? q.theme : "sinf",
     updated: Date.now(),
     questions: [],
   };
@@ -44,7 +45,7 @@ export default {
           return raw ? json({ quiz: JSON.parse(raw) }) : json({ error: "Topilmadi" }, 404);
         }
         const all = (await cmd("HVALS", key)) || [];
-        const list = all.map((r) => { try { const q = JSON.parse(r); return { id: q.id, title: q.title, subj: q.subj, age: q.age, n: q.questions.length, updated: q.updated, cover: (q.questions.find((x) => x.img) || {}).img ? 1 : 0 }; } catch (e) { return null; } })
+        const list = all.map((r) => { try { const q = JSON.parse(r); return { id: q.id, title: q.title, subj: q.subj, age: q.age, theme: q.theme, n: q.questions.length, updated: q.updated, cover: (q.questions.find((x) => x.img) || {}).img ? 1 : 0 }; } catch (e) { return null; } })
           .filter(Boolean).sort((a, b) => b.updated - a.updated);
         return json({ configured: true, list });
       }
