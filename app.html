@@ -86,6 +86,8 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 .week span i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px}
 .week span.on i{background:var(--org);color:#fff}
 .week span.today i{outline:3px solid var(--yel)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.lgTiers div i .ic{width:30px;height:30px}
 </style>
 </head>
 <body>
@@ -96,7 +98,7 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
     <span class="chip" id="daysChip" hidden></span>
   </div>
   <div class="stats">
-    <div class="st"><b id="streak">🔥 0</b><span id="streakTxt">kunlik seriya</span></div>
+    <div class="st"><b id="streak"><svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hidden="true"><use href="/icons/ui.svg#d-fire"/></svg> 0</b><span id="streakTxt">kunlik seriya</span></div>
     <div class="st"><b id="played">0</b><span id="playedTxt">o'yin ochding</span></div>
   </div>
 </div></header>
@@ -172,17 +174,19 @@ function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggl
 document.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>show(x.dataset.v));
 if(["games","league","me"].includes(location.hash.slice(1)))show(location.hash.slice(1));
 /* streak + weekly league (server) */
-const TI=["🥉","🥈","🥇","💎"],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
+const MI=(c,n)=>`<svg class="ic" style="color:${c};--ic2:#fff;--ic2o:.5" aria-hidden="true"><use href="/icons/ui.svg#d-${n}"/></svg>`;
+const FIRE='<svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hidden="true"><use href="/icons/ui.svg#d-fire"/></svg>';
+const TI=[MI("#CD7F32","medal"),MI("#9CA3AF","medal"),MI("#E8A400","medal"),MI("#38B6FF","diamond")],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
 function league(j){
-  $("streak").textContent="🔥 "+j.streak;$("streakTxt").textContent=j.playedToday?"kunlik seriya":"bugun o'ynab saqla!";
+  $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=j.playedToday?"kunlik seriya":"bugun o'ynab saqla!";
   $("played").textContent=j.weekXp;$("playedTxt").textContent="XP bu hafta";
-  $("skTitle").textContent=j.streak?(j.playedToday?`🔥 ${j.streak} kunlik seriya! Ertaga ham qayt.`:`🔥 ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
+  $("skTitle").innerHTML=j.streak?(j.playedToday?`${FIRE} ${j.streak} kunlik seriya! Ertaga ham qayt.`:`${FIRE} ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
   const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]);
-  $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?"🔥":""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
+  $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?'<svg class="ic" style="color:#fff" aria-hidden="true"><use href="/icons/ui.svg#fire"/></svg>':""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
   $("tiers").innerHTML=j.tiers.map((n,i)=>`<div class="${i===j.tier?"on":""}"><i>${TI[i]}</i>${esc(n)}</div>`).join("");
   const left=Math.max(0,Math.round((Date.parse(j.weekEnds+"T00:00:00Z")-t0)/864e5)+1);
-  $("lgInfo").innerHTML=`<b>${TI[j.tier]} ${esc(j.tierName)} ligasi</b>${j.rank?`Sen ${j.rank}-o'rindasan · ${j.weekXp} XP`:"Bu hafta hali XP yo'q — birinchi to'g'ri javob seni ro'yxatga qo'shadi"} · tugashiga ${left} kun${j.moved==="up"?"<br>🎉 O'tgan hafta zo'r o'ynading — yangi ligaga ko'tarilding!":j.moved==="down"?"<br>Bu hafta ko'proq o'ynab, ligangni qaytar!":""}`;
-  const rows=j.top.map((r,i)=>{const n=i+1,up=n<=j.up&&j.tier<3,dn=j.down&&n>j.size-j.down;return (n===j.up+1&&j.tier<3&&j.top.length>j.up?`<div class="lgSep">▲ Yuqoridagilar keyingi ligaga o'tadi</div>`:"")+`<div class="lgRow${r.me?" me":""}${up?" up":dn?" dn":""}"><span class="n">${n<=3?["🥇","🥈","🥉"][n-1]:n}</span><span class="nm">${esc(r.name)}${r.me?" (sen)":""}</span><span class="xp">${r.xp} XP</span></div>`}).join("");
+  $("lgInfo").innerHTML=`<b>${TI[j.tier]} ${esc(j.tierName)} ligasi</b>${j.rank?`Sen ${j.rank}-o'rindasan · ${j.weekXp} XP`:"Bu hafta hali XP yo'q — birinchi to'g'ri javob seni ro'yxatga qo'shadi"} · tugashiga ${left} kun${j.moved==="up"?"<br><svg class="ic" style="color:#FFC531" aria-hidden="true"><use href="/icons/ui.svg#confetti"/></svg> O'tgan hafta zo'r o'ynading — yangi ligaga ko'tarilding!":j.moved==="down"?"<br>Bu hafta ko'proq o'ynab, ligangni qaytar!":""}`;
+  const rows=j.top.map((r,i)=>{const n=i+1,up=n<=j.up&&j.tier<3,dn=j.down&&n>j.size-j.down;return (n===j.up+1&&j.tier<3&&j.top.length>j.up?`<div class="lgSep">▲ Yuqoridagilar keyingi ligaga o'tadi</div>`:"")+`<div class="lgRow${r.me?" me":""}${up?" up":dn?" dn":""}"><span class="n">${n<=3?[TI[2],TI[1],TI[0]][n-1]:n}</span><span class="nm">${esc(r.name)}${r.me?" (sen)":""}</span><span class="xp">${r.xp} XP</span></div>`}).join("");
   const meIn=j.top.some(r=>r.me);
   $("lgList").innerHTML=(rows||`<div class="lgRow"><span class="nm">Bu hafta hali hech kim o'ynamadi. Birinchi bo'l!</span></div>`)+(!meIn&&j.rank?`<div class="lgRow me"><span class="n">${j.rank}</span><span class="nm">Sen</span><span class="xp">${j.weekXp} XP</span></div>`:"");
 }
