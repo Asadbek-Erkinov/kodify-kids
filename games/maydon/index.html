@@ -75,6 +75,9 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0}
 .tb svg{width:40px;height:40px}.tb.on{background:rgba(255,197,49,.45)}.tb.fire{width:104px;height:104px;border-radius:50%;background:rgba(255,61,127,.55);border:3px solid rgba(255,255,255,.6);margin-top:-20px}.tb.fire svg{width:52px;height:52px}
 .tb.fire.empty{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}.tb.fire.hit{transform:scale(.88);background:rgba(255,197,49,.8)}.tb.fire.ready{animation:rdy 1.2s ease-in-out infinite}@keyframes rdy{50%{box-shadow:0 0 0 10px rgba(255,61,127,.25)}}
 @media(pointer:fine){.ctl{display:none}}
+/* phone held upright: keep the question, slots and buttons apart */
+@media (max-aspect-ratio:4/5){.qbar{top:calc(150px + env(safe-area-inset-top,0px));width:94vw}.qbar .q{font-size:22px}.slots{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+ .spd{bottom:calc(214px + env(safe-area-inset-bottom,0px));font-size:38px}.tb{width:70px;height:70px;border-radius:20px}.tb.fire{width:92px;height:92px;margin-top:-22px}.ctl{gap:8px}.pos{font-size:44px}.mm{width:112px;height:112px}}
 .mute{position:fixed;z-index:12;right:max(150px,calc(env(safe-area-inset-right,0px) + 150px));top:calc(10px + env(safe-area-inset-top,0px));width:42px;height:42px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
 .res table{width:100%;border-collapse:collapse;font-weight:800}.res td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12)}.res tr.me td{color:var(--yel)}
 .res td:first-child{font:800 26px/1 'Baloo 2',sans-serif;width:52px}
