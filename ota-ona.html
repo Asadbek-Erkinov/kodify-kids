@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Ota-ona kabineti · Kodify Kids</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5A2DFF">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--grn:#16A34A;--red:#DC2626;--soft:#F2EEFF;--bg:#F6F4FF;--line:#E6E0FA}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0;color:var(--deep)}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;display:inline-block;flex:none}
+.in{max-width:920px;margin:0 auto;padding:0 18px}
+.hd{background:linear-gradient(150deg,#6B3DFF,#4A1FE0);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 26px;border-radius:0 0 30px 30px}
+.top{display:flex;align-items:center;gap:12px}
+.back{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;color:#fff;text-decoration:none;flex:none}
+.hd h1{color:#fff;font-size:30px}.hd p{margin:4px 0 0;color:#E8E0FF;font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+@media(max-width:620px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:rgba(255,255,255,.14);border-radius:18px;padding:12px 14px}
+.kpi b{display:block;font:800 30px 'Baloo 2',sans-serif;line-height:1;color:var(--yel)}.kpi span{font-weight:700;font-size:13px;color:#E8E0FF}
+main{display:flex;flex-direction:column;gap:18px;padding-top:18px}
+.card{background:#fff;border-radius:24px;padding:18px;box-shadow:0 2px 0 var(--line)}
+.card h2{font-size:24px;margin-bottom:4px;display:flex;align-items:center;gap:8px}.sub{margin:0 0 14px;color:var(--mut);font-weight:700;font-size:14px}
+.sum{background:var(--soft);border-radius:18px;padding:14px 16px;font-weight:700;line-height:1.55}
+.sum b{color:var(--deep)}
+.cmp{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(max-width:620px){.cmp{grid-template-columns:1fr}}
+.cmp div{border:2px solid var(--line);border-radius:16px;padding:12px}
+.cmp small{display:block;color:var(--mut);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+.cmp b{font:800 26px 'Baloo 2',sans-serif;color:var(--deep)}.cmp em{font-style:normal;font-weight:800;font-size:13px;margin-left:6px}
+.up{color:var(--grn)}.down{color:var(--red)}.flat{color:var(--mut)}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;font-weight:700;font-size:13px;color:var(--mut);margin-top:6px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+.subj{display:grid;gap:12px}
+.sj{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px}
+@media(max-width:560px){.sj{grid-template-columns:1fr auto;gap:6px 10px}.sj .bar{grid-column:1/-1;grid-row:2}.sj .val{display:flex;gap:8px;align-items:baseline}.sj .val small{display:inline}}
+.sj .nm{font-weight:800;color:var(--deep);display:flex;align-items:center;gap:8px}.sj .nm i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-style:normal;flex:none}
+.bar{height:14px;border-radius:999px;background:var(--soft);overflow:hidden}.bar span{display:block;height:100%;border-radius:999px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.sj .val{text-align:right;font-weight:800;color:var(--deep);font-size:14px}.sj .val small{display:block;color:var(--mut);font-size:12px}
+.games{display:grid;gap:8px}.gm{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:16px;padding:8px 12px}
+.gm img{width:54px;height:40px;object-fit:cover;border-radius:10px;flex:none}.gm b{flex:1;color:var(--deep)}.gm span{font-weight:800;color:var(--mut);font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--deep);font:800 15px 'Nunito',sans-serif;cursor:pointer}
+.chips button.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.pin{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+.pin input{width:150px;letter-spacing:10px;text-align:center;font:800 26px 'Baloo 2',sans-serif;border:2px solid var(--line);border-radius:14px;padding:8px 10px;outline:none;color:var(--deep)}
+.pin input:focus{border-color:var(--brand)}.pin input::placeholder{letter-spacing:2px;font-size:18px;color:#B5ADD6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;border:0;font:800 17px 'Nunito',sans-serif;cursor:pointer;text-decoration:none}
+.btn.org{background:var(--org);color:#fff;box-shadow:0 4px 0 #A93C05}.btn.soft{background:var(--soft);color:var(--brand)}
+.msg{font-weight:800;min-height:22px;margin-top:10px}.msg.ok{color:var(--grn)}.msg.no{color:var(--red)}
+.now{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:800;color:var(--deep);margin-bottom:14px}
+.ring{width:52px;height:52px;flex:none}
+.empty{text-align:center;padding:26px 10px;color:var(--mut);font-weight:700}
+.link{color:var(--brand);font-weight:800;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
+.skel{color:var(--mut);font-weight:700}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+ <div class="top"><a class="back" href="/app.html" aria-label="Orqaga"><svg class="ic"><use href="/icons/ui.svg#arrow-left"/></svg></a>
+  <div><h1>Ota-ona kabineti</h1><p id="who">Yuklanmoqda…</p></div></div>
+ <div class="kpis">
+  <div class="kpi"><b id="kAns">—</b><span>bugun to'g'ri javob</span></div>
+  <div class="kpi"><b id="kTime">—</b><span>bugun o'ynadi</span></div>
+  <div class="kpi"><b id="kStreak">—</b><span>kunlik seriya</span></div>
+  <div class="kpi"><b id="kLeague">—</b><span>haftalik liga</span></div>
+ </div>
+</div></header>
+
+<main class="in">
+ <section class="card" aria-labelledby="h-week">
+  <h2 id="h-week"><svg class="ic" style="color:#5A2DFF"><use href="/icons/ui.svg#d-chart-bar"/></svg>Haftalik hisobot</h2>
+  <p class="sub" id="weekRange">Oxirgi 7 kun, oldingi hafta bilan solishtirib</p>
+  <div class="sum" id="summary"><span class="skel">Hisobot tayyorlanmoqda…</span></div>
+  <div class="cmp" id="cmp"></div>
+ </section>
+
+ <section class="card" aria-labelledby="h-days">
+  <h2 id="h-days"><svg class="ic" style="color:#FF6A1A"><use href="/icons/ui.svg#d-calendar-check"/></svg>Har kungi natija</h2>
+  <p class="sub">Oxirgi 14 kun: to'g'ri javoblar va o'yin vaqti</p>
+  <svg class="chart" id="chart" viewBox="0 0 700 230" role="img" aria-label="14 kunlik natija diagrammasi"></svg>
+  <div class="legend"><span><i style="background:#5A2DFF"></i>To'g'ri javoblar</span><span><i style="background:#FFC531"></i>O'yin vaqti (daqiqa)</span></div>
+ </section>
+
+ <section class="card" aria-labelledby="h-subj">
+  <h2 id="h-subj"><svg class="ic" style="color:#16A34A"><use href="/icons/ui.svg#d-trend-up"/></svg>Fanlar bo'yicha o'sish</h2>
+  <p class="sub">Shu hafta: to'g'ri javoblar va aniqlik (to'g'ri javob ÷ ko'rilgan savollar)</p>
+  <div class="subj" id="subj"></div>
+ </section>
+
+ <section class="card" aria-labelledby="h-games">
+  <h2 id="h-games"><svg class="ic" style="color:#E85D8F"><use href="/icons/ui.svg#d-game-controller"/></svg>Eng ko'p o'ynagan o'yinlari</h2>
+  <p class="sub">Shu haftadagi to'g'ri javoblar soni bo'yicha</p>
+  <div class="games" id="games"></div>
+ </section>
+
+ <section class="card" aria-labelledby="h-limit">
+  <h2 id="h-limit"><svg class="ic" style="color:#5A2DFF"><use href="/icons/ui.svg#d-hourglass-medium"/></svg>O'yin vaqti chegarasi</h2>
+  <p class="sub">Kuniga qancha o'ynashi mumkin. Vaqt tugaganda o'yin to'xtaydi va «Bugungi o'yin vaqti tugadi» yozuvi chiqadi.</p>
+  <div class="now" id="nowBox"><svg class="ring" id="ring" viewBox="0 0 52 52"></svg><span id="nowTxt">—</span></div>
+  <div class="chips" id="limits"></div>
+  <div class="pin"><input id="pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-label="PIN-kod"><button class="btn org" id="save">Saqlash</button></div>
+  <p class="sub" id="pinHint" style="margin:8px 0 0">Bolangiz chegarani o'zgartira olmasligi uchun 4 xonali PIN-kod o'ylab toping. Uni bolaga aytmang.</p>
+  <div class="msg" id="lMsg" role="status"></div>
+  <p style="margin:6px 0 0"><button class="link" id="chgPin" hidden>PIN-kodni o'zgartirish</button></p>
+  <div id="pinBox" hidden style="margin-top:10px">
+   <div class="pin"><input id="oldPin" inputmode="numeric" maxlength="4" placeholder="eski" aria-label="Eski PIN"><input id="newPin" inputmode="numeric" maxlength="4" placeholder="yangi" aria-label="Yangi PIN"><button class="btn soft" id="savePin">O'zgartirish</button></div>
+  </div>
+ </section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const SUBJ=[["math","Matematika","#5A2DFF","math-operations"],["eng","Ingliz tili","#FF6A1A","translate"],["rus","Rus tili","#16A34A","book-open"],["logic","Mantiq","#E85D8F","puzzle-piece"]];
+const GAMES={eshiklar:["Bilim eshiklari","eshiklar.jpg"],oyin:["Kodify oroli","oyin.png"],shahar:["Bilim shahri","shahar.jpg"],duel:["Sehrli duel","duel.jpg"],bog:["Bilim bog'i","bog.jpg"],obby:["Lava obby","obby.jpg"],qala:["Qal'a himoyasi","qala.jpg"],poyga:["Sinf poygasi","poyga.png"],minora:["Minora jangi","minora.png"],sinf:["Sinf jangi","sinf.jpg"],maydon:["Poyga maydoni","maydon.jpg"]};
+const mins=s=>Math.round((s||0)/60),fmtMin=s=>{const m=mins(s);return m<60?`${m} daq`:`${Math.floor(m/60)} soat ${m%60?m%60+" daq":""}`.trim()};
+const ans=d=>Math.round((d.xp||0)/10);
+const sumObj=(days,f)=>days.reduce((o,d)=>{for(const k in d[f])o[k]=(o[k]||0)+d[f][k];return o},{});
+const pct=(a,b)=>b?Math.round((a-b)/b*100):(a?100:0);
+const trend=(a,b)=>{if(!b)return a?`<em class="up">yangi</em>`:`<em class="flat">—</em>`;const p=pct(a,b);return p>4?`<em class="up">▲ ${p}%</em>`:p<-4?`<em class="down">▼ ${Math.abs(p)}%</em>`:`<em class="flat">≈</em>`};
+const DAYN=["Yak","Dush","Sesh","Chor","Pay","Jum","Shan"];
+let LIMIT=0,HASPIN=false,SEL=0,USED=0;
+
+fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{
+ const u=j&&j.user;if(j&&j.configured===false){$("who").textContent="Tizim hali sozlanmagan";return}
+ if(!u||u.status!=="active"){location.replace("/kirish.html?next=/ota-ona.html");return}
+ $("who").textContent=(u.child?u.child+(u.childAge?`, ${u.childAge} yosh`:""):"Farzandingiz")+" · natijalar";
+ load()}).catch(()=>{$("who").textContent="Internetni tekshiring"});
+
+function load(){Promise.all([fetch("/api/parent",{credentials:"same-origin"}).then(r=>r.ok?r.json():null),fetch("/api/xp",{credentials:"same-origin"}).then(r=>r.ok?r.json():null)]).then(([p,x])=>{
+ if(!p||!p.days){$("summary").textContent="Ma'lumotlarni yuklab bo'lmadi. Keyinroq qayta urinib ko'ring.";return}
+ render(p,x)})}
+
+function render(p,x){const days=p.days,t=days[days.length-1],w1=days.slice(-7),w0=days.slice(0,7);
+ LIMIT=p.limit;HASPIN=p.hasPin;SEL=LIMIT;USED=t.t;
+ $("kAns").textContent=ans(t);$("kTime").textContent=fmtMin(t.t);$("kStreak").textContent=x&&x.streak!=null?x.streak:"—";$("kLeague").textContent=x&&x.tierName?x.tierName:"—";
+ /* weekly report */
+ const A1=w1.reduce((s,d)=>s+ans(d),0),A0=w0.reduce((s,d)=>s+ans(d),0),T1=w1.reduce((s,d)=>s+d.t,0),T0=w0.reduce((s,d)=>s+d.t,0),P1=w1.filter(d=>d.xp>0||d.t>60).length,P0=w0.filter(d=>d.xp>0||d.t>60).length;
+ $("cmp").innerHTML=`<div><small>To'g'ri javoblar</small><b>${A1}</b>${trend(A1,A0)}</div><div><small>O'yin vaqti</small><b>${fmtMin(T1)}</b>${trend(T1,T0)}</div><div><small>Faol kunlar</small><b>${P1}/7</b>${trend(P1,P0)}</div>`;
+ const c1=sumObj(w1,"c"),a1=sumObj(w1,"a"),c0=sumObj(w0,"c");
+ const scored=SUBJ.map(([k,n])=>({k,n,c:c1[k]||0,a:a1[k]||0,acc:a1[k]?Math.min(1,(c1[k]||0)/a1[k]):null,prev:c0[k]||0})).filter(s=>s.c||s.a);
+ const best=scored.filter(s=>s.acc!=null&&s.a>=5).sort((a,b)=>b.acc-a.acc)[0],weak=scored.filter(s=>s.acc!=null&&s.a>=5).sort((a,b)=>a.acc-b.acc)[0];
+ const nm=(p.child||"Farzandingiz").split(" ")[0];
+ let txt;if(!A1&&!T1)txt=`<b>${esc(nm)}</b> bu hafta hali o'ynamadi. Bugun birga bitta o'yin o'ynab ko'ring — kuniga 15 daqiqa ham yaxshi natija beradi.`;
+ else{txt=`<b>${esc(nm)}</b> bu hafta <b>${P1} kun</b> o'qidi, <b>${A1} ta</b> savolga to'g'ri javob berdi va jami <b>${fmtMin(T1)}</b> o'ynadi. `;
+  txt+=!A0?"":A1>A0?`Bu oldingi haftadan <b class="up">${pct(A1,A0)}% ko'p</b> — barakalla! `:A1<A0?`Bu oldingi haftadan biroz kam. `:"";
+  if(best)txt+=`Eng yaxshi fani — <b>${best.n}</b> (aniqlik ${Math.round(best.acc*100)}%). `;
+  if(weak&&weak!==best&&weak.acc<.75)txt+=`<b>${weak.n}ga</b> ko'proq e'tibor bering (aniqlik ${Math.round(weak.acc*100)}%). `;
+  if(P1<4)txt+=`Har kuni ozgina o'ynash uzoq o'ynashdan foydaliroq: seriyani uzmaslikka harakat qiling.`}
+ $("summary").innerHTML=txt;
+ const fd=d=>{const x0=new Date(d+"T00:00:00Z");return `${x0.getUTCDate()}.${String(x0.getUTCMonth()+1).padStart(2,"0")}`};$("weekRange").textContent=`${fd(w1[0].d)} – ${fd(t.d)}, oldingi 7 kun bilan solishtirib`;
+ /* 14-day chart */
+ const NAR=innerWidth<560,W=NAR?380:700,H=230,L=30,B=196;$("chart").setAttribute("viewBox",`0 0 ${W} ${H}`);const bw=(W-L-10)/14,mA=Math.ceil(Math.max(8,...days.map(ans))/4)*4,mT=Math.max(10,...days.map(d=>mins(d.t)));let g="";
+ for(let k=0;k<=4;k++){const y=B-k*(B-20)/4;g+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="#EEE9FB"/><text x="${L-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#8A84AD" font-weight="700">${Math.round(mA*k/4)}</text>`}
+ days.forEach((d,i)=>{const x=L+i*bw+bw*.18,h=(B-20)*ans(d)/mA,dt=new Date(d.d+"T00:00:00Z");g+=`<rect x="${x}" y="${B-h}" width="${bw*.64}" height="${Math.max(h,ans(d)?3:0)}" rx="6" fill="${i>=7?"#5A2DFF":"#B9A8FF"}"><title>${fd(d.d)}: ${ans(d)} to'g'ri javob, ${fmtMin(d.t)}</title></rect><text x="${x+bw*.32}" y="${B+16}" font-size="11" text-anchor="middle" fill="${i===13?"#22106E":"#8A84AD"}" font-weight="800">${i===13?"Bugun":NAR&&(13-i)%2?"":DAYN[dt.getUTCDay()]}</text>`});
+ const pts=days.map((d,i)=>`${L+i*bw+bw*.5},${B-(B-20)*mins(d.t)/mT}`).join(" ");g+=`<polyline points="${pts}" fill="none" stroke="#FFC531" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+ days.forEach((d,i)=>{g+=`<circle cx="${L+i*bw+bw*.5}" cy="${B-(B-20)*mins(d.t)/mT}" r="4" fill="#fff" stroke="#FFC531" stroke-width="2.5"/>`});
+ $("chart").innerHTML=g;
+ /* subjects */
+ const maxC=Math.max(1,...SUBJ.map(([k])=>c1[k]||0));
+ $("subj").innerHTML=SUBJ.map(([k,n,col,ic])=>{const c=c1[k]||0,a=a1[k]||0,acc=a?Math.min(100,Math.round(c/a*100)):null;return `<div class="sj"><div class="nm"><i style="background:${col}"><svg class="ic"><use href="/icons/ui.svg#${ic}"/></svg></i>${n}</div><div class="bar"><span style="width:0;background:${col}" data-w="${c/maxC*100}"></span></div><div class="val">${c} ta ${trend(c,c0[k]||0)}<small>${acc!=null?`aniqlik ${acc}%`:c?"":"hali yo'q"}</small></div></div>`}).join("");
+ requestAnimationFrame(()=>document.querySelectorAll(".bar span").forEach(s=>s.style.width=s.dataset.w+"%"));
+ /* games */
+ const g1=sumObj(w1,"g"),top=Object.entries(g1).filter(([k])=>GAMES[k]).sort((a,b)=>b[1]-a[1]).slice(0,5);
+ $("games").innerHTML=top.length?top.map(([k,v])=>`<div class="gm"><img src="/thumbs/${GAMES[k][1]}" alt="" loading="lazy"><b>${GAMES[k][0]}</b><span>${v} ta javob</span></div>`).join(""):`<div class="empty">Bu hafta hali o'yin o'ynalmagan</div>`;
+ drawLimit()}
+
+/* daily limit */
+function drawLimit(){const opts=[0,30,45,60,90,120];$("limits").innerHTML=opts.map(m=>`<button data-m="${m}" class="${SEL===m?"on":""}">${m?m+" daqiqa":"Cheklovsiz"}</button>`).join("");
+ $("pinHint").textContent=HASPIN?"O'zgartirish uchun PIN-kodingizni kiriting.":"Bolangiz chegarani o'zgartira olmasligi uchun 4 xonali PIN-kod o'ylab toping. Uni bolaga aytmang.";
+ $("pin").placeholder=HASPIN?"PIN":"yangi";$("chgPin").hidden=!HASPIN;
+ const used=mins(USED),lim=LIMIT,k=lim?Math.min(1,used/lim):0,r=22,cc=2*Math.PI*r;
+ $("ring").innerHTML=`<circle cx="26" cy="26" r="${r}" fill="none" stroke="#E6E0FA" stroke-width="7"/><circle cx="26" cy="26" r="${r}" fill="none" stroke="${k>=1?"#DC2626":"#5A2DFF"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${cc*k} ${cc}" transform="rotate(-90 26 26)"/>`;
+ $("nowTxt").innerHTML=lim?`Bugun <b>${used}</b> / ${lim} daqiqa o'ynadi${k>=1?" — bugungi vaqt tugadi":` · yana ${Math.max(0,lim-used)} daqiqa bor`}`:`Bugun ${used} daqiqa o'ynadi · chegara qo'yilmagan`}
+$("limits").onclick=e=>{const b=e.target.closest("[data-m]");if(!b)return;SEL=+b.dataset.m;drawLimit();$("pin").focus()};
+function post(body){return fetch("/api/parent",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)}).then(r=>r.json().then(j=>({ok:r.ok,j})))}
+const msg=(t,ok)=>{const m=$("lMsg");m.textContent=t;m.className="msg "+(ok?"ok":"no")};
+$("save").onclick=()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pin)){msg("PIN-kod 4 ta raqamdan iborat bo'lishi kerak.");return}
+ $("save").disabled=true;post({a:"limit",pin,minutes:SEL}).then(({ok,j})=>{if(!ok){msg(j.error||"Saqlab bo'lmadi");return}LIMIT=j.limit;HASPIN=true;$("pin").value="";drawLimit();msg(LIMIT?`Saqlandi: kuniga ${LIMIT} daqiqa.`:"Saqlandi: cheklov olib tashlandi.",true)}).catch(()=>msg("Internetni tekshiring")).finally(()=>$("save").disabled=false)};
+$("chgPin").onclick=()=>{$("pinBox").hidden=!$("pinBox").hidden};
+$("savePin").onclick=()=>{const o=$("oldPin").value.trim(),n=$("newPin").value.trim();if(!/^\d{4}$/.test(n)){msg("Yangi PIN 4 ta raqam bo'lishi kerak.");return}
+ post({a:"pin",old:o,pin:n}).then(({ok,j})=>{if(!ok){msg(j.error||"O'zgartirib bo'lmadi");return}$("oldPin").value=$("newPin").value="";$("pinBox").hidden=true;msg("PIN-kod o'zgartirildi.",true)}).catch(()=>msg("Internetni tekshiring"))};
+}
+</script>
+</body>
+</html>

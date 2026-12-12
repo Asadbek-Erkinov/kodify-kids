@@ -27,10 +27,23 @@
     });
     return loading;
   }
+  /* paid/own TURN relay from /api/turn (set in Vercel), added in front of the free ones */
+  var turnP = null;
+  function turn() {
+    if (!turnP) turnP = new Promise(function (res) {
+      var t = setTimeout(res, 2500);
+      try {
+        fetch("/api/turn", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+          if (j && Array.isArray(j.iceServers) && j.iceServers.length) ICE.config.iceServers = j.iceServers.concat(ICE.config.iceServers);
+        }).catch(function () {}).then(function () { clearTimeout(t); res(); });
+      } catch (e) { clearTimeout(t); res(); }
+    });
+    return turnP;
+  }
   function peerOpts() { var o = {}, k; for (k in ICE) o[k] = ICE[k]; var x = window.KROOM_PEER || {}; for (k in x) o[k] = x[k]; return o; }
   function join(name, opts) {
     opts = opts || {};
-    return lib().then(function () {
+    return Promise.all([lib(), turn()]).then(function () {
       return new Promise(function (resolve, reject) {
         var hubId = PFX + String(name).replace(/[^a-zA-Z0-9-]/g, "-");
         var me = null, hub = false, peer = null, hubConn = null, closed = false, tries = 0, bt = 0, done = false, retryT = 0, lastAll = 0, hb = 0;

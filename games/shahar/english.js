@@ -213,7 +213,7 @@
         if (r.save) Object.assign(S, r.save), save();
         if (r.ok) {
           const score = this.tries === 0 && !this.repeat ? 1 : 0.5;
-          this.res.push(score); C.ding(); window.KKXP && KKXP(1); const coin = score === 1 ? o.coin : Math.ceil(o.coin / 2); C.addCoins(coin);
+          this.res.push(score); C.ding(); window.KKXP && KKXP(1,"eng"); const coin = score === 1 ? o.coin : Math.ceil(o.coin / 2); C.addCoins(coin);
           const rep = (s.reply ? s.reply() : pick(["Great!", "Well done!", "Excellent!"])) + (score === 1 ? "" : "");
           this.tries = 0; this.repeat = false; this.line = rep;
           this.render(text); const h = $("enHeard"); if (h) { h.textContent = pick(["Barakalla! ", "Zo'r! ", "Ajoyib! "]) + "+" + coin + " tanga"; h.style.color = "#15803D"; }

@@ -316,7 +316,7 @@ footer a{color:#fff;font-weight:900}
 <script>
 {
 /* ===== Sozlamalar: narxlarni shu yerda yozing (so'mda). null bo'lsa "Narxini so'rang" chiqadi. ===== */
-const PRICES={m1:null,m3:null,y1:null};
+const PRICES={m1:20000,m3:50000,y1:179000};
 const CONTACT="https://t.me/kodify_admin";
 
 const GAMES=[
@@ -343,7 +343,7 @@ function renderGames(f){grid.innerHTML=GAMES.filter(g=>f==="all"||g.f.includes(f
 renderGames("all");
 document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));CURF=b.dataset.f;renderGames(CURF)});
 const fmt=n=>n.toLocaleString("ru-RU").replace(/,/g," ")+" so'm";
-document.getElementById("plans").innerHTML=[["1 oy","Sinab ko'rish uchun",PRICES.m1,""],["3 oy","Eng ko'p tanlanadi",PRICES.m3,"best"],["1 yil","Butun o'quv yili",PRICES.y1,""]].map(([t,s,p,c],i)=>`<div class="plan rv ${c}" style="transition-delay:${i*.1}s">${c?'<span class="tg"><svg class=\"ic \" aria-hidden=\"true\"><use href=\"/icons/ui.svg#star\"/></svg> Tejamkor</span>':""}<h3>${t}</h3><div class="pr">${p?fmt(p):"Narxini so'rang"}</div><p>${s}</p><a class="btn ${c?"org":"soft"}" href="${CONTACT}" target="_blank" rel="noopener">${p?"Obuna olish":"Telegram'da yozish"}</a></div>`).join("");
+document.getElementById("plans").innerHTML=[["1 oy","Sinab ko'rish uchun",PRICES.m1,""],["3 oy","Eng ko'p tanlanadi",PRICES.m3,"best"],["1 yil","Butun o'quv yili",PRICES.y1,""]].map(([t,s,p,c],i)=>`<div class="plan rv ${c}" style="transition-delay:${i*.1}s">${c?'<span class="tg"><svg class=\"ic \" aria-hidden=\"true\"><use href=\"/icons/ui.svg#star\"/></svg> Tejamkor</span>':""}<h3>${t}</h3><div class="pr">${p?fmt(p):"Narxini so'rang"}</div><p>${s}${p&&i?`<br><b style="color:var(--grn,#16A34A)">oyiga ${fmt(Math.round(p/[1,3,12][i]/100)*100)} · ${Math.round((1-p/[1,3,12][i]/PRICES.m1)*100)}% tejaysiz</b>`:""}</p><a class="btn ${c?"org":"soft"}" href="${CONTACT}" target="_blank" rel="noopener">${p?"Obuna olish":"Telegram'da yozish"}</a></div>`).join("");
 document.getElementById("ideas").innerHTML=IDEAS.map((i,k)=>`<article class="idea rv" style="transition-delay:${(k%5)*.06}s"><small>${esc(i.from)} kabi</small><h3>${esc(i.t)}</h3><p>${esc(i.d)}</p></article>`).join("");
 
 /* scroll reveal + counters */

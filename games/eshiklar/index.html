@@ -288,7 +288,7 @@ const PRAISE=["Barakalla!","Zo'r!","To'ppa-to'g'ri!","Ajoyib!","Qoyil!"];
 function answer(k,btn){
   const q=G.qs[G.i];if($("opts").dataset.lock==="1")return;$("opts").dataset.lock="1";
   const ok=k===q.a;const all=$("opts").querySelectorAll("button");all[q.a].classList.add("ok");if(!ok)btn.classList.add("no");
-  if(ok){G.ok++;window.KKXP&&KKXP(1);$("fb").textContent=pick(PRAISE);$("fb").style.color="#15803D";beep(1)}else{G.miss++;$("fb").textContent="To'g'ri javob: "+q.o[q.a];$("fb").style.color="#B91C1C";beep(0)}
+  window.KKXP&&KKXP.ask&&KKXP.ask(SUB);if(ok){G.ok++;window.KKXP&&KKXP(1,SUB);$("fb").textContent=pick(PRAISE);$("fb").style.color="#15803D";beep(1)}else{G.miss++;$("fb").textContent="To'g'ri javob: "+q.o[q.a];$("fb").style.color="#B91C1C";beep(0)}
   if(q.say&&!q.auto&&ok)speak(q.say,q.lang);
   setTimeout(()=>{$("opts").dataset.lock="0";G.i++;if(G.i<G.n)showQ();else finish()},ok?850:1600);
 }
