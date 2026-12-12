@@ -14,65 +14,140 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--brand:#5A2DFF;--deep:#22106E;--ink:#1D1442;--mut:#5B5680;--org:#FF6A1A;--yel:#FFC531;--soft:#F2EEFF;--bg:#F6F4FF;--line:#E6E0FA}
+:root{--brand:#5A2DFF;--brand2:#7B4DFF;--deep:#1E0E66;--ink:#1D1442;--mut:#6A6590;--org:#FF6A1A;--yel:#FFC531;--grn:#22C55E;--pink:#FF4FA3;--sky:#38B6FF;--soft:#F1ECFF;--bg:#F5F2FF;--line:#E7E1FB;--r:24px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif;padding-bottom:calc(84px + env(safe-area-inset-bottom));overscroll-behavior-y:none}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 'Nunito',system-ui,sans-serif;padding-bottom:calc(104px + env(safe-area-inset-bottom));overscroll-behavior-y:none;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.05;margin:0;color:var(--deep)}
 a{color:inherit}
-.in{max-width:900px;margin:0 auto;padding:0 18px}
-.hd{background:var(--brand);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 0 24px;border-radius:0 0 28px 28px}
-.row{display:flex;align-items:center;gap:12px}
-.av{width:52px;height:52px;border-radius:18px;background:var(--yel);display:grid;place-items:center;font:800 26px 'Baloo 2',sans-serif;color:var(--deep);flex:none}
-.hi small{display:block;font-weight:700;color:#E8E0FF;font-size:14px}
-.hi b{font:800 24px 'Baloo 2',sans-serif;line-height:1.1}
-.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);padding:8px 12px;border-radius:999px;font-weight:800;margin-left:auto;white-space:nowrap}
-.stats{display:flex;gap:10px;margin-top:18px}
-.st{flex:1;background:rgba(255,255,255,.14);border-radius:18px;padding:12px}
-.st b{display:block;font:800 26px 'Baloo 2',sans-serif;line-height:1;color:var(--yel)}
-.st span{font-weight:700;font-size:13px;color:#E8E0FF}
-main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
-.cont{display:flex;align-items:center;gap:14px;background:var(--org);color:#fff;text-decoration:none;border-radius:22px;padding:12px;box-shadow:0 6px 0 #A93C05}
-.cont img{width:96px;height:72px;object-fit:cover;border-radius:14px;flex:none}
-.cont small{display:block;font-weight:700;font-size:13px;color:#FFE7D6}
-.cont b{display:block;font:800 22px 'Baloo 2',sans-serif;line-height:1.1}
-.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
-.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:#fff;color:var(--deep);font:800 14px 'Nunito',sans-serif}
-.chips button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.in{max-width:960px;margin:0 auto;padding:0 18px}
+.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+
+/* ---------- header ---------- */
+.hd{position:relative;overflow:hidden;color:#fff;padding:calc(16px + env(safe-area-inset-top)) 0 74px;background:radial-gradient(120% 90% at 85% -10%,#9B6BFF 0%,transparent 55%),radial-gradient(90% 80% at -10% 110%,#3A17B8 0%,transparent 60%),linear-gradient(160deg,#6A3BFF,#4B1FE6 60%,#3A14C9)}
+.hd:before,.hd:after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hd:before{width:220px;height:220px;right:-70px;top:-60px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.35),rgba(255,255,255,0) 65%)}
+.hd:after{width:140px;height:140px;left:-40px;bottom:-30px;background:radial-gradient(circle at 50% 50%,rgba(255,197,49,.35),rgba(255,197,49,0) 70%)}
+.spark{position:absolute;color:#FFE27A;opacity:.85;animation:tw 3s ease-in-out infinite;pointer-events:none}
+.spark.s1{top:22%;right:16%;width:18px}.spark.s2{top:58%;right:34%;width:12px;animation-delay:1s}.spark.s3{top:30%;left:52%;width:10px;animation-delay:2s}
+@keyframes tw{50%{transform:scale(.6) rotate(20deg);opacity:.4}}
+.row{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.av{width:56px;height:56px;border-radius:20px;background:linear-gradient(145deg,#FFD84D,#FFB01F);display:grid;place-items:center;font:800 28px 'Baloo 2',sans-serif;color:var(--deep);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 8px 18px rgba(20,0,90,.35)}
+.hi small{display:block;font-weight:700;color:#E2D8FF;font-size:14px}
+.hi b{font:800 26px 'Baloo 2',sans-serif;line-height:1.05;display:block}
+.chip{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px);padding:8px 12px;border-radius:999px;font-weight:800;font-size:14px;margin-left:auto;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px;position:relative;z-index:1}
+.st{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(10px);border-radius:20px;padding:12px 12px 10px}
+.st b{display:flex;align-items:center;gap:6px;font:800 26px 'Baloo 2',sans-serif;line-height:1;color:#fff}
+.st b .ic{width:24px;height:24px}
+.st span{display:block;margin-top:4px;font-weight:700;font-size:12px;color:#DCD2FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- layout ---------- */
+main{margin-top:-52px;position:relative;z-index:2;display:block}
+.view{display:none}.view.on{display:flex;flex-direction:column;gap:22px;animation:vin .35s ease}
+@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+.sec{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:-8px}
+.sec h2{font-size:24px}
+.sec button{border:0;background:none;color:var(--brand);font:800 14px 'Nunito',sans-serif;cursor:pointer;padding:4px 0}
+
+/* goal card */
+.goal{display:flex;align-items:center;gap:16px;background:#fff;border-radius:var(--r);padding:16px 18px;box-shadow:0 10px 30px rgba(60,20,180,.12)}
+.ring{width:74px;height:74px;flex:none;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 20px 'Baloo 2',sans-serif;color:var(--deep)}
+.goal h3{font-size:20px}.goal p{margin:2px 0 0;color:var(--mut);font-weight:700;font-size:14px}
+.goal .gbar{display:flex;gap:4px;margin-top:8px}.goal .gbar i{flex:1;height:8px;border-radius:99px;background:var(--soft)}.goal .gbar i.on{background:linear-gradient(90deg,var(--org),var(--yel))}
+
+/* hero (continue / featured) */
+.hero{position:relative;display:block;border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;aspect-ratio:16/9;max-height:300px;width:100%;box-shadow:0 14px 34px rgba(40,10,140,.28);transform:translateZ(0)}
+@media(min-width:700px){.hero{aspect-ratio:21/8}}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.hero:hover img{transform:scale(1.04)}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,6,60,.88) 0%,rgba(18,6,60,.35) 45%,rgba(18,6,60,0) 70%)}
+.hero .tx{position:absolute;left:18px;right:90px;bottom:16px;z-index:1}
+.hero small{display:inline-flex;align-items:center;gap:6px;background:var(--org);padding:4px 10px;border-radius:999px;font-weight:800;font-size:12px;letter-spacing:.3px;text-transform:uppercase}
+.hero b{display:block;font:800 30px/1.05 'Baloo 2',sans-serif;margin-top:6px;text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.hero .play{position:absolute;right:16px;bottom:16px;z-index:1;width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3);animation:pulse 2.2s infinite}
+.hero .play svg{width:28px;height:28px;margin-left:4px;fill:var(--brand)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6),0 8px 20px rgba(0,0,0,.3)}70%{box-shadow:0 0 0 16px rgba(255,255,255,0),0 8px 20px rgba(0,0,0,.3)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0),0 8px 20px rgba(0,0,0,.3)}}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{border:0;border-radius:22px;padding:14px 6px 12px;display:flex;flex-direction:column;align-items:center;gap:8px;font:800 13px 'Nunito',sans-serif;color:#fff;cursor:pointer;box-shadow:0 6px 0 rgba(0,0,0,.12);transition:transform .15s}
+.cat:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.cat i{width:46px;height:46px;border-radius:16px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.cat i .ic{width:28px;height:28px}
+.cat.c1{background:linear-gradient(150deg,#7B4DFF,#5A2DFF)}.cat.c2{background:linear-gradient(150deg,#FF8A3D,#FF6A1A)}.cat.c3{background:linear-gradient(150deg,#3CCB7F,#16A34A)}.cat.c4{background:linear-gradient(150deg,#FF6FB5,#E8408E)}
+
+/* carousel */
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:4px 18px 14px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.big{flex:none;width:min(78vw,300px);scroll-snap-align:start;border-radius:24px;overflow:hidden;background:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(60,20,180,.14);transition:transform .2s}
+.big:active{transform:scale(.97)}
+.big .th{position:relative;aspect-ratio:16/10}
+.big img{width:100%;height:100%;object-fit:cover;display:block}
+.big .bd{padding:12px 14px 14px}
+.big b{display:block;font:800 20px/1.1 'Baloo 2',sans-serif;color:var(--deep)}
+.big p{margin:4px 0 0;font-weight:700;font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* game grid */
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none;margin:0 -18px;padding:0 18px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:#fff;color:var(--deep);font:800 14px 'Nunito',sans-serif;box-shadow:0 2px 0 var(--line);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--deep);color:#fff;box-shadow:0 4px 12px rgba(30,14,102,.3)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:640px){.games{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:880px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.game{background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column}
-.game .th{position:relative;aspect-ratio:16/10;background:var(--soft)}
+.game{position:relative;background:#fff;border-radius:22px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px rgba(60,20,180,.10);display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s;animation:pop .4s backwards}
+.game:active{transform:scale(.96)}
+@media(hover:hover){.game:hover{transform:translateY(-4px);box-shadow:0 14px 28px rgba(60,20,180,.18)}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.game .th{position:relative;aspect-ratio:1/1;background:var(--soft)}
 .game img{width:100%;height:100%;object-fit:cover;display:block}
-.game .bd{padding:8px 12px 12px}
-.game b{display:block;font:800 17px 'Baloo 2',sans-serif;line-height:1.15}
-.game small{font-weight:700;font-size:12px;color:var(--mut)}
-.card{background:#fff;border-radius:22px;padding:16px;box-shadow:0 2px 0 var(--line)}
-.btn{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:16px;border:0;font:800 17px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;width:100%}
-.btn.org{background:var(--org);color:#fff;box-shadow:0 5px 0 #A93C05}
-.btn.soft{background:var(--soft);color:var(--deep)}
-.btn:active{transform:translateY(2px);box-shadow:none}
-.kv{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #EEEAFB;font-weight:800}
-.kv span{color:var(--mut);font-weight:700}
-.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));z-index:5}
-.tabs button{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:72px;min-height:52px;font:800 12px 'Nunito',sans-serif;color:#6B6690;cursor:pointer}
-.tabs button[aria-current=page]{color:var(--brand)}
-.tabs svg{width:26px;height:26px}
-.view{display:none}.view.on{display:flex;flex-direction:column;gap:18px}
-.install{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;border-radius:20px;padding:14px}
-.install p{margin:0;font-weight:700;font-size:14px;color:#C9BFF5;flex:1}
+.game .th:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(18,6,60,.75),rgba(18,6,60,0) 55%)}
+.game .bd{position:absolute;left:0;right:0;bottom:0;padding:10px 12px 12px;z-index:1;color:#fff}
+.game b{display:block;font:800 18px/1.05 'Baloo 2',sans-serif;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+.game small{font-weight:700;font-size:12px;color:#E6DEFF}
+.tag{position:absolute;top:10px;left:10px;z-index:1;font:800 11px 'Nunito',sans-serif;padding:4px 9px;border-radius:999px;background:#fff;color:var(--deep);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.tag.on{background:var(--grn);color:#fff}.tag.nw{background:var(--yel)}.tag.cl{background:var(--sky);color:#fff}
+
+/* install banner */
+.install{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,#1E0E66,#3A17B8);color:#fff;border-radius:var(--r);padding:16px}
+.install:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,197,49,.18)}
+.install .ph{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.install .ph .ic{width:28px;height:28px}
+.install p{margin:0;font-weight:700;font-size:13px;color:#CFC4FF;flex:1;position:relative;z-index:1}
 .install p b{display:block;color:#fff;font-size:16px}
-.install button{border:0;background:var(--yel);color:var(--deep);font:800 15px 'Nunito',sans-serif;border-radius:12px;padding:10px 14px;white-space:nowrap}
+.install button{position:relative;z-index:1;border:0;background:var(--yel);color:var(--deep);font:800 15px 'Nunito',sans-serif;border-radius:14px;padding:12px 16px;white-space:nowrap;box-shadow:0 4px 0 #C99400;cursor:pointer}
+
+/* cards, buttons */
+.card{background:#fff;border-radius:var(--r);padding:18px;box-shadow:0 8px 24px rgba(60,20,180,.08)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border-radius:18px;border:0;font:800 17px 'Nunito',sans-serif;text-decoration:none;cursor:pointer;width:100%;transition:transform .12s}
+.btn.org{background:linear-gradient(180deg,#FF7E33,#FF6A1A);color:#fff;box-shadow:0 5px 0 #A93C05}
+.btn.soft{background:#fff;color:var(--deep);box-shadow:0 2px 0 var(--line)}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.kv{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #EEEAFB;font-weight:800}
+.kv span{color:var(--mut);font-weight:700}
+.page-h{font-size:32px;margin-top:4px;background:#fff;border-radius:22px;padding:14px 18px;box-shadow:0 10px 30px rgba(60,20,180,.12)}
+
+/* bottom nav */
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(calc(100% - 24px),460px);background:rgba(255,255,255,.92);backdrop-filter:blur(14px);border-radius:26px;box-shadow:0 12px 34px rgba(40,10,140,.22);display:flex;justify-content:space-around;padding:8px;z-index:5}
+.tabs button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:20px;font:800 12px 'Nunito',sans-serif;color:#8A84AD;cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-current=page]{color:#fff;background:linear-gradient(150deg,#7B4DFF,#5A2DFF);box-shadow:0 6px 14px rgba(90,45,255,.4)}
+.tabs svg{width:24px;height:24px}
+
 .off{position:fixed;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);margin-top:8px;background:var(--ink);color:#fff;font-weight:800;font-size:14px;padding:8px 14px;border-radius:999px;z-index:9}
-.lgTiers{display:flex;gap:8px}
-.lgTiers div{flex:1;border-radius:16px;padding:10px 4px;text-align:center;background:#fff;box-shadow:0 2px 0 var(--line);font-weight:800;font-size:12px;color:var(--mut);opacity:.55}
+
+/* league */
+.lgTiers{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.lgTiers div{border-radius:18px;padding:12px 4px;text-align:center;background:#fff;box-shadow:0 2px 0 var(--line);font-weight:800;font-size:12px;color:var(--mut);opacity:.55}
 .lgTiers div i{display:block;font-style:normal;font-size:26px;line-height:1.1}
-.lgTiers div.on{opacity:1;color:var(--deep);outline:3px solid var(--brand)}
-.lgInfo{background:var(--deep);color:#fff;border-radius:20px;padding:14px 16px;font-weight:700;color:#D9D1FF}
-.lgInfo b{color:#fff;font:800 20px 'Baloo 2',sans-serif;display:block}
-.lgList{display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:0 2px 0 var(--line);overflow:hidden}
-.lgRow{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line);font-weight:800}
+.lgTiers div.on{opacity:1;color:var(--deep);box-shadow:0 0 0 3px var(--brand),0 8px 18px rgba(90,45,255,.25)}
+.lgInfo{background:linear-gradient(135deg,#1E0E66,#3A17B8);color:#D9D1FF;border-radius:var(--r);padding:16px 18px;font-weight:700}
+.lgInfo b{color:#fff;font:800 22px 'Baloo 2',sans-serif;display:block}
+.lgList{display:flex;flex-direction:column;background:#fff;border-radius:var(--r);box-shadow:0 8px 24px rgba(60,20,180,.08);overflow:hidden}
+.lgRow{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line);font-weight:800}
 .lgRow:first-child{border-top:0}
 .lgRow .n{width:28px;text-align:center;font:800 18px 'Baloo 2',sans-serif;color:var(--mut)}
 .lgRow .nm{flex:1;color:var(--ink)}
@@ -81,17 +156,22 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 .lgRow.up .n{color:#16A34A}.lgRow.dn .n{color:#DC2626}
 .lgSep{padding:6px 16px;font-size:12px;font-weight:800;color:#16A34A;background:#F0FDF4;border-top:1px solid var(--line)}
 .lgSep.dn{color:#DC2626;background:#FEF2F2}
-.week{display:flex;gap:6px;margin-top:10px}
+.week{display:flex;gap:6px;margin-top:12px}
 .week span{flex:1;text-align:center;font-weight:800;font-size:12px;color:var(--mut)}
-.week span i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 4px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px}
-.week span.on i{background:var(--org);color:#fff}
-.week span.today i{outline:3px solid var(--yel)}
-.ic{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.week span i{display:grid;place-items:center;width:36px;height:36px;margin:0 auto 4px;border-radius:50%;background:var(--soft);font-style:normal;font-size:16px}
+.week span.on i{background:linear-gradient(150deg,#FF8A3D,#FF6A1A);color:#fff;box-shadow:0 4px 10px rgba(255,106,26,.35)}
+.week span.today i{outline:3px solid var(--yel);outline-offset:2px}
 .lgTiers div i .ic{width:30px;height:30px}
+.parent{display:flex;align-items:center;gap:14px;text-decoration:none;background:linear-gradient(135deg,#FFF1E6,#FFE3CF);border-radius:var(--r);padding:16px}
+.parent i{width:48px;height:48px;border-radius:16px;background:var(--org);display:grid;place-items:center;color:#fff;flex:none}
+.parent i .ic{width:28px;height:28px}
+.parent b{display:block;font:800 19px 'Baloo 2',sans-serif;color:var(--deep)}
+.parent span{font-weight:700;font-size:13px;color:#8A5A3C}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<header class="hd"><div class="in">
+<header class="hd"><svg class="spark s1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg class="spark s2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><svg class="spark s3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg><div class="in">
   <div class="row">
     <div class="av" id="av">K</div>
     <div class="hi"><small id="greet">Xush kelibsiz,</small><b id="nm">Kodify Kids</b></div>
@@ -100,23 +180,36 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
   <div class="stats">
     <div class="st"><b id="streak"><svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hidden="true"><use href="/icons/ui.svg#d-fire"/></svg> 0</b><span id="streakTxt">kunlik seriya</span></div>
     <div class="st"><b id="played">0</b><span id="playedTxt">o'yin ochding</span></div>
+    <div class="st"><b id="lgPill"><svg class="ic" style="color:#CD7F32;--ic2:#fff;--ic2o:.5" aria-hidden="true"><use href="/icons/ui.svg#d-medal"/></svg></b><span id="lgPillTxt">liga</span></div>
   </div>
 </div></header>
 
 <main class="in">
   <section class="view on" id="v-home" aria-label="Bosh">
-    <a class="cont" id="cont" href="#" hidden><img id="contImg" alt=""><div style="flex:1"><small>Davom ettirish</small><b id="contName"></b></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
-    <div class="install" id="install" data-install-box><p><b>Ilovani o'rnating</b>Telefon ekranida belgi paydo bo'ladi va tezroq ochiladi.</p><button id="installBtn" data-install>O'rnatish</button></div>
-    <h2 style="font-size:22px">O'yinlar</h2>
+    <div class="goal" id="goal">
+      <div class="ring"><svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="31" fill="none" stroke="#F1ECFF" stroke-width="9"/><circle id="goalArc" cx="37" cy="37" r="31" fill="none" stroke="url(#gg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="0 999"/><defs><linearGradient id="gg" x1="0" x2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset="1" stop-color="#FFC531"/></linearGradient></defs></svg><b id="goalNum">0</b></div>
+      <div style="flex:1"><h3 id="goalT">Bugungi maqsad</h3><p id="goalP">10 ta savolga to'g'ri javob ber</p><div class="gbar" id="goalBar"></div></div>
+    </div>
+    <a class="hero" id="cont" href="#"><img id="contImg" src="/thumbs/shahar.jpg" alt=""><div class="tx"><small id="contTag">Bugungi tavsiya</small><b id="contName">Bilim shahri</b></div><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
+    <div class="cats">
+      <button class="cat c1" data-go="solo"><i><svg class="ic" style="color:#fff;--ic2:#fff;--ic2o:.35" aria-hidden="true"><use href="/icons/ui.svg#d-math-operations"/></svg></i>Yakka</button>
+      <button class="cat c2" data-go="online"><i><svg class="ic" style="color:#fff;--ic2:#fff;--ic2o:.35" aria-hidden="true"><use href="/icons/ui.svg#d-users-three"/></svg></i>Online</button>
+      <button class="cat c3" data-go="class"><i><svg class="ic" style="color:#fff;--ic2:#fff;--ic2o:.35" aria-hidden="true"><use href="/icons/ui.svg#d-chalkboard-teacher"/></svg></i>Sinf bilan</button>
+      <button class="cat c4" data-go="league"><i><svg class="ic" style="color:#fff;--ic2:#fff;--ic2o:.35" aria-hidden="true"><use href="/icons/ui.svg#d-trophy"/></svg></i>Liga</button>
+    </div>
+    <div class="sec"><h2>Eng sevimli</h2><button data-go="all">Hammasi →</button></div>
+    <div class="car" id="pop"></div>
+    <div class="install" id="install" data-install-box><span class="ph"><svg class="ic" style="color:#FFC531;--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-device-mobile"/></svg></span><p><b>Ilovani yuklang</b>Bir bosishda ochiladi</p><button id="installBtn" data-install>Yuklab olish</button></div>
+    <div class="sec"><h2>Barcha o'yinlar</h2></div>
     <div class="games" id="homeGames"></div>
   </section>
   <section class="view" id="v-games" aria-label="O'yinlar">
-    <h1 style="font-size:32px">O'yinlar</h1>
+    <h1 class="page-h">O'yinlar</h1>
     <div class="chips" role="group" aria-label="Saralash"><button data-f="all" aria-pressed="true">Hammasi</button><button data-f="solo" aria-pressed="false">Yakka</button><button data-f="online" aria-pressed="false">Online</button><button data-f="class" aria-pressed="false">Sinf bilan</button></div>
     <div class="games" id="allGames"></div>
   </section>
   <section class="view" id="v-league" aria-label="Liga">
-    <h1 style="font-size:32px">Haftalik liga</h1>
+    <h1 class="page-h">Haftalik liga</h1>
     <div class="card"><p style="margin:0;font-weight:800;color:var(--deep)" id="skTitle">Seriyani boshlash uchun bugun bitta o'yin o'yna!</p><div class="week" id="week"></div></div>
     <div class="lgTiers" id="tiers"></div>
     <div class="lgInfo" id="lgInfo"><b>Liga yuklanmoqda...</b></div>
@@ -124,13 +217,13 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
     <p style="margin:0;font-weight:700;color:var(--mut);font-size:14px">Har to'g'ri javob — 10 XP. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.</p>
   </section>
   <section class="view" id="v-me" aria-label="Hisob">
-    <h1 style="font-size:32px">Hisob</h1>
+    <h1 class="page-h">Hisob</h1>
     <div class="card" id="acc">
       <div class="kv"><span>Ism</span><b id="accName">—</b></div>
       <div class="kv"><span>Telefon</span><b id="accPhone">—</b></div>
       <div class="kv" style="border:0"><span>Obuna</span><b id="accUntil">—</b></div>
     </div>
-    <a class="btn org" href="/ota-ona.html" style="gap:10px"><svg class="ic"><use href="/icons/ui.svg#d-chart-bar"/></svg>Ota-ona kabineti: natijalar va vaqt chegarasi</a>
+    <a class="parent" href="/ota-ona.html"><i><svg class="ic" style="color:#fff;--ic2:#fff;--ic2o:.35" aria-hidden="true"><use href="/icons/ui.svg#d-chart-bar"/></svg></i><div style="flex:1"><b>Ota-ona kabineti</b><span>Natijalar, fanlar bo'yicha o'sish, o'yin vaqti chegarasi</span></div><svg class="ic" style="color:#FF6A1A" aria-hidden="true"><use href="/icons/ui.svg#arrow-right"/></svg></a>
     <button class="btn soft" id="logout" hidden>Hisobdan chiqish</button>
     <a class="btn org" id="loginBtn" href="/kirish.html?next=/app.html" hidden>Kirish</a>
     <div class="card"><p style="margin:0 0 6px;font-weight:800;color:var(--deep)">Yordam kerakmi?</p><p style="margin:0;font-weight:700;color:var(--mut)">Obunani uzaytirish yoki parolni tiklash uchun <a href="https://t.me/kodify_admin" style="color:var(--brand);font-weight:800">Telegram'da yozing</a>.</p></div>
@@ -165,12 +258,21 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 $("played").textContent=LS.get("kk_played",0);
-function card(g){const sub=g.tags.slice(0,2).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="480" height="300"></div><div class="bd"><b>${esc(g.t)}</b><small>${esc(sub)}</small></div></a>`}
-function draw(el,list){el.innerHTML=list.map(card).join("");el.querySelectorAll(".game").forEach(a=>a.onclick=()=>{LS.set("kk_last",a.dataset.id);LS.set("kk_played",LS.get("kk_played",0)+1)})}
-draw($("homeGames"),GAMES.slice(0,6));draw($("allGames"),GAMES);
+const TAG=g=>g.f.includes("class")?'<span class="tag cl">Sinf</span>':g.f.includes("online")?'<span class="tag on">Online</span>':/Yangi/.test(g.badge||"")?'<span class="tag nw">Yangi</span>':"";
+function card(g,i){const sub=g.tags.slice(0,2).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="400" height="400">${TAG(g)}</div><div class="bd"><b>${esc(g.t)}</b><small>${esc(sub)}</small></div></a>`}
+function big(g){return `<a class="big game-l" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy">${TAG(g)}</div><div class="bd"><b>${esc(g.t)}</b><p>${esc(g.d)}</p></div></a>`}
+const track=root=>root.querySelectorAll("a[data-id]").forEach(a=>a.onclick=()=>{LS.set("kk_last",a.dataset.id);LS.set("kk_played",LS.get("kk_played",0)+1)});
+function draw(el,list){el.innerHTML=list.map(card).join("");track(el)}
+draw($("homeGames"),GAMES);draw($("allGames"),GAMES);
+$("pop").innerHTML=["shahar","maydon","duel","oyin","eshiklar"].map(id=>big(GAMES.find(g=>g.id===id))).join("");track($("pop"));
 document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw($("allGames"),GAMES.filter(g=>b.dataset.f==="all"||g.f.includes(b.dataset.f)))});
 const last=GAMES.find(g=>g.id===LS.get("kk_last",""));
-if(last){$("cont").hidden=false;$("cont").href=last.href;$("contImg").src="/"+last.img;$("contName").textContent=last.t;$("cont").onclick=()=>LS.set("kk_played",LS.get("kk_played",0)+1)}
+{const g=last||GAMES.find(x=>x.id===["shahar","maydon","duel","eshiklar"][new Date().getDay()%4]);$("cont").href=g.href;$("contImg").src="/"+g.img;$("contName").textContent=g.t;$("contTag").textContent=last?"Davom ettirish":"Bugungi tavsiya";$("cont").onclick=()=>{LS.set("kk_last",g.id);LS.set("kk_played",LS.get("kk_played",0)+1)}}
+/* daily goal: 10 correct answers (100 XP) */
+function goal(xp){const n=Math.min(10,Math.round((xp||0)/10)),C=2*Math.PI*31;$("goalArc").setAttribute("stroke-dasharray",`${C*n/10} ${C}`);$("goalNum").textContent=n+"/10";$("goalBar").innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
+ $("goalT").textContent=n>=10?"Maqsad bajarildi!":n?"Zo'r ketyapsan!":"Bugungi maqsad";$("goalP").textContent=n>=10?"Bugun 10 ta to'g'ri javob — barakalla!":`Yana ${10-n} ta to'g'ri javob qoldi`}
+goal(0);
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const f=b.dataset.go;if(f==="league")return show("league");show("games");const c=document.querySelector(`.chips button[data-f="${f}"]`);if(c)c.click()});
 /* tabs */
 function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll(".tabs button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});scrollTo(0,0);history.replaceState(null,"","#"+v)}
 document.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>show(x.dataset.v));
@@ -181,7 +283,8 @@ const FIRE='<svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hi
 const TI=[MI("#CD7F32","medal"),MI("#9CA3AF","medal"),MI("#E8A400","medal"),MI("#38B6FF","diamond")],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
 function league(j){
   $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=j.playedToday?"kunlik seriya":"bugun o'ynab saqla!";
-  $("played").textContent=j.weekXp;$("playedTxt").textContent="XP bu hafta";
+  $("played").textContent=j.weekXp;$("playedTxt").textContent="XP bu hafta";goal(j.todayXp);
+  $("lgPill").innerHTML=TI[j.tier]+(j.rank?" "+j.rank:"");$("lgPillTxt").textContent=j.tierName+" ligasi";
   $("skTitle").innerHTML=j.streak?(j.playedToday?`${FIRE} ${j.streak} kunlik seriya! Ertaga ham qayt.`:`${FIRE} ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
   const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]);
   $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?'<svg class="ic" style="color:#fff" aria-hidden="true"><use href="/icons/ui.svg#fire"/></svg>':""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
@@ -210,11 +313,11 @@ $("logout").onclick=()=>fetch("/api/auth",{method:"POST",credentials:"same-origi
 let deferred=null;
 
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(standalone)$("install").hidden=true;
+if(standalone||/KodifyKidsApp/.test(navigator.userAgent))$("install").hidden=true;
 const net=()=>$("off").hidden=navigator.onLine;addEventListener("online",net);addEventListener("offline",net);net();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 }
 </script>
-<script src="/install.js?v=1" defer></script>
+<script src="/install.js?v=2" defer></script>
 </body>
 </html>

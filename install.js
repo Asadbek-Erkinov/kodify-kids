@@ -10,10 +10,12 @@
   var isIPad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
   var isIOS = /iPhone|iPod/.test(ua) || isIPad;
   var isAndroid = /Android/i.test(ua);
-  var inApp = /Instagram|FBAN|FBAV|FB_IAB|Telegram|TikTok|musical_ly|Line\/|Snapchat|Twitter|LinkedInApp|; wv\)|WebView|MicroMessenger|OKApp|VKClient/i.test(ua);
+  var inApp = !/KodifyKidsApp/.test(ua) && /Instagram|FBAN|FBAV|FB_IAB|Telegram|TikTok|musical_ly|Line\/|Snapchat|Twitter|LinkedInApp|; wv\)|WebView|MicroMessenger|OKApp|VKClient/i.test(ua);
   var isSamsung = /SamsungBrowser/i.test(ua), isFirefox = /Firefox|FxiOS/i.test(ua), isYandex = /YaBrowser/i.test(ua);
   var isMacSafari = !isIOS && /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR|Firefox/.test(ua);
-  var standalone = function () { return matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true; };
+  var inOurApp = /KodifyKidsApp/.test(ua);
+  var APK = "/download/KodifyKids.apk";
+  var standalone = function () { return inOurApp || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches || navigator.standalone === true; };
   var SITE = location.origin + "/";
 
   addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; fire(); });
@@ -79,7 +81,7 @@
       var steps;
       if (isAndroid) {
         var intent = "intent://" + location.host + "/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" + encodeURIComponent(SITE) + ";end";
-        steps = '<p>' + app + ' ichidagi brauzer ilova o\'rnata olmaydi. Saytni Chrome\'da oching — u yerda bitta bosishda o\'rnatiladi.</p>' +
+        steps = '<p>' + app + ' ichida yuklab olish ishlamasligi mumkin. Saytni Chrome\'da oching — u yerda bitta bosishda yuklanadi.</p>' +
           '<a class="bt or" href="' + intent + '">Chrome\'da ochish</a>' +
           '<ol style="margin-top:14px"><li><span>Tugma ishlamasa: tepada o\'ngdagi ' + DOTS + ' belgisini bosing</span></li><li><span><b>«Brauzerda ochish»</b> yoki <b>«Open in Chrome»</b> ni tanlang</span></li><li><span>Ochilgan sahifada yana <b>«Ilovani yuklab olish»</b> tugmasini bosing</span></li></ol>';
         pointTo("top-right", "↗ shu yerda ⋮");
@@ -91,7 +93,7 @@
       sheet("Brauzerda oching", steps + '<p style="margin:10px 0 0">Yoki manzilni nusxalab, brauzerga qo\'ying:</p><span class="url">' + SITE.replace(/^https:\/\//, "") + '</span><button class="bt sf" data-kki-copy>Manzilni nusxalash</button>');
       return;
     }
-    if (deferred) {
+    if (deferred && !isAndroid) {
       var d = deferred; deferred = null;
       d.prompt();
       d.userChoice.then(function (c) { if (c && c.outcome === "accepted") toast("O'rnatilmoqda… Bir necha soniyada ekranda belgi paydo bo'ladi."); fire(); }).catch(function () {});
@@ -108,7 +110,8 @@
       pointTo(isIPad ? "top-right" : "bottom", isIPad ? "↗ Ulashish" : "↓ Ulashish tugmasi");
       return;
     }
-    if (isAndroid) {
+    if (isAndroid) { apk(); return; }
+    if (false) {
       var menu = isSamsung ? BARS + " (pastda)" : DOTS + " (tepada o'ngda)";
       sheet("Telefonga o'rnatish",
         '<ol><li><span>Brauzer menyusini oching: ' + menu + '</span></li>' +
@@ -131,6 +134,19 @@
       '<ol><li><span>Manzil satrining o\'ng tomonidagi ' + PLUS.replace("rect", "rect") + ' <b>«O\'rnatish»</b> belgisini bosing — yoki menyu ' + DOTS + ' → <b>«Saqlash va ulashish» → «Ilovani o\'rnatish»</b></span></li>' +
       '<li><span><b>«O\'rnatish» (Install)</b> ni tasdiqlang</span></li><li><span>Kodify Kids alohida oynada ochiladi, ish stolida belgisi paydo bo\'ladi</span></li></ol>' +
       '<p style="margin:0">Bunday band bo\'lmasa, sahifani yangilang (F5) yoki <b>Chrome / Edge</b>\'da oching.</p>');
+  }
+
+  function apk() {
+    var a = document.createElement("a"); a.href = APK; a.download = "KodifyKids.apk"; document.body.appendChild(a); a.click(); a.remove();
+    sheet("Yuklanmoqda…",
+      '<p>Kodify Kids ilovasi (APK, juda kichik fayl) telefoningizga yuklanmoqda.</p><ol>' +
+      '<li><span>Yuklab bo\'lingach, pastdagi xabarnomada yoki «Yuklanmalar»da <b>KodifyKids.apk</b> ni bosing</span></li>' +
+      '<li><span>Telefon so\'rasa: <b>«Sozlamalar»</b> → <b>«Shu manbadan ruxsat berish»</b> ni yoqing (bir marta)</span></li>' +
+      '<li><span><b>«O\'rnatish»</b> ni bosing — ekranda Kodify Kids belgisi paydo bo\'ladi</span></li></ol>' +
+      '<a class="bt or" href="' + APK + '" download>Qayta yuklab olish</a>' +
+      (deferred ? '<button class="bt sf" data-kki-pwa>Yoki brauzer orqali o\'rnatish</button>' : ''));
+    var b = bg && bg.querySelector("[data-kki-pwa]");
+    if (b) b.onclick = function () { var d = deferred; deferred = null; close(); if (d) d.prompt(); };
   }
 
   window.KKInstall = { open: open, state: state, onChange: function (f) { listeners.push(f); try { f(state()); } catch (e) {} } };

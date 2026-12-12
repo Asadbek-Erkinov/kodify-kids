@@ -121,6 +121,6 @@ $("f").onsubmit=async e=>{e.preventDefault();const b=$("go");b.disabled=true;b.t
   b.disabled=false;b.textContent="So'rov yuborish"};
 if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 </script>
-<script src="/install.js?v=1" defer></script>
+<script src="/install.js?v=2" defer></script>
 </body>
 </html>
