@@ -10,5 +10,24 @@
       "destination": "/games/sinf/?k=:code",
       "permanent": false
     }
+  ],
+  "headers": [
+    {
+      "source": "/download/(.*)\\.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"KodifyKids.apk\""
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=600"
+        }
+      ]
+    }
   ]
 }
