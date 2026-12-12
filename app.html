@@ -106,7 +106,7 @@ main{padding-top:18px;display:flex;flex-direction:column;gap:18px}
 <main class="in">
   <section class="view on" id="v-home" aria-label="Bosh">
     <a class="cont" id="cont" href="#" hidden><img id="contImg" alt=""><div style="flex:1"><small>Davom ettirish</small><b id="contName"></b></div><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></a>
-    <div class="install" id="install" hidden><p><b>Ilovani o'rnating</b>Telefon ekranida belgi paydo bo'ladi va tezroq ochiladi.</p><button id="installBtn">O'rnatish</button></div>
+    <div class="install" id="install" data-install-box><p><b>Ilovani o'rnating</b>Telefon ekranida belgi paydo bo'ladi va tezroq ochiladi.</p><button id="installBtn" data-install>O'rnatish</button></div>
     <h2 style="font-size:22px">O'yinlar</h2>
     <div class="games" id="homeGames"></div>
   </section>
@@ -208,13 +208,13 @@ fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).
 $("logout").onclick=()=>fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).finally(()=>location.replace("/kirish.html?next=/app.html"));
 /* install + offline */
 let deferred=null;
-addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;$("install").hidden=false});
-$("installBtn").onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$("install").hidden=true};
+
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
-if(isIOS&&!standalone){$("install").hidden=false;$("install").querySelector("p").innerHTML="<b>Ilovani o'rnating</b>Safari'da «Ulashish» tugmasini bosing, keyin «Bosh ekranga qo'shish».";$("installBtn").hidden=true}
+if(standalone)$("install").hidden=true;
 const net=()=>$("off").hidden=navigator.onLine;addEventListener("online",net);addEventListener("offline",net);net();
 if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 }
 </script>
+<script src="/install.js?v=1" defer></script>
 </body>
 </html>

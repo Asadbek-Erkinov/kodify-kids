@@ -73,6 +73,7 @@ input{font:700 19px/1.2 'Nunito',sans-serif;border:0;outline:0;padding:14px 14px
     <button class="ghost" id="out">Boshqa hisob bilan kirish</button>
   </div>
 </main>
+<p style="text-align:center;margin:18px 0 0"><button type="button" data-install style="border:0;background:rgba(255,255,255,.18);color:#fff;font:800 16px Nunito,system-ui,sans-serif;padding:12px 20px;border-radius:14px;cursor:pointer">Ilovani telefonga yuklab olish</button></p>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -104,5 +105,6 @@ $("out").onclick=async()=>{await fetch("/api/auth",{method:"POST",credentials:"s
   $("who").style.display="none";$("f").style.display="block";$("phone").focus()};
 </script>
 <script>if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}</script>
+<script src="/install.js?v=1" defer></script>
 </body>
 </html>

@@ -49,6 +49,7 @@ nav .wrap{display:flex;align-items:center;gap:18px}
 .logo:hover .kb{transform:rotate(-12deg) scale(1.08)}
 .logo em{font-style:normal;color:var(--yel)}
 .links{display:flex;gap:6px;margin-left:auto}
+@media (max-width:980px){#navApp{margin-left:auto}}@media (max-width:400px){#navApp .nApp{display:none}#navApp{padding-left:12px;padding-right:12px}}
 .links a{text-decoration:none;font-weight:800;padding:8px 14px;border-radius:12px;transition:background .2s}
 .links a:hover{background:rgba(255,255,255,.16)}
 .me{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.16);border-radius:16px;padding:6px 8px 6px 14px}
@@ -215,6 +216,7 @@ footer a{color:#fff;font-weight:900}
   <nav aria-label="Asosiy"><div class="wrap">
     <a class="logo" href="#top"><span class="kb"><svg width="30" height="30" viewBox="0 0 200 200" aria-hidden="true"><line x1="66" y1="40" x2="66" y2="160" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="70" y1="106" x2="146" y2="44" stroke="#5A2DFF" stroke-width="26" stroke-linecap="round"/><line x1="74" y1="96" x2="146" y2="154" stroke="#FF6A1A" stroke-width="28" stroke-linecap="round"/></svg></span>Kodify <em>Kids</em></a>
     <div class="links"><a href="#oyinlar">O'yinlar</a><a href="#fanlar">Fanlar</a><a href="#otaona">Ota-onalar uchun</a><a href="#narx">Narxlar</a></div>
+    <button class="btn wht" data-install type="button" id="navApp" style="gap:6px"><svg class="ic pu" aria-hidden="true"><use href="/icons/ui.svg#d-download-simple"/></svg><span class="nApp">Yuklab olish</span></button>
     <a class="btn wht" id="navLogin" href="/kirish.html">Kirish</a>
     <span class="me" id="navMe" hidden><span><b id="meName"></b><small id="meDays"></small></span><button id="meOut" type="button">Chiqish</button></span>
   </div></nav>
@@ -225,8 +227,7 @@ footer a{color:#fff;font-weight:900}
       <p class="lead2">Matematika, ingliz va rus tili — 3D shahar, sehrli duel, bog' va qal'a himoyasi kabi qiziqarli o'yinlar ichida.</p>
       <div class="cta"><a class="btn org" href="/royxat.html"><svg class="ic lg" aria-hidden="true"><use href="/icons/ui.svg#rocket-launch"/></svg>Ro'yxatdan o'tish</a><a class="btn line" id="heroLogin" href="/kirish.html">Menda login bor</a></div>
       <div class="trust"><span><svg class="ic t1" aria-hidden="true"><use href="/icons/ui.svg#d-shield-check"/></svg>Reklamasiz</span><span><svg class="ic t2" aria-hidden="true"><use href="/icons/ui.svg#d-device-mobile"/></svg>Telefon va kompyuterda</span><span><svg class="ic t3" aria-hidden="true"><use href="/icons/ui.svg#d-chat-circle-text"/></svg>O'zbekcha</span></div>
-      <button class="btn wht" id="getApp" type="button" style="margin-top:18px"><svg class="ic pu" aria-hidden="true"><use href="/icons/ui.svg#d-download-simple"/></svg>Telefonga ilova sifatida o'rnatish</button>
-      <p id="iosHint" hidden style="margin:10px 0 0;font-size:15px;font-weight:700">iPhone: Safari'da «Ulashish» → «Bosh ekranga qo'shish».</p>
+      <button class="btn wht" id="getApp" data-install type="button" style="margin-top:18px"><svg class="ic pu" aria-hidden="true"><use href="/icons/ui.svg#d-download-simple"/></svg>Ilovani yuklab olish (bepul)</button>
     </div>
     <div class="stage" aria-hidden="true">
       <div class="shot a"><img src="thumbs/shahar.jpg" alt="" width="960" height="600" fetchpriority="high"></div>
@@ -361,12 +362,10 @@ fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).
   if(!u&&j.user&&j.user.status==="pending"){document.getElementById("meName").textContent=j.user.name||"Hisobim";document.getElementById("meDays").textContent="tasdiq kutilmoqda";document.getElementById("navMe").hidden=false;document.getElementById("navLogin").hidden=true}
   if(u){document.getElementById("meName").textContent=u.child||u.name||"Hisobim";document.getElementById("meDays").textContent=u.days+" kun qoldi";document.getElementById("navMe").hidden=false;document.getElementById("navLogin").hidden=true;document.getElementById("heroLogin").hidden=true}
 }).catch(()=>{});
-let defP=null;addEventListener("beforeinstallprompt",e=>{e.preventDefault();defP=e});
-document.getElementById("getApp").onclick=async()=>{if(defP){defP.prompt();await defP.userChoice;defP=null}else if(/iphone|ipad|ipod/i.test(navigator.userAgent))document.getElementById("iosHint").hidden=false;else location.href="/app.html"};
-if(matchMedia("(display-mode: standalone)").matches)document.getElementById("getApp").hidden=true;
 document.getElementById("meOut").onclick=()=>fetch("/api/auth",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({a:"logout"})}).finally(()=>location.reload());
 }
 </script>
 <script>if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}</script>
+<script src="/install.js?v=1" defer></script>
 </body>
 </html>
