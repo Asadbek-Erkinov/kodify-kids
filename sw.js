@@ -1,5 +1,5 @@
 // Kodify Kids service worker: the app opens fast and works on weak internet.
-const V = "kk-v34";
+const V = "kk-v35";
 const SHELL = ["/app.html", "/splash.js", "/i18n.js", "/install.js?v=2", "/kirish.html", "/", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png",
   "/thumbs/shahar.jpg", "/thumbs/duel.jpg", "/thumbs/qala.jpg", "/thumbs/bog.jpg", "/thumbs/obby.jpg", "/thumbs/oyin.png", "/thumbs/poyga.png", "/thumbs/minora.png", "/thumbs/eshiklar.jpg", "/thumbs/sinf.jpg", "/thumbs/maydon.jpg"];
 const CDN = ["cdnjs.cloudflare.com", "cdn.jsdelivr.net", "fonts.googleapis.com", "fonts.gstatic.com", "unpkg.com"];
