@@ -878,7 +878,7 @@ function finish(){if(!H)return;H.phase="end";clearInterval(tick);clearTimeout(as
   const pod=rk.slice(0,3),order=[1,0,2].filter(i=>pod[i]),HH=[230,170,120];
   const podium=`<div class="pod">${order.map(i=>`<div><span class="nm" data-p="${i}">${esc(pod[i].name)}<br><span style="font-size:20px;color:#FFE7A8">${pod[i].t} ochko</span></span><span class="col p${i}" data-p="${i}" data-h="${HH[i]}">${MEDAL(i,"big")}</span></div>`).join("")}</div>`;
   const T=$("fTitle");T.style.animation="none";void T.offsetWidth;T.style.animation="";
-  if(H.mode==="kahoot"){T.textContent="G'oliblar!";B.innerHTML=podium}
+  window.KKJ&&KKJ.win("G'OLIBLAR!");if(H.mode==="kahoot"){T.textContent="G'oliblar!";B.innerHTML=podium}
   else if(H.mode==="boss"){T.innerHTML=H.winner?IC("confetti","color:#FFC531")+" Sinf Bossni yengdi!":"Boss yutdi — keyingi safar albatta!";B.innerHTML=`<p class="cnt" style="font-size:22px">Eng ko'p zarba berganlar:</p>`+podium}
   else{let w=H.winner;if(H.mode==="land"){const cnt=Array(H.teamsN).fill(0);H.cells.forEach(c=>c>=0&&cnt[c]++);w=cnt.indexOf(Math.max(...cnt));if(cnt.filter(n=>n===cnt[w]).length>1)w=-1;B.innerHTML=`<div class="landBar" style="height:46px;font-size:20px">${cnt.map((n,t)=>`<span style="background:${TEAMS[t].c};flex-grow:${n}">${TEAMS[t].n}: ${n}</span>`).join("")}</div>`}
     else{if(w==null)w=H.rope===0?-1:H.rope<0?0:1;B.innerHTML=""}
@@ -919,8 +919,8 @@ function pSync(){if(!P)return;const hp=hostP();if(!hp){if(P.phase&&P.phase!=="en
   if(h.phase==="q"&&(P.qi!==h.qi||P.phase!=="q")){P.phase="q";P.qi=h.qi;P.a=null;P.shownAt=Date.now();pMood("");pQuestion(h)}
   if(h.phase==="reveal"&&(P.phase!=="reveal"||P.rq!==h.qi)){P.phase="reveal";P.rq=h.qi;const ok=r&&r[0];
     if(P.a==null){pMood("badp");pMsg(IC("hourglass-medium"),"Vaqt tugadi",`To'g'ri javob: ${h.q.o[h.ans]}`)}
-    else if(ok){pMood("good");pMsg(IC("d-confetti","color:#FFC531;--ic2:#fff;--ic2o:.5"),"To'g'ri!",`${r[3]}-o'rindasiz`,`<div class="gain" id="pGain">+0</div>`);countUp($("pGain"),0,r[1],900);setTimeout(()=>{const g=$("pGain");if(g)g.textContent="+"+r[1]},950);burst(innerWidth/2,innerHeight/3,60,300);tune([784,988,1319],90)}
-    else{pMood("badp");pMsg(IC("smiley-sad"),"Xato",`To'g'ri javob: ${h.q.o[h.ans]}`);beep(200,.3,"sawtooth")}}
+    else if(ok){pMood("good");window.KKJ&&KKJ.good(null,{text:"To'g'ri!"});pMsg(IC("d-confetti","color:#FFC531;--ic2:#fff;--ic2o:.5"),"To'g'ri!",`${r[3]}-o'rindasiz`,`<div class="gain" id="pGain">+0</div>`);countUp($("pGain"),0,r[1],900);setTimeout(()=>{const g=$("pGain");if(g)g.textContent="+"+r[1]},950);burst(innerWidth/2,innerHeight/3,60,300);tune([784,988,1319],90)}
+    else{pMood("badp");window.KKJ&&KKJ.bad(null);pMsg(IC("smiley-sad"),"Xato",`To'g'ri javob: ${h.q.o[h.ans]}`);beep(200,.3,"sawtooth")}}
   if(h.phase==="end"&&P.phase!=="end"){P.phase="end";const w=h.win;pMood("");
     const top=r&&r[3]<=3;
     if(h.mode==="rope"||h.mode==="land")pMsg(IC("flag-checkered"),"O'yin tugadi!",r?`Siz ${r[3]}-o'rindasiz · ${r[2]} ochko. Natijani ekranda ko'ring!`:"Natijani ekranda ko'ring!");
@@ -935,5 +935,6 @@ function pQuestion(h){const q=h.q;$("pBody").innerHTML=`<div class="pq">${esc(q.
 if(new URLSearchParams(location.search).has("test"))window.__sinf={H:()=>H,P:()=>P,start:()=>$("hStart").click(),next:()=>$("hNext").click(),mode:m=>{const b=document.querySelector(`.mode[data-m=${m}]`);b&&b.click()}};
 }
 </script>
+<script src="../shared/juice.js"></script>
 </body>
 </html>

@@ -81,6 +81,7 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 @media(max-width:560px){.top h1{display:none}.chip{max-width:40vw}.hp{padding:6px 10px;font-size:14px}.round{top:62px}.ans button{font-size:18px;min-height:54px}.code{font-size:52px}}
 @media(orientation:landscape) and (max-height:560px){body{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,36%);grid-template-rows:auto minmax(0,1fr)}.top{grid-column:1/3}.arena{grid-column:1;grid-row:2}.panel{grid-column:2;grid-row:2;border-radius:22px 0 0 0;overflow:auto;justify-content:center}.ans{grid-template-columns:minmax(0,1fr)}.ans button{min-height:42px}}
 </style>
+<script src="../shared/juice.js"></script>
 <script src="/games/shared/xp.js"></script>
 </head>
 <body>
@@ -307,7 +308,7 @@ function matchStartVisual(){showScr(null);resetChars();dispHp={h:100,g:100};sync
 function showQ(){showScr(null);$("count").hidden=true;curQ=genQ(S.qi);answered=false;qShownAt=performance.now();dispHp={h:S.hp.h,g:S.hp.g};syncHp();
  $("qt").textContent=curQ.t;[...$("ans").children].forEach((b,i)=>{b.hidden=i>=curQ.o.length;b.textContent=curQ.o[i]!=null?curQ.o[i]:"";b.disabled=false;b.className=""});
  $("round").hidden=false;$("round").textContent=S.qi+"-raund";$("stat").textContent="Tez va to'g'ri javob ber!";timerOn=true}
-function choose(c){if(!S||!curQ||answered||S.phase!=="q")return;answered=true;if(c>=0&&c===curQ.a)window.KKXP&&KKXP(1);timerOn=false;const ms=Math.min(TL(),Math.round(performance.now()-qShownAt)),a={mid:S.mid,qi:S.qi,c,ms};
+function choose(c){if(!S||!curQ||answered||S.phase!=="q")return;answered=true;if(c>=0&&c===curQ.a)window.KKXP&&KKXP(1);if(c>=0&&window.KKJ)KKJ.pop($("ans").children[c]);timerOn=false;const ms=Math.min(TL(),Math.round(performance.now()-qShownAt)),a={mid:S.mid,qi:S.qi,c,ms};
  [...$("ans").children].forEach((b,i)=>{b.disabled=true;b.classList.add(i===c?"pick":"dim")});
  $("stat").textContent=c<0?"Vaqt tugadi!":"Javobing qabul qilindi! Raqib kutilmoqda...";if(c>=0)beep(600,.06);
  if(mode==="guest"){if(rm)Promise.resolve(rm.presence({role:"guest",name:nameOf(),ch:myCh,a})).catch(()=>{})}
@@ -315,7 +316,7 @@ function choose(c){if(!S||!curQ||answered||S.phase!=="q")return;answered=true;if
 function doReveal(res){timerOn=false;const mk=me(),ok=op(),mine=res[mk],their=res[ok],q=curQ&&shownKey===S.mid+":"+res.qi?curQ:genQ(res.qi),after={h:S.hp.h,g:S.hp.g};
  [...$("ans").children].forEach((b,i)=>{b.disabled=true;b.classList.remove("dim","pick");if(i===res.a)b.classList.add("right");else b.classList.add("dim")});
  const right=q.o[res.a];$("stat").textContent=mine.d?(mine.ms<3500?`Tezkor sehr! ${mine.d} zarba`:`To'g'ri! Sehring ${mine.d} zarba berdi`):mine.c<0?`Vaqt tugadi. To'g'ri javob: ${right}`:`Xato. To'g'ri javob: ${right}`;
- if(mine.d){beep(700,.08);setTimeout(()=>beep(1040,.14),90)}else beep(170,.3,"sawtooth",.07);
+ if(mine.d){beep(700,.08);setTimeout(()=>beep(1040,.14),90);window.KKJ&&KKJ.good($("ans").children[res.a],{text:"-"+mine.d+" HP"});}else{beep(170,.3,"sawtooth",.07);window.KKJ&&KKJ.bad($("ans").children[mine.c]||null);}
  const meC=CH.me,opC=CH.op;
  if(mine.d)cast(meC,opC,mine.d,mine.ms<3500,()=>{dispHp[ok]=after[ok];syncHp()});else fizzle(meC);
  if(their.d)setTimeout(()=>cast(opC,meC,their.d,their.ms<3500,()=>{dispHp[mk]=after[mk];syncHp()}),mine.d?260:0);else fizzle(opC);
@@ -326,7 +327,7 @@ function endVisual(){timerOn=false;$("round").hidden=true;const w=S.win,mk=me();
  setTimeout(()=>{if(S&&S.phase==="end")showEnd(false)},2600)}
 function showEnd(left){timerOn=false;const mk=me(),ok=op(),opName=S&&S.names[ok]||"Raqib";
  if(left){$("eT").textContent=mode==="host"?"Do'sting o'yindan chiqdi":"Ulanish uzildi";$("eS").textContent="Yangi duel uchun menyuga qayt.";$("eStats").innerHTML="";$("bAgain").hidden=true;$("eWait").hidden=true}
- else{const w=S.win;$("eT").textContent=w==="draw"?"Durang!":w===mk?"G'alaba!":`${opName} yutdi`;
+ else{const w=S.win;$("eT").textContent=w==="draw"?"Durang!":w===mk?"G'alaba!":`${opName} yutdi`;if(window.KKJ){if(w===mk)KKJ.win("G'ALABA!","Zo'r sehrgar!");else if(w==="draw")KKJ.banner("DURANG!");else KKJ.lose()}
   $("eS").textContent=w==="draw"?"Ikkalang ham kuchli sehrgarsan!":w===mk?`Sen ${opName}ni yengding. Zo'r sehrgarsan!`:"Mashq qilsang, keyingi safar sen yutasan!";
   const st=S.st[mk];$("eStats").innerHTML=`<div><b>${st.ok}</b><span>to'g'ri javob</span></div><div><b>${S.qi}</b><span>raund</span></div><div><b>${st.best?(st.best/1000).toFixed(1)+" s":"—"}</b><span>eng tez javob</span></div>`;
   $("bAgain").hidden=mode==="guest";$("eWait").hidden=mode!=="guest"}

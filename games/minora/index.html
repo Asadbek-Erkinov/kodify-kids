@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>[hidden]{display:none!important}img{max-width:100%}</style>
 <title>Kodify Minora Jangi</title>
+<script src="../shared/juice.js"></script>
 <script src="/games/shared/xp.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
@@ -379,8 +380,8 @@ function renderReveal(hp){const q=hp.q||{o:[]};const mine=P.ans,ok=mine!=null&&m
  if((P.qi+1)%3===0){const mb=myB(),oth=Math.max(0,...net.players().filter(p=>!(p.isMe&&p.sameTab)).map(p=>p.presence.b|0));if(mb>0&&mb>oth){setB(mb-1);toast(t("wind"))}}
  if(!ok)P.streak=0;
  if(mine==null){$("pMain").innerHTML=`<div class="fbig bad">${t("late")}</div>`+html+boardHTML();return}
- if(!ok){setB(myB()-1);beep(170,.35,"sawtooth");$("pMain").innerHTML=`<div class="fbig bad">${t("wrong")}</div><div class="info">${t("wrongS")}</div>`+html+boardHTML();return}
- {P.streak=(P.streak|0)+1;window.KKXP&&KKXP(1);let bonus=0;if(P.streak%3===0){bonus+=3;toast(t("streak3"))}
+ if(!ok){setB(myB()-1);window.KKJ&&KKJ.bad(null);beep(170,.35,"sawtooth");$("pMain").innerHTML=`<div class="fbig bad">${t("wrong")}</div><div class="info">${t("wrongS")}</div>`+html+boardHTML();return}
+ {P.streak=(P.streak|0)+1;window.KKXP&&KKXP(1);window.KKJ&&KKJ.good(null,{text:"+1 g'isht"});let bonus=0;if(P.streak%3===0){bonus+=3;toast(t("streak3"))}
   const corr=net.players().filter(p=>p.presence.a&&p.presence.a.qi===P.qi&&p.presence.a.c===hp.ans).map(p=>({me:p.isMe&&p.sameTab,ms:p.presence.a.ms==null?1e9:p.presence.a.ms}));
   if(corr.length>1){const mn=Math.min(...corr.map(c=>c.ms)),f=corr.filter(c=>c.ms===mn);if(f.length===1&&f[0].me){bonus+=1;toast(t("fast"))}}
   if(bonus)setB(myB()+bonus)}
@@ -412,7 +413,7 @@ function botsReveal(){sim.bots.forEach(b=>{clearTimeout(b.tm);const a=b.p.a;if(!
 function botHit(peer,k){const b=sim.bots.find(x=>x.peer===peer);if(!b)return;if(b.p.sh){b.p=Object.assign({},b.p,{sh:false});changed();return}if(k==="zap"){b.p=Object.assign({},b.p,{b:Math.max(0,(b.p.b|0)-2)});changed()}}
 
 /* ---------- results ---------- */
-function showResults(list,me){const L=ranked(list);const pod=[L[1],L[0],L[2]],hs=[110,150,80],cl=["#B0BEC5","#FFC531","#D7894A"];
+function showResults(list,me){try{const pos=list.findIndex(x=>x===me||x.me||x.isMe)+1;if(window.KKJ)pos===1?KKJ.win("MINORA CHEMPIONI!"):KKJ.win("O'YIN TUGADI!",pos?pos+"-o'rin":"")}catch(e){}const L=ranked(list);const pod=[L[1],L[0],L[2]],hs=[110,150,80],cl=["#B0BEC5","#FFC531","#D7894A"];
  $("podium").innerHTML=pod.map((p,i)=>p?`<div class="pod"><div class="who">${esc(p.name||"?")}</div><div class="blk" style="height:${hs[i]}px;background:${cl[i]}">${[2,1,3][i]}</div></div>`:"<div></div>").join("");
  $("resList").innerHTML=L.map((p,i)=>`<div class="row ${p.me?"me":""}"><span>${i+1}</span><span>${esc(p.name||"?")}</span><span>${p.b|0} ${t("bricks")}</span></div>`).join("");
  show("results");[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,i===3?.4:.15),i*160))}
