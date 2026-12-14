@@ -442,9 +442,10 @@ function fx(o){scene.add(o.m);o.t=0;FX.push(o);return o}
 function updateFX(dt){for(let k=FX.length-1;k>=0;k--){const f=FX[k];f.t+=dt;const q=Math.min(1,f.t/f.life);if(f.up)f.up(f,q,dt);if(q>=1){scene.remove(f.m);FX.splice(k,1)}}}
 const ADD=c=>new THREE.MeshBasicMaterial({color:c,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
 const G_SPH=new THREE.SphereGeometry(1,20,14),G_RING=new THREE.RingGeometry(.82,1,48);
-function fireball(x,y,z,col,size){
- fx({m:new THREE.Mesh(G_SPH,ADD(col)),life:.55,up:(f,q)=>{f.m.position.set(x,y,z);f.m.scale.setScalar(size*(.35+q*1.1));f.m.material.opacity=(1-q)*.9}});
- fx({m:new THREE.Mesh(G_SPH,ADD(0xFFF3C4)),life:.28,up:(f,q)=>{f.m.position.set(x,y,z);f.m.scale.setScalar(size*(.2+q*.6));f.m.material.opacity=(1-q)}});
+const camFade=(x,z,r)=>{const d=Math.hypot(cam.position.x-x,cam.position.z-z);return Math.max(0,Math.min(1,(d-r*.6)/(r*1.6)))};
+function fireball(x,y,z,col,size){const cf=camFade(x,z,size*1.6);if(cf<=.02)size*=.6;
+ fx({m:new THREE.Mesh(G_SPH,ADD(col)),life:.55,up:(f,q)=>{f.m.position.set(x,y,z);f.m.scale.setScalar(size*(.35+q*1.1));f.m.material.opacity=(1-q)*.9*Math.max(.15,camFade(x,z,size*1.6))}});
+ fx({m:new THREE.Mesh(G_SPH,ADD(0xFFF3C4)),life:.28,up:(f,q)=>{f.m.position.set(x,y,z);f.m.scale.setScalar(size*(.2+q*.6));f.m.material.opacity=(1-q)*Math.max(.15,camFade(x,z,size*1.6))}});
  fx({m:new THREE.Mesh(G_RING,ADD(col)),life:.6,up:(f,q)=>{f.m.position.set(x,.15,z);f.m.rotation.x=-Math.PI/2;f.m.scale.setScalar(size*(.4+q*2.4));f.m.material.opacity=(1-q)*.8}})}
 function updatePuffs(dt){for(const p of PUFF){if(!p.live)continue;p.t+=dt;const k=p.t/p.life;if(k>=1){p.live=0;p.m.visible=false;continue}p.m.position.x+=p.v[0]*dt;p.m.position.y+=p.v[1]*dt;p.m.position.z+=p.v[2]*dt;p.v[1]-=p.g*dt;p.m.scale.setScalar(p.s*(.6+k));p.m.material.opacity=(1-k)*.85;const dc=p.m.position.distanceTo(cam.position);if(dc<4)p.m.material.opacity*=dc/4}}
 function explode(x,z,col){fireball(x,1,z,col,2.2);for(let n=0;n<14;n++)puff(x,1,z,n%3?0xFFD27A:col,.5,rnd(-11,11),rnd(4,12),rnd(-11,11),.55,1,14);
