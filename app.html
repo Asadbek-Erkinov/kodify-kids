@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script src="/splash.js"></script>
+<script src="/i18n.js"></script>
 <title>Kodify Kids</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#5A2DFF">
@@ -169,6 +170,38 @@ main{margin-top:-52px;position:relative;z-index:2;display:block}
 .parent b{display:block;font:800 19px 'Baloo 2',sans-serif;color:var(--deep)}
 .parent span{font-weight:700;font-size:13px;color:#8A5A3C}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.kk-rm *{animation:none!important;transition:none!important}
+/* night theme */
+:root[data-theme=dark]{--deep:#EDE8FF;--ink:#EDE8FF;--mut:#A9A2D6;--soft:#2A2156;--bg:#120A33;--line:#2E2560}
+:root[data-theme=dark] body{background:var(--bg)}
+:root[data-theme=dark] :is(.goal,.card,.big,.game,.lgList,.lgTiers div,.page-h,.chips button,.btn.soft,.set .row,.set .grp){background:#1D1450;color:var(--ink)}
+:root[data-theme=dark] .tabs{background:rgba(29,20,80,.92)}
+:root[data-theme=dark] .tabs button{color:#8F88C2}
+:root[data-theme=dark] .chips button[aria-pressed=true]{background:#7B4DFF;color:#fff}
+:root[data-theme=dark] .big b,:root[data-theme=dark] .goal h3{color:var(--ink)}
+:root[data-theme=dark] .lgRow{border-color:var(--line)}:root[data-theme=dark] .lgRow.me{background:#3A2C10}
+:root[data-theme=dark] .kv{border-color:var(--line)}
+:root[data-theme=dark] .parent{background:linear-gradient(135deg,#3A2216,#4A2A16)}:root[data-theme=dark] .parent span{color:#E7B99A}
+:root[data-theme=dark] .ring circle:first-child{stroke:#2A2156}
+/* settings */
+.set{display:flex;flex-direction:column;gap:14px}
+.set .grp{background:#fff;border-radius:var(--r);padding:6px 16px;box-shadow:0 8px 24px rgba(60,20,180,.08)}
+.set h3{font-size:15px;color:var(--mut);margin:12px 4px -4px;font-family:'Nunito',sans-serif;font-weight:800}
+.set .row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;min-height:60px;padding:8px 0;border-top:1px solid var(--line)}
+.set .grp>.row:first-child{border-top:0}
+.set .row .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+.set .row .ico .ic{width:22px;height:22px}
+.set .row .lb{flex:1;font-weight:800;color:var(--deep)}.set .row .lb small{display:block;font-weight:700;font-size:12px;color:var(--mut)}
+.seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:10px;font:800 14px 'Nunito',sans-serif;color:var(--mut);cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 2px 6px rgba(60,20,180,.15)}
+:root[data-theme=dark] .seg button[aria-pressed=true]{background:#7B4DFF;color:#fff}
+.sw{position:relative;width:54px;height:32px;border-radius:99px;background:#CFC8EE;border:0;cursor:pointer;flex:none;transition:background .2s}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
+.sw[aria-checked=true]{background:#22C55E}.sw[aria-checked=true]:after{transform:translateX(22px)}
+.set .row.lk{text-decoration:none;cursor:pointer}
+.seg button:focus-visible,.sw:focus-visible{outline:3px solid #FFC531;outline-offset:2px}
+.tabs button{font-size:11px}
 </style>
 </head>
 <body>
@@ -231,6 +264,37 @@ main{margin-top:-52px;position:relative;z-index:2;display:block}
     <a class="btn soft" href="https://t.me/kodify_kids" target="_blank" rel="noopener">Telegram kanalimiz: @kodify_kids</a>
     <a class="btn soft" href="/">Saytni ochish</a>
   </section>
+  <section class="view" id="v-set" aria-label="Sozlamalar">
+    <h1 class="page-h">Sozlamalar</h1>
+    <div class="set">
+      <h3>Til</h3>
+      <div class="grp"><div class="row"><span class="ico" style="background:#5A2DFF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-translate"/></svg></span><div class="lb">Til<small>Tilni almashtirish sahifani qayta ochadi</small></div></div>
+        <div class="row" style="border:0;padding-top:0"><div class="seg" data-k="kk-lang"><button data-v="uz">O'zbekcha</button><button data-v="ru">Русский</button><button data-v="en">English</button></div></div></div>
+      <h3>Ko'rinish</h3>
+      <div class="grp"><div class="row"><span class="ico" style="background:#6A3BFF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-moon"/></svg></span><div class="lb">Ko'rinish</div></div>
+        <div class="row" style="border:0;padding-top:0"><div class="seg" data-k="kk-theme"><button data-v="light">Kunduzgi</button><button data-v="dark">Tungi</button><button data-v="auto">Avtomatik</button></div></div>
+        <div class="row"><span class="ico" style="background:#38B6FF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-text-aa"/></svg></span><div class="lb">Matn o'lchami</div><div class="seg" data-k="kk-zoom"><button data-v="0.92">Kichik</button><button data-v="1">O'rta</button><button data-v="1.12">Katta</button></div></div></div>
+      <h3>Ovoz va harakat</h3>
+      <div class="grp">
+        <div class="row"><span class="ico" style="background:#FF6A1A"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-speaker-high"/></svg></span><div class="lb">O'yin ovozlari</div><button class="sw" role="switch" data-k="kk-sound" aria-label="O'yin ovozlari"></button></div>
+        <div class="row"><span class="ico" style="background:#E8408E"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-vibrate"/></svg></span><div class="lb">Tebranish</div><button class="sw" role="switch" data-k="kk-vib" aria-label="Tebranish"></button></div>
+        <div class="row"><span class="ico" style="background:#16A34A"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-sparkle"/></svg></span><div class="lb">Animatsiyalarni kamaytirish</div><button class="sw" role="switch" data-k="kk-motion" data-on="reduce" aria-label="Animatsiyalarni kamaytirish"></button></div></div>
+      <h3>Bola</h3>
+      <div class="grp"><div class="row"><span class="ico" style="background:#FFC531"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-baby"/></svg></span><div class="lb">Yosh guruhi<small>Savollar shu yoshga moslanadi</small></div></div>
+        <div class="row" style="border:0;padding-top:0"><div class="seg" data-k="kodify-age"><button data-v="6">6–7</button><button data-v="8">8–10</button><button data-v="11">11–12</button></div></div>
+        <a class="row lk" href="/ota-ona.html"><span class="ico" style="background:#FF6A1A"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-chart-bar"/></svg></span><div class="lb">Ota-ona kabineti<small>Ota-ona kabineti, natijalar va vaqt chegarasi</small></div><svg class="ic" style="color:var(--mut)" aria-hidden="true"><use href="/icons/ui.svg#caret-right"/></svg></a></div>
+      <h3>Ilova</h3>
+      <div class="grp">
+        <button class="row lk" id="setInstall" data-install style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;text-align:left"><span class="ico" style="background:#5A2DFF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-download-simple"/></svg></span><div class="lb">Ilovani o'rnatish</div></button>
+        <button class="row lk" id="setUpd" style="width:100%;border-left:0;border-right:0;border-bottom:0;background:none;font:inherit;text-align:left"><span class="ico" style="background:#16A34A"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-arrows-clockwise"/></svg></span><div class="lb">Ilovani yangilash<small id="setUpdS">Eng so'nggi versiyani yuklaydi</small></div></button></div>
+      <h3>Yordam</h3>
+      <div class="grp">
+        <a class="row lk" href="https://t.me/kodify_admin" target="_blank" rel="noopener"><span class="ico" style="background:#38B6FF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-chat-circle-text"/></svg></span><div class="lb">Admin bilan bog'lanish<small>t.me/kodify_admin</small></div></a>
+        <a class="row lk" href="https://t.me/kodify_kids" target="_blank" rel="noopener"><span class="ico" style="background:#229ED9"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-telegram-logo"/></svg></span><div class="lb">Telegram kanal<small>@kodify_kids</small></div></a>
+        <div class="row"><span class="ico" style="background:#8A84AD"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-info"/></svg></span><div class="lb">Versiya<small id="setVer">—</small></div></div></div>
+      <p style="margin:0 4px;font-weight:700;color:var(--mut);font-size:13px" id="setNote" hidden>O'yinlar ichidagi ba'zi matnlar hozircha o'zbekcha qoladi</p>
+    </div>
+  </section>
 </main>
 
 <nav class="tabs" aria-label="Menyu">
@@ -238,6 +302,7 @@ main{margin-top:-52px;position:relative;z-index:2;display:block}
   <button data-v="games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="6"/><path d="M6 12h4M8 10v4"/></svg>O'yinlar</button>
   <button data-v="league"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a4 4 0 0 1-4 4M7 5H4v2a4 4 0 0 0 4 4"/></svg>Liga</button>
   <button data-v="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Hisob</button>
+  <button data-v="set"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><use href="/icons/ui.svg#gear-six"/></svg>Sozlamalar</button>
 </nav>
 <div class="off" id="off" hidden>Internet yo'q — saqlangan o'yinlar ochiladi</div>
 
@@ -259,32 +324,33 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 $("played").textContent=LS.get("kk_played",0);
-const TAG=g=>g.f.includes("class")?'<span class="tag cl">Sinf</span>':g.f.includes("online")?'<span class="tag on">Online</span>':/Yangi/.test(g.badge||"")?'<span class="tag nw">Yangi</span>':"";
-function card(g,i){const sub=g.tags.slice(0,2).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="400" height="400">${TAG(g)}</div><div class="bd"><b>${esc(g.t)}</b><small>${esc(sub)}</small></div></a>`}
-function big(g){return `<a class="big game-l" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy">${TAG(g)}</div><div class="bd"><b>${esc(g.t)}</b><p>${esc(g.d)}</p></div></a>`}
+const T=KKI.t;
+const TAG=g=>g.f.includes("class")?`<span class="tag cl">${T("Sinf")}</span>`:g.f.includes("online")?`<span class="tag on">${T("Online")}</span>`:/Yangi/.test(g.badge||"")?`<span class="tag nw">${T("Yangi")}</span>`:"";
+function card(g,i){const sub=g.tags.slice(0,2).map(x=>T(x)).join(" · ");return `<a class="game" href="${g.href}" data-id="${g.id}" style="animation-delay:${Math.min(i,12)*40}ms"><div class="th"><img src="/${g.img}" alt="" loading="lazy" width="400" height="400">${TAG(g)}</div><div class="bd"><b>${esc(T(g.t))}</b><small>${esc(sub)}</small></div></a>`}
+function big(g){return `<a class="big game-l" href="${g.href}" data-id="${g.id}"><div class="th"><img src="/${g.img}" alt="" loading="lazy">${TAG(g)}</div><div class="bd"><b>${esc(T(g.t))}</b><p>${esc(T(g.d))}</p></div></a>`}
 const track=root=>root.querySelectorAll("a[data-id]").forEach(a=>a.onclick=()=>{LS.set("kk_last",a.dataset.id);LS.set("kk_played",LS.get("kk_played",0)+1)});
 function draw(el,list){el.innerHTML=list.map(card).join("");track(el)}
 draw($("homeGames"),GAMES);draw($("allGames"),GAMES);
 $("pop").innerHTML=["shahar","maydon","duel","oyin","eshiklar"].map(id=>big(GAMES.find(g=>g.id===id))).join("");track($("pop"));
 document.querySelectorAll(".chips button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".chips button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw($("allGames"),GAMES.filter(g=>b.dataset.f==="all"||g.f.includes(b.dataset.f)))});
 const last=GAMES.find(g=>g.id===LS.get("kk_last",""));
-{const g=last||GAMES.find(x=>x.id===["shahar","maydon","duel","eshiklar"][new Date().getDay()%4]);$("cont").href=g.href;$("contImg").src="/"+g.img;$("contName").textContent=g.t;$("contTag").textContent=last?"Davom ettirish":"Bugungi tavsiya";$("cont").onclick=()=>{LS.set("kk_last",g.id);LS.set("kk_played",LS.get("kk_played",0)+1)}}
+{const g=last||GAMES.find(x=>x.id===["shahar","maydon","duel","eshiklar"][new Date().getDay()%4]);$("cont").href=g.href;$("contImg").src="/"+g.img;$("contName").textContent=T(g.t);$("contTag").textContent=T(last?"Davom ettirish":"Bugungi tavsiya");$("cont").onclick=()=>{LS.set("kk_last",g.id);LS.set("kk_played",LS.get("kk_played",0)+1)}}
 /* daily goal: 10 correct answers (100 XP) */
 function goal(xp){const n=Math.min(10,Math.round((xp||0)/10)),C=2*Math.PI*31;$("goalArc").setAttribute("stroke-dasharray",`${C*n/10} ${C}`);$("goalNum").textContent=n+"/10";$("goalBar").innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<n?"on":""}"></i>`).join("");
- $("goalT").textContent=n>=10?"Maqsad bajarildi!":n?"Zo'r ketyapsan!":"Bugungi maqsad";$("goalP").textContent=n>=10?"Bugun 10 ta to'g'ri javob — barakalla!":`Yana ${10-n} ta to'g'ri javob qoldi`}
+ $("goalT").textContent=T(n>=10?"Maqsad bajarildi!":n?"Zo'r ketyapsan!":"Bugungi maqsad");$("goalP").textContent=n>=10?T("Bugun 10 ta to'g'ri javob — barakalla!"):T("Yana {n} ta to'g'ri javob qoldi",{n:10-n})}
 goal(0);
 document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const f=b.dataset.go;if(f==="league")return show("league");show("games");const c=document.querySelector(`.chips button[data-f="${f}"]`);if(c)c.click()});
 /* tabs */
 function show(v){document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));document.querySelectorAll(".tabs button").forEach(x=>{if(x.dataset.v===v)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current")});scrollTo(0,0);history.replaceState(null,"","#"+v)}
 document.querySelectorAll(".tabs button").forEach(x=>x.onclick=()=>show(x.dataset.v));
-if(["games","league","me"].includes(location.hash.slice(1)))show(location.hash.slice(1));
+if(["games","league","me","set"].includes(location.hash.slice(1)))show(location.hash.slice(1));
 /* streak + weekly league (server) */
 const MI=(c,n)=>`<svg class="ic" style="color:${c};--ic2:#fff;--ic2o:.5" aria-hidden="true"><use href="/icons/ui.svg#d-${n}"/></svg>`;
 const FIRE='<svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hidden="true"><use href="/icons/ui.svg#d-fire"/></svg>';
 const TI=[MI("#CD7F32","medal"),MI("#9CA3AF","medal"),MI("#E8A400","medal"),MI("#38B6FF","diamond")],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
 function league(j){
-  $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=j.playedToday?"kunlik seriya":"bugun o'ynab saqla!";
-  $("played").textContent=j.weekXp;$("playedTxt").textContent="XP bu hafta";goal(j.todayXp);
+  $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=T(j.playedToday?"kunlik seriya":"bugun o'ynab saqla!");
+  $("played").textContent=j.weekXp;$("playedTxt").textContent=T("XP bu hafta");goal(j.todayXp);
   $("lgPill").innerHTML=TI[j.tier]+(j.rank?" "+j.rank:"");$("lgPillTxt").textContent=j.tierName+" ligasi";
   $("skTitle").innerHTML=j.streak?(j.playedToday?`${FIRE} ${j.streak} kunlik seriya! Ertaga ham qayt.`:`${FIRE} ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
   const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]);
@@ -298,7 +364,7 @@ function league(j){
 }
 fetch("/api/xp",{credentials:"same-origin",cache:"no-store"}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.configured)league(j);else{$("lgInfo").innerHTML="<b>Liga</b>Liga kirgan foydalanuvchilar uchun ishlaydi."}}).catch(()=>{});
 /* account */
-const h=new Date().getHours();$("greet").textContent=(h<11?"Xayrli tong,":h<18?"Xayrli kun,":"Xayrli kech,");
+const h=new Date().getHours();$("greet").textContent=T(h<11?"Xayrli tong,":h<18?"Xayrli kun,":"Xayrli kech,");
 fetch("/api/auth?a=me",{credentials:"same-origin"}).then(r=>r.ok?r.json():null).then(j=>{
   if(!j)return;
   if(!j.configured){$("nm").textContent="Kodify Kids";return}
@@ -316,6 +382,27 @@ let deferred=null;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent),standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
 if(standalone||/KodifyKidsApp/.test(navigator.userAgent))$("install").hidden=true;
 const net=()=>$("off").hidden=navigator.onLine;addEventListener("online",net);addEventListener("offline",net);net();
+/* ---------- settings ---------- */
+{const G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+ const DEF={"kk-lang":"uz","kk-theme":"auto","kk-zoom":"1","kodify-age":"8"};
+ const html=document.documentElement;
+ function theme(){const v=G("kk-theme")||"auto";
+  const dark=v==="dark"||(v==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);html.setAttribute("data-theme",dark?"dark":"light");const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#120A33":"#5A2DFF"}
+ function zoom(){const z=+(G("kk-zoom")||1);document.querySelector("main").style.zoom=z===1?"":z}
+ function sync(){document.querySelectorAll(".seg[data-k]").forEach(sg=>{const v=G(sg.dataset.k)||DEF[sg.dataset.k];sg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v))});
+  document.querySelectorAll(".sw[data-k]").forEach(w=>{const k=w.dataset.k,on=w.dataset.on?G(k)===w.dataset.on:G(k)!=="off";w.setAttribute("aria-checked",on)})}
+ document.querySelectorAll(".seg[data-k]").forEach(sg=>sg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=sg.dataset.k;S(k,b.dataset.v);sync();
+  if(k==="kk-lang")location.reload();else if(k==="kk-theme")theme();else if(k==="kk-zoom")zoom()}));
+ document.querySelectorAll(".sw[data-k]").forEach(w=>w.addEventListener("click",()=>{const k=w.dataset.k,on=w.getAttribute("aria-checked")!=="true";
+  if(w.dataset.on)S(k,on?w.dataset.on:null);else S(k,on?null:"off");sync();if(k==="kk-motion")html.classList.toggle("kk-rm",on);if(k==="kk-vib"&&on&&navigator.vibrate)try{navigator.vibrate(30)}catch(e){}}));
+ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",theme);
+ theme();zoom();sync();
+ if(standalone||/KodifyKidsApp/.test(navigator.userAgent))$("setInstall").hidden=true;
+ $("setNote").hidden=KKI.lang==="uz";
+ $("setUpd").onclick=async()=>{$("setUpdS").textContent=T("Yangilanmoqda…");try{const ks=await caches.keys();await Promise.all(ks.map(k=>caches.delete(k)));const rs=await navigator.serviceWorker?.getRegistrations?.();if(rs)await Promise.all(rs.map(r=>r.update().catch(()=>{})))}catch(e){}try{sessionStorage.removeItem("kk-splash")}catch(e){}location.reload()};
+ (async()=>{try{const ks=await caches.keys();$("setVer").textContent=(ks.find(k=>/^kk-v/.test(k))||"kk").replace("kk-v","1.")+" · "+(KKI.lang.toUpperCase())}catch(e){$("setVer").textContent="1.0"}})();
+}
+KKI.apply(document.body);
 if("serviceWorker"in navigator){navigator.serviceWorker.register("/sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{})})}).catch(()=>{});let had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!sessionStorage.kkUpd){sessionStorage.kkUpd=1;location.reload()}had=true})}
 }
 </script>

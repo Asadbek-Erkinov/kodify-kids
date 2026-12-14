@@ -1,13 +1,32 @@
 /* Kodify Kids loading screen ("Raketa"): logo drops in, letters pop, a rocket flies along the bar.
    Put <script src="/splash.js"></script> at the top of <head>. It stays until the page has loaded
    (at least ~1.6 s so the animation can play, at most 9 s). On app.html it shows once per visit. */
+/* device settings from the Settings tab, applied on every page before it draws */
+(function () {
+  function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  var html = document.documentElement, th = g("kk-theme");
+  if (th === "dark" || th === "light") html.setAttribute("data-theme", th);
+  else if (/\/app\.html$/.test(location.pathname) && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) html.setAttribute("data-theme", "dark");
+  if (g("kk-motion") === "reduce") { html.classList.add("kk-rm"); window.KK_RM = true; }
+  if (g("kk-vib") === "off") try { navigator.vibrate = function () { return false; }; } catch (e) {}
+  if (g("kk-sound") === "off") {
+    /* games play sound through Web Audio, speech and <audio>: route all of it to silence */
+    ["AudioContext", "webkitAudioContext"].forEach(function (n) {
+      var A = window[n]; if (!A) return;
+      var W = function () { var c = new (Function.prototype.bind.apply(A, [null].concat([].slice.call(arguments))))(); try { var gn = c.createGain(); gn.gain.value = 0; gn.connect(c.destination); Object.defineProperty(c, "destination", { value: gn }); } catch (e) {} return c; };
+      W.prototype = A.prototype; window[n] = W;
+    });
+    try { if (window.speechSynthesis) window.speechSynthesis.speak = function () {}; } catch (e) {}
+    document.addEventListener("play", function (e) { if (e.target && e.target.muted === false) e.target.muted = true; }, true);
+  }
+})();
 (function () {
   try {
     var path = location.pathname;
     if (/[?&]test\b/.test(location.search)) return;
     if (/\/app\.html$/.test(path)) { if (sessionStorage.getItem("kk-splash")) return; sessionStorage.setItem("kk-splash", "1"); }
   } catch (e) {}
-  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var RM = window.KK_RM || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var MIN = RM ? 400 : 1700, t0 = Date.now(), done = false;
   var css = "#kks{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;" +
     "background:radial-gradient(120% 70% at 80% 0%,#9B6BFF,transparent 60%),linear-gradient(165deg,#6A3BFF,#3A14C9);color:#fff;font-family:'Baloo 2','Nunito',system-ui,sans-serif;transition:opacity .45s,transform .45s}" +

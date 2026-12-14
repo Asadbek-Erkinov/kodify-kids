@@ -7,7 +7,7 @@
    One full-screen canvas, drawn only while particles are alive. Respects prefers-reduced-motion. */
 (function () {
   if (window.KKJ) return;
-  var RM = matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var RM = window.KK_RM || (matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   var cv, cx, P = [], raf = 0, last = 0, combo = 0, comboT = 0, DPR = Math.min(2, window.devicePixelRatio || 1);
   var COLS = ["#FFC531", "#FF6A1A", "#5A2DFF", "#22C55E", "#38B6FF", "#FF4FA3", "#FFFFFF"];
 
