@@ -55,16 +55,22 @@ public class MainActivity extends Activity {
         cm.setAcceptThirdPartyCookies(web, true);
 
         web.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
-                Uri u = r.getUrl();
+            boolean route(Uri u) {
                 if ("https".equals(u.getScheme()) && HOST.equals(u.getHost())) return false;
                 openOutside(u);
                 return true;
             }
-            @Override
+            @SuppressLint("NewApi") @Override
+            public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return route(r.getUrl()); }
+            @SuppressWarnings("deprecation") @Override  // Android 5-6
+            public boolean shouldOverrideUrlLoading(WebView v, String url) { return route(Uri.parse(url)); }
+            @SuppressLint("NewApi") @Override
             public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e) {
                 if (r.isForMainFrame()) v.loadDataWithBaseURL(null, OFFLINE, "text/html", "utf-8", null);
+            }
+            @SuppressWarnings("deprecation") @Override  // Android 5 (6+ uses the method above)
+            public void onReceivedError(WebView v, int code, String desc, String url) {
+                if (android.os.Build.VERSION.SDK_INT < 23) v.loadDataWithBaseURL(null, OFFLINE, "text/html", "utf-8", null);
             }
             @Override
             public void onPageFinished(WebView v, String url) { CookieManager.getInstance().flush(); }

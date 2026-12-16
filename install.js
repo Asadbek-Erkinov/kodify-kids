@@ -142,7 +142,8 @@
       '<p>Kodify Kids ilovasi (APK, juda kichik fayl) telefoningizga yuklanmoqda.</p><ol>' +
       '<li><span>Yuklab bo\'lingach, pastdagi xabarnomada yoki «Yuklanmalar»da <b>KodifyKids.apk</b> ni bosing</span></li>' +
       '<li><span>Telefon so\'rasa: <b>«Sozlamalar»</b> → <b>«Shu manbadan ruxsat berish»</b> ni yoqing (bir marta)</span></li>' +
-      '<li><span><b>«O\'rnatish»</b> ni bosing — ekranda Kodify Kids belgisi paydo bo\'ladi</span></li></ol>' +
+      '<li><span><b>«O\'rnatish»</b> ni bosing. «Play Protect» ogohlantirsa: <b>«Batafsil» → «Baribir o\'rnatish»</b></span></li></ol>' +
+      '<p style="margin:0 0 4px;font-size:14px">«Ilova o\'rnatilmadi» chiqsa: eski Kodify Kids ilovasini o\'chirib, qayta o\'rnating. Fayl ochilmasa, saytni <b>Chrome</b>\'da oching.</p>' +
       '<a class="bt or" href="' + APK + '" download>Qayta yuklab olish</a>' +
       (deferred ? '<button class="bt sf" data-kki-pwa>Yoki brauzer orqali o\'rnatish</button>' : ''));
     var b = bg && bg.querySelector("[data-kki-pwa]");
