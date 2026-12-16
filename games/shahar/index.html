@@ -166,6 +166,23 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 @media(max-width:400px){.rtv{display:none}.rtable{left:auto;right:6%}.room{height:104px}}
 @media(max-width:640px){.top select{display:none}.tage{display:flex}.chip{padding:6px 10px}.chip.onl .code{display:none}.box{padding:14px}.box h2{font-size:24px}.opts button{font-size:19px}.it{min-width:84px}.it svg{width:46px;height:46px}.mm{width:112px;height:112px}.tasks{width:min(230px,calc(100vw - 142px))}}
 @media(pointer:fine){.joy{display:none}}
+/* car controls like in Poyga maydoni: steering buttons on the left, pedals on the right */
+.drv{position:fixed;z-index:9;bottom:calc(20px + env(safe-area-inset-bottom,0px));display:none;gap:12px;align-items:flex-end;touch-action:none}
+.drv.l{left:max(16px,env(safe-area-inset-left,0px))}.drv.r{right:max(16px,env(safe-area-inset-right,0px))}
+body.driving .drv{display:flex}body.driving .joy{display:none!important}body.driving #bSay,body.driving #bJump{display:none}
+body.driving .btns{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+@media(pointer:fine){body.driving .drv{display:none}body.driving .btns{bottom:calc(20px + env(safe-area-inset-bottom,0px))}}
+.tb{position:relative;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;color:#fff;touch-action:none;border:0;padding:0;-webkit-user-select:none;user-select:none;
+ background:linear-gradient(180deg,rgba(30,18,80,.55),rgba(30,18,80,.35));box-shadow:inset 0 2px 0 rgba(255,255,255,.4),inset 0 -4px 0 rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.3);backdrop-filter:blur(6px);transition:transform .08s,filter .08s}
+.tb svg{width:42px;height:42px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.tb.on{transform:translateY(3px) scale(.95);filter:brightness(1.3)}
+.ped{width:76px;height:104px;border-radius:18px 18px 22px 22px;flex-direction:column;gap:2px;font:900 12px/1 'Nunito',sans-serif;letter-spacing:.6px;transform-origin:50% 100%;display:flex;align-items:center;justify-content:center}
+.ped:before{content:"";position:absolute;inset:8px 10px 26px;border-radius:10px;background:repeating-linear-gradient(180deg,rgba(0,0,0,.28) 0 5px,rgba(255,255,255,.12) 5px 9px)}
+.ped svg{position:relative;width:30px;height:30px}.ped span{position:relative;margin-top:4px}
+.ped.brake{width:94px;height:76px;background:linear-gradient(180deg,#FF6B6B,#C81E3A);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -5px 0 #8E0F25,0 6px 16px rgba(200,30,58,.45)}
+.ped.gas{background:linear-gradient(180deg,#5EF0A0,#12A35A);box-shadow:inset 0 2px 0 rgba(255,255,255,.5),inset 0 -5px 0 #0B6E3C,0 6px 16px rgba(18,163,90,.45)}
+.ped.on{transform:perspective(200px) rotateX(18deg) translateY(2px);filter:brightness(1.15)}
+@media(max-width:380px){.tb{width:72px;height:72px}.ped{width:64px;height:90px}.ped.brake{width:78px;height:66px}}
 @media(prefers-reduced-motion:reduce){.act,.chip.bump{animation:none}}
 @media(pointer:coarse){.keys{display:none}}
 @media(max-height:520px) and (orientation:landscape){.tasks{display:none}.mm{width:100px;height:100px}}
@@ -186,6 +203,8 @@ select{font:800 15px 'Nunito',sans-serif;border-radius:999px;border:0;padding:8p
 <div class="tasks" id="tasks"><button class="th" id="tasksT"><span>Bugungi vazifalar</span><b id="tasksN">0/4</b></button><ul id="tasksL"></ul><label class="tage">Yosh: <select class="agesel" aria-label="Yosh"></select></label></div>
 <canvas class="mm" id="mm" width="300" height="300" aria-label="Shahar xaritasi"></canvas>
 <div class="joy" id="joy"><div class="knob" id="knob"></div></div>
+<div class="drv l" aria-label="Rul"><button class="tb" id="dL" aria-label="Chapga"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button class="tb" id="dR" aria-label="O'ngga"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div class="drv r" aria-label="Pedallar"><button class="tb ped brake" id="dB" aria-label="Tormoz"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><circle cx="12" cy="12" r="7"/><path d="M12 8.5v4"/><circle cx="12" cy="15.6" r=".4" fill="#fff"/></svg><span>TORMOZ</span></button><button class="tb ped gas" id="dG" aria-label="Gaz"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l6-6 6 6"/><path d="M6 19l6-6 6 6" opacity=".55"/></svg><span>GAZ</span></button></div>
 <div class="btns">
   <button class="act" id="act" hidden></button>
   <div class="row">
@@ -1066,6 +1085,8 @@ cv.addEventListener("pointermove",e=>{if(PTR.has(e.pointerId))PTR.set(e.pointerI
 cv.addEventListener("wheel",e=>{zoom*=Math.exp(e.deltaY*.001);clampCam();e.preventDefault()},{passive:false});
 const endDrag=e=>{PTR.delete(e.pointerId);if(PTR.size<2)pinch=0;if(drag&&drag.id===e.pointerId)drag=null};cv.addEventListener("pointerup",endDrag);cv.addEventListener("pointercancel",endDrag);
 const JOY={x:0,y:0,m:0,id:null},joy=$("joy"),knob=$("knob");
+const DRV={l:0,r:0,g:0,b:0};[["dL","l"],["dR","r"],["dG","g"],["dB","b"]].forEach(([id,k])=>{const el=$(id),on=e=>{e.preventDefault();DRV[k]=1;el.classList.add("on");if(navigator.vibrate)try{navigator.vibrate(8)}catch(x){}},off=e=>{DRV[k]=0;el.classList.remove("on")};
+ el.addEventListener("pointerdown",on);el.addEventListener("pointerup",off);el.addEventListener("pointercancel",off);el.addEventListener("pointerleave",off);el.addEventListener("contextmenu",e=>e.preventDefault())});
 function joyMove(e){const r=joy.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,RR=r.width/2-12;let dx=e.clientX-cx,dy=e.clientY-cy;const l=Math.hypot(dx,dy);if(l>RR){dx*=RR/l;dy*=RR/l}knob.style.transform=`translate(${dx}px,${dy}px)`;JOY.x=dx/RR;JOY.y=-dy/RR;JOY.m=Math.min(1,l/RR)}
 function joyEnd(){JOY.id=null;JOY.x=JOY.y=JOY.m=0;knob.style.transform=""}
 joy.addEventListener("pointerdown",e=>{JOY.id=e.pointerId;try{joy.setPointerCapture(e.pointerId)}catch(x){}joyMove(e);e.preventDefault()});
@@ -1078,7 +1099,7 @@ function setFP(on){FP=!!on;pitch=FP?.45:.58;const b=$("bEye");b.setAttribute("ar
  cam.fov=FP?72:(innerWidth<innerHeight?66:55);cam.near=FP?.05:.1;cam.updateProjectionMatrix();if(started)toast(FP?"Endi personajning ko'zi bilan ko'ryapsan!":"Yana orqadan ko'rinish",1600)}
 $("bEye").onclick=()=>setFP(!FP);
 const nearTramp=()=>SV.yard.includes("tramp")&&Math.hypot(P.pos.x+44.8,P.pos.z-36)<1.25;
-function updatePlayer(dt){let ix=0,iy=0;if(!paused){if(K.left)ix-=1;if(K.right)ix+=1;if(K.up)iy+=1;if(K.down)iy-=1;ix+=JOY.x;iy+=JOY.y}
+function updatePlayer(dt){let ix=0,iy=0;const drv=P.ride==="car";document.body.classList.toggle("driving",drv);if(!paused){if(K.left)ix-=1;if(K.right)ix+=1;if(K.up)iy+=1;if(K.down)iy-=1;if(drv){ix+=DRV.r-DRV.l;iy+=DRV.g-DRV.b}else{ix+=JOY.x;iy+=JOY.y}}
  const mag=Math.min(1,Math.hypot(ix,iy)),veh=VEH[P.ride],run=K.shift||JOY.m>.93,maxS=P.borrow?P.borrow.m.userData.spec.speed:veh?veh.speed:(run?9.2:5.6);
  if(P.ride==="car"){const thr=Math.max(-1,Math.min(1,iy)),st=Math.max(-1,Math.min(1,ix));P.steer=(P.steer||0)+(st-(P.steer||0))*Math.min(1,dt*5);
   const tgt=thr>.05?maxS*thr:thr<-.05?(P.speed>.4?0:-6*-thr):0,rate=thr<-.05&&P.speed>.4?4:Math.abs(thr)<.05?1.1:2.2;P.speed+=(tgt-P.speed)*Math.min(1,dt*rate);
