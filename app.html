@@ -193,6 +193,7 @@ main{margin-top:40px;position:relative;z-index:2;display:block}
 .set .row .ico .ic{width:22px;height:22px}
 .set .row .lb{flex:1;font-weight:800;color:var(--deep)}.set .row .lb small{display:block;font-weight:700;font-size:12px;color:var(--mut)}
 .seg{display:flex;background:var(--soft);border-radius:14px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg4{display:grid;grid-template-columns:1fr 1fr}.seg4 button{padding:0 8px}
 .seg button{border:0;background:none;min-height:38px;padding:0 12px;border-radius:10px;font:800 14px 'Nunito',sans-serif;color:var(--mut);cursor:pointer}
 .seg button[aria-pressed=true]{background:#fff;color:var(--brand);box-shadow:0 2px 6px rgba(60,20,180,.15)}
 :root[data-theme=dark] .seg button[aria-pressed=true]{background:#7B4DFF;color:#fff}
@@ -282,6 +283,8 @@ main{margin-top:40px;position:relative;z-index:2;display:block}
       <h3>Bola</h3>
       <div class="grp"><div class="row"><span class="ico" style="background:#FFC531"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-baby"/></svg></span><div class="lb">Yosh guruhi<small>Savollar shu yoshga moslanadi</small></div></div>
         <div class="row" style="border:0;padding-top:0"><div class="seg" data-k="kodify-age"><button data-v="6">6–7</button><button data-v="8">8–10</button><button data-v="11">11–12</button></div></div>
+        <div class="row"><span class="ico" style="background:#5A2DFF"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-math-operations"/></svg></span><div class="lb">Savollar fani<small>Hamma o'yinlarda shu fandan savol chiqadi</small></div></div>
+        <div class="row" style="border:0;padding-top:0"><div class="seg seg4" data-k="kodify-subj"><button data-v="all">Aralash</button><button data-v="math">Matematika</button><button data-v="eng">Ingliz</button><button data-v="rus">Rus tili</button></div></div>
         <a class="row lk" href="/ota-ona.html"><span class="ico" style="background:#FF6A1A"><svg class="ic" style="--ic2:#fff;--ic2o:.4" aria-hidden="true"><use href="/icons/ui.svg#d-chart-bar"/></svg></span><div class="lb">Ota-ona kabineti<small>Ota-ona kabineti, natijalar va vaqt chegarasi</small></div><svg class="ic" style="color:var(--mut)" aria-hidden="true"><use href="/icons/ui.svg#caret-right"/></svg></a></div>
       <h3>Ilova</h3>
       <div class="grp">
@@ -384,7 +387,7 @@ if(standalone||/KodifyKidsApp/.test(navigator.userAgent))$("install").hidden=tru
 const net=()=>$("off").hidden=navigator.onLine;addEventListener("online",net);addEventListener("offline",net);net();
 /* ---------- settings ---------- */
 {const G=k=>{try{return localStorage.getItem(k)}catch(e){return null}},S=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
- const DEF={"kk-lang":"uz","kk-theme":"auto","kk-zoom":"1","kodify-age":"8"};
+ const DEF={"kk-lang":"uz","kk-theme":"auto","kk-zoom":"1","kodify-age":"8","kodify-subj":"all"};
  const html=document.documentElement;
  function theme(){const v=G("kk-theme")||"auto";
   const dark=v==="dark"||(v==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);html.setAttribute("data-theme",dark?"dark":"light");const m=document.querySelector('meta[name=theme-color]');if(m)m.content=dark?"#120A33":"#5A2DFF"}

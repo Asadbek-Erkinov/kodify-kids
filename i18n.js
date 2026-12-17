@@ -45,7 +45,7 @@
     /* settings */
     "Til": ["Язык", "Language"], "Ko'rinish": ["Оформление", "Appearance"], "Kunduzgi": ["Светлая", "Light"], "Tungi": ["Тёмная", "Dark"], "Avtomatik": ["Авто", "Auto"],
     "Ovoz va harakat": ["Звук и движение", "Sound and motion"], "O'yin ovozlari": ["Звуки в играх", "Game sounds"], "Tebranish": ["Вибрация", "Vibration"],
-    "Animatsiyalarni kamaytirish": ["Меньше анимаций", "Reduce animations"], "Bola": ["Ребёнок", "Child"], "Yosh guruhi": ["Возраст", "Age group"],
+    "Animatsiyalarni kamaytirish": ["Меньше анимаций", "Reduce animations"], "Bola": ["Ребёнок", "Child"], "Yosh guruhi": ["Возраст", "Age group"], "Savollar fani": ["Предмет вопросов", "Question subject"], "Hamma o'yinlarda shu fandan savol chiqadi": ["Во всех играх будут вопросы по этому предмету", "All games will ask questions in this subject"], "Aralash": ["Всё вместе", "Mixed"], "Ingliz": ["Английский", "English"], "Rus tili": ["Русский язык", "Russian"],
     "Savollar shu yoshga moslanadi": ["Вопросы подстраиваются под возраст", "Questions adapt to this age"], "Matn o'lchami": ["Размер текста", "Text size"],
     "Kichik": ["Мелкий", "Small"], "O'rta": ["Средний", "Medium"], "Katta": ["Крупный", "Large"], "Ilova": ["Приложение", "App"],
     "Ilovani o'rnatish": ["Установить приложение", "Install the app"], "Ilovani yangilash": ["Обновить приложение", "Update the app"],

@@ -1,8 +1,10 @@
 /* Kodify Kids: umumiy savol generatori (matematika, ingliz tili, mantiq).
    KQ.next({d, n, mix}) -> {t: savol matni, o: [variantlar], a: to'g'ri variant indeksi, k: tur}
-   d: qiyinlik 0..10, n: variantlar soni (2..4), mix: "all" | "math" | "eng" */
+   d: qiyinlik 0..10, n: variantlar soni (2..4), mix: "all" | "math" | "eng" | "rus"
+   mix berilmasa (yoki "all") Sozlamalardagi "Fan" tanlovi (localStorage kodify-subj) ishlatiladi. */
 (function () {
-  var LS = "kodify-age";
+  var LS = "kodify-age", LSS = "kodify-subj", SUBJP = "all";
+  try { SUBJP = localStorage.getItem(LSS) || "all"; } catch (e) {}
   var AGE = "8";
   try { AGE = localStorage.getItem(LS) || "8"; } catch (e) {}
   var R = Math.random;
@@ -68,6 +70,27 @@
     if (R() < 0.5) return txtQ("\"" + w[0] + "\" o'zbekchasi nima?", w[1], others.map(function (z) { return z[1]; }), "eng");
     return txtQ("\"" + w[1] + "\" inglizchasi nima?", w[0], others.map(function (z) { return z[0]; }), "eng");
   }
+  var RUW = [["мама","ona","👩"],["папа","ota","👨"],["кошка","mushuk","🐱"],["собака","it","🐶"],["дом","uy","🏠"],["школа","maktab","🏫"],["книга","kitob","📕"],["яблоко","olma","🍎"],["вода","suv","💧"],["хлеб","non","🍞"],["солнце","quyosh","☀️"],["машина","mashina","🚗"],["мяч","to'p","⚽"],["птица","qush","🐦"],["рыба","baliq","🐟"],["молоко","sut","🥛"],["цветок","gul","🌸"],["дерево","daraxt","🌳"],["луна","oy","🌙"],["ручка","ruchka","🖊️"],["друг","do'st","🤝"],["стол","stol","🍽️"]];
+  var RUN = ["ноль","один","два","три","четыре","пять","шесть","семь","восемь","девять","десять"];
+  var RUC = [["красный","qizil"],["синий","ko'k"],["зелёный","yashil"],["жёлтый","sariq"],["белый","oq"],["чёрный","qora"]];
+  var RUP = [["Привет!","Salom!"],["Спасибо!","Rahmat!"],["Пока!","Xayr!"],["Как дела?","Ishlar qalay?"],["Доброе утро!","Xayrli tong!"],["Пожалуйста.","Marhamat."],["Извините.","Kechirasiz."],["Как тебя зовут?","Isming nima?"],["Я люблю маму.","Men onamni yaxshi ko'raman."],["Сколько стоит?","Qancha turadi?"]];
+  var RUG = [["Я ___ в школу.","иду",["идёт","идут","идём"]],["Он ___ книгу.","читает",["читаю","читают","читаем"]],["Мы ___ в футбол.","играем",["играет","играю","играют"]],["Они ___ песню.","поют",["поёт","пою","поём"]],["Ты ___ по-русски?","говоришь",["говорю","говорит","говорим"]],["Она ___ молоко.","пьёт",["пью","пьют","пьём"]]];
+  var RUGEN = [["мама","моя"],["папа","мой"],["кошка","моя"],["дом","мой"],["книга","моя"],["яблоко","моё"],["солнце","моё"],["друг","мой"],["машина","моя"],["молоко","моё"],["мяч","мой"],["дерево","моё"]];
+  function rus() {
+    var t = R(), w = pick(RUW), oth = RUW.filter(function (z) { return z !== w; });
+    if (AGE === "6") {
+      if (t < 0.4) return txtQ(w[2] + " — ruschasi qanday?", w[0], oth.map(function (z) { return z[0]; }), "rus");
+      if (t < 0.7) return txtQ("«" + w[0] + "» qaysi rasm?", w[2], oth.map(function (z) { return z[2]; }), "rus");
+      var n = ri(1, 10); return txtQ(n + " — ruschasi qanday?", RUN[n], RUN.slice(1).filter(function (z) { return z !== RUN[n]; }), "rus");
+    }
+    if (AGE === "11" && t < 0.35) { var g = pick(RUG); return txtQ(g[0], g[1], g[2], "rus"); }
+    if (t < 0.25) return txtQ("«" + w[0] + "» o'zbekchasi nima?", w[1], oth.map(function (z) { return z[1]; }), "rus");
+    if (t < 0.45) return txtQ(w[2] + " «" + w[1] + "» — ruschasi qanday?", w[0], oth.map(function (z) { return z[0]; }), "rus");
+    if (t < 0.6) { var p = pick(RUP); return R() < 0.5 ? txtQ("«" + p[0] + "» — nima degani?", p[1], RUP.map(function (z) { return z[1]; }), "rus") : txtQ("«" + p[1] + "» — ruscha qanday?", p[0], RUP.map(function (z) { return z[0]; }), "rus"); }
+    if (t < 0.75) { var c = pick(RUC); return txtQ("«" + c[0] + "» qaysi rang?", c[1], RUC.map(function (z) { return z[1]; }), "rus"); }
+    if (t < 0.88) { var ge = pick(RUGEN); return txtQ("___ " + ge[0] + " — qaysi so'z mos?", ge[1], ["мой", "моя", "моё"], "rus"); }
+    var m = ri(1, 10); return txtQ(m + " — ruschasi qanday?", RUN[m], RUN.slice(1).filter(function (z) { return z !== RUN[m]; }), "rus");
+  }
   function logic() {
     var st = ri(1, 9), step = AGE === "6" ? ri(1, 3) : ri(2, 9);
     var seq = [0, 1, 2, 3].map(function (i) { return st + i * step; });
@@ -78,14 +101,18 @@
     age: function () { return AGE; },
     setAge: function (a) { AGE = String(a); try { localStorage.setItem(LS, AGE); } catch (e) {} },
     seed: function (s) { R = s == null ? Math.random : mulberry(s); },
+    subjects: [["all", "Aralash"], ["math", "Matematika"], ["eng", "Ingliz tili"], ["rus", "Rus tili"]],
+    subj: function () { return SUBJP; },
+    setSubj: function (v) { SUBJP = String(v || "all"); try { localStorage.setItem(LSS, SUBJP); } catch (e) {} },
     next: function (o) {
       o = o || {}; NOPT = Math.max(2, Math.min(4, o.n || 3));
       var saved = AGE; if (o.age) AGE = String(o.age);
       try {
-        var d = o.d || 0, mix = o.mix || "all", r = R();
+        var d = o.d || 0, mix = o.mix && o.mix !== "all" ? o.mix : SUBJP, r = R();
         if (mix === "math") return math(d);
         if (mix === "eng") return eng(d);
-        return r < 0.6 ? math(d) : r < 0.88 ? eng(d) : logic(d);
+        if (mix === "rus") return rus(d);
+        return r < 0.5 ? math(d) : r < 0.75 ? eng(d) : r < 0.9 ? rus(d) : logic(d);
       } finally { AGE = saved; }
     }
   };
