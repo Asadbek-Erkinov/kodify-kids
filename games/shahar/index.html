@@ -186,6 +186,32 @@ body.driving .btns{bottom:calc(132px + env(safe-area-inset-bottom,0px))}
 @media(prefers-reduced-motion:reduce){.act,.chip.bump{animation:none}}
 @media(pointer:coarse){.keys{display:none}}
 @media(max-height:520px) and (orientation:landscape){.tasks{display:none}.mm{width:100px;height:100px}}
+/* maktab ichi */
+body.mk-in #mm,body.mk-in #bVeh{display:none!important}
+body.mk-exam #joy,body.mk-exam .btns,body.mk-exam #act,body.mk-exam #tasks,body.mk-exam .drv,body.mk-exam #phr,body.mk-exam #keys,body.mk-exam #mm{display:none!important}
+.mkfade{position:fixed;inset:0;background:#22106E;z-index:60;pointer-events:none;animation:mkf .75s ease-out forwards}@keyframes mkf{0%,25%{opacity:1}100%{opacity:0}}
+.mkav{position:relative;flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:36px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.mkav i{position:absolute;right:-4px;bottom:-4px;background:#22D3EE;color:#0B3B47;font:800 12px Nunito,sans-serif;font-style:normal;border-radius:8px;padding:2px 6px;border:2px solid #fff}
+.pill.mkai{background:#CFFAFE;color:#0E7490}.mksm{display:block;font:700 14px Nunito,sans-serif;opacity:.9}
+.mkbest{text-align:center;font-weight:800;color:var(--mut);margin:10px 0 0}
+.mkcard{background:#FFF7DB;border-radius:18px;padding:14px;font:700 20px/1.45 'Baloo 2',sans-serif;color:var(--deep);text-align:center}
+.mksp{display:inline-block;margin:4px;background:#fff;border:2px solid #E6E0FA;border-radius:14px;padding:6px 12px;font:800 18px 'Baloo 2',sans-serif;color:var(--brand)}
+.mkx{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:21;width:min(620px,calc(100vw - 16px));max-height:calc(100dvh - 20px);overflow:auto;background:#fff;border-radius:24px;padding:12px 14px 14px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+.mkx[hidden]{display:none}
+@media(orientation:landscape) and (max-height:620px){.mkx{left:auto;right:max(8px,env(safe-area-inset-right,0px));transform:none;top:8px;bottom:8px;width:min(430px,47vw)}}
+.mkxh{display:flex;align-items:center;gap:8px}.mkxh b{flex:1;font:800 20px 'Baloo 2',sans-serif;color:var(--deep)}
+.mkxh button{width:38px;height:38px;border-radius:12px;background:var(--soft);color:var(--deep);font-weight:800;font-size:18px}
+.mkq{text-align:center;font:800 23px/1.2 'Baloo 2',sans-serif;color:var(--deep);margin:6px 0 10px}
+.mkhear{display:block;margin:-4px auto 10px;background:#CFFAFE;color:#0E7490;border-radius:12px;padding:6px 14px;font:800 16px Nunito,sans-serif}
+.mko{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mko.three{grid-template-columns:repeat(3,1fr)}
+.mko button{min-height:56px;border-radius:16px;color:#fff;font:800 21px/1.1 'Baloo 2',sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.2);padding:6px;overflow-wrap:anywhere}
+.mko.pics button{font-size:34px}
+.mko button:nth-child(1){background:var(--grn)}.mko button:nth-child(2){background:var(--org)}.mko button:nth-child(3){background:var(--brand)}.mko button:nth-child(4){background:#E91E63}
+.mko button.ok{outline:5px solid var(--yel);outline-offset:2px}.mko button.no{opacity:.45;animation:shake .35s}
+.mkfb{text-align:center;font-weight:800;min-height:22px;margin-top:8px}.mkfb.ok{color:#15803D}.mkfb.no{color:#B71C1C}
+.mkwhy{background:#FFF7DB;border-radius:14px;padding:10px 12px;font-weight:700;color:#5B4A00;text-align:left;line-height:1.35}
+.mkres{text-align:center;background:var(--c);color:#fff;border-radius:22px;padding:14px;margin:6px 0 12px}
+.mkres b{display:block;font:800 84px/1 'Baloo 2',sans-serif}.mkres span{display:block;font:800 26px 'Baloo 2',sans-serif}.mkres i{display:block;font-style:normal;font-size:32px;color:#FFC531;letter-spacing:4px}.mkres small{display:block;font-weight:800;opacity:.9}
 </style>
 <script src="/games/shared/xp.js"></script>
 </head>
@@ -280,7 +306,7 @@ function addCoins(n){SV.coins+=n;save();hudCoins(true);const r=$("cCoins").getBo
 function spend(n){if(SV.coins<n)return false;SV.coins-=n;save();hudCoins(false);return true}
 
 /* ---------- tasks ---------- */
-const TASKS=[{k:"shop",n:5,t:"Do'konda 5 xaridorga xizmat qil"},{k:"cafe",n:3,t:"Kafeda 3 ta buyurtma bajar"},{k:"post",n:2,t:"2 ta xat yetkaz"},{k:"school",n:1,t:"Maktabda 1 dars o'ta"}];
+const TASKS=[{k:"shop",n:5,t:"Do'konda 5 xaridorga xizmat qil"},{k:"cafe",n:3,t:"Kafeda 3 ta buyurtma bajar"},{k:"post",n:2,t:"2 ta xat yetkaz"},{k:"school",n:1,t:"Maktabda 1 imtihon topshir"}];
 function hudTasks(){const done=TASKS.filter(t=>(SV.prog[t.k]||0)>=t.n).length;$("tasksN").textContent=done+"/"+TASKS.length;$("tasksL").innerHTML=TASKS.map(t=>{const v=SV.prog[t.k]||0;return `<li class="${v>=t.n?"done":""}"><i></i><span>${t.t}</span><b>${v}/${t.n}</b></li>`}).join("")}
 function progress(k){daily();const T=TASKS.find(t=>t.k===k);SV.prog[k]=Math.min(T.n,(SV.prog[k]||0)+1);save();hudTasks();
  if(!SV.bonus&&TASKS.every(t=>(SV.prog[t.k]||0)>=t.n)){SV.bonus=true;save();setTimeout(()=>{addCoins(50);confetti();toast("Bugungi hamma vazifa bajarildi! +50 tanga",3800);[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.18),i*130))},800)}}
@@ -1066,8 +1092,9 @@ function collide(p,r){for(const c of nearby(p.x,p.z)){if(c.x0!==undefined){const
  for(const e of ELL){if(e.pier&&p.x>e.pier.x0&&p.x<e.pier.x1&&p.z>e.pier.z0&&p.z<e.pier.z1)continue;const dx=(p.x-e.cx)/(e.rx+r),dz=(p.z-e.cz)/(e.rz+r),d=Math.hypot(dx,dz);if(d<1&&d>1e-6){p.x=e.cx+dx/d*(e.rx+r);p.z=e.cz+dz/d*(e.rz+r)}}
  for(const c of CARS){const ox=p.x-c.x,oz=p.z-c.z;if(ox*ox+oz*oz>60)continue;const hx=Math.sin(c.ry),hz=Math.cos(c.ry),al=ox*hx+oz*hz,ac=-ox*hz+oz*hx,Lh=c.len/2+r,Wd=(c.kind==="bus"?1.15:.82)+r;
   if(Math.abs(al)<Lh&&Math.abs(ac)<Wd){const pl=Lh-Math.abs(al),pw=Wd-Math.abs(ac);if(pl<pw){const sg=Math.sign(al)||1;p.x+=hx*pl*sg;p.z+=hz*pl*sg}else{const sg=Math.sign(ac)||1;p.x+=-hz*pw*sg;p.z+=hx*pw*sg}}}
+ if(INDOOR){p.x=Math.max(INDOOR.x0,Math.min(INDOOR.x1,p.x));p.z=Math.max(INDOOR.z0,Math.min(INDOOR.z1,p.z));return}
  p.x=Math.max(-110.6,Math.min(110.6,p.x));p.z=Math.max(-110.6,Math.min(110.6,p.z))}
-const K={};let FP=false,yaw=0,pitch=.58,zoom=1,paused=true,started=false,camInit=false;
+const K={};let FP=false,yaw=0,pitch=.58,zoom=1,paused=true,started=false,camInit=false;let INDOOR=null,CAMOVR=null;
 const KEYMAP={KeyW:"up",ArrowUp:"up",KeyS:"down",ArrowDown:"down",KeyA:"left",ArrowLeft:"left",KeyD:"right",ArrowRight:"right",ShiftLeft:"shift",ShiftRight:"shift"};
 addEventListener("keydown",e=>{const tg=e.target&&e.target.tagName;if(tg==="INPUT"||tg==="SELECT")return;
  if(e.code==="Escape"){if(!$("pop").hidden&&popKind!=="letter")closePop();$("phr").hidden=true;return}
@@ -1117,7 +1144,8 @@ function updatePlayer(dt){let ix=0,iy=0;const drv=P.ride==="car";document.body.c
  let st=veh?(veh.stand?"idle":"drive"):!P.ground?"jump":P.speed>6.4?"sprint":P.speed>.5?"walk":"idle";
  if(st==="idle"&&!veh&&P.emoteT>performance.now())st="emote";
  if(hero&&st!==P.anim){P.anim=st;if(st==="emote")play(hero,"emote-yes",true);else play(hero,st,st==="jump")}}
-function updateCamera(dt){const car=P.ride==="car",port=innerWidth<innerHeight,D=Math.hypot((car?12.5:10)*(port?1.25:1),(car?7.8:6.6)*(port?1.1:1))*zoom,
+function updateCamera(dt){if(CAMOVR){const k=1-Math.exp(-dt*5);cam.position.lerp(CAMOVR.p,k);CAMOVR.l.lerp(CAMOVR.t,k);cam.lookAt(CAMOVR.l);if(hero)hero.g.visible=true;sun.position.set(P.pos.x+22,40,P.pos.z+14);sun.target.position.set(P.pos.x,0,P.pos.z);return}
+const car=P.ride==="car",port=innerWidth<innerHeight,D=Math.hypot((car?12.5:10)*(port?1.25:1),(car?7.8:6.6)*(port?1.1:1))*zoom,
   el=pitch,dist=D*Math.cos(el),h=Math.max(.7,D*Math.sin(el)),up=Math.max(0,.4-el)*22;
  if(!started)yaw+=dt*.12;
  if(hero)hero.g.visible=!FP;
@@ -1502,7 +1530,7 @@ function updateInteract(){if(paused||!started)return;let best=null,bd=1e9;for(co
  for(const d of LIVE){const dd=Math.hypot(d.x-P.pos.x,d.z-P.pos.z);if(dd<d.r&&dd<bd&&(!d.ok||d.ok())){bd=dd;best=d}}
  if(best!==near){near=best;const b=$("act");if(!best)b.hidden=true;else{b.hidden=false;b.innerHTML=best.act?`${best.label}<small>${best.small}</small>`:best.id==="house"?`Xatni berish<small>${best.num}-uy</small>`:`Kirish<small>${best.label}</small>`}}}
 $("act").onclick=()=>{if(near)doAction(near)};
-function doAction(d){if(paused)return;if(d.act)return d.act();if(d.id==="house")return deliver(d);if(PL[d.id])PL[d.id].open()}
+function doAction(d){if(paused)return;if(d.act)return d.act();if(d.id==="school")return mkEnter();if(d.id==="house")return deliver(d);if(PL[d.id])PL[d.id].open()}
 const optsHtml=(o,cls)=>`<div class="opts ${cls||""}" id="opts">${o.map((v,i)=>`<button data-act="ans" data-i="${i}">${v}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
 function markOpts(i,a){[...$("opts").children].forEach((b,j)=>{b.disabled=true;if(j===a)b.classList.add("ok");else if(j===i)b.classList.add("no")})}
 function numOpts(a,l){const ds=l===1?[1,2,-1,-2]:l===2?[1,-1,2,10,-10,5]:[1,-1,10,-10,5,-5,2];const o=new Set([a]);for(const d of shuffle(ds)){if(o.size>=3)break;if(a+d>=0)o.add(a+d)}return shuffle([...o])}
@@ -1705,6 +1733,258 @@ function boot(){buildWorld();MMS=drawMapStatic();setLights(0);hudCoins();hudTask
  loadChar(myCh,{shadow:true,hat:SV.hat||""}).then(C=>{hero=C;C.onFinish=()=>{if(P.anim==="emote"){P.emoteT=0;P.anim=""}};playerG.add(C.g);setRide("")});
  spawnTraffic();spawnBirds();spawnSmoke();spawnDucks();spawnAnimals();spawnNPCs();spawnLive();requestAnimationFrame(frame)}
 Promise.race([document.fonts&&document.fonts.load?document.fonts.load("800 40px 'Baloo 2'").catch(()=>{}):null,new Promise(r=>setTimeout(r,1800))]).then(boot);
+/* =================== MAKTAB ICHI: eshikdan kiriladi — koridor, 3 ta fan xonasi, AI ustozlar, ekranli doska, imtihon =================== */
+const MKO={x:0,z:262},MKH=3.6;
+const MKS={
+ math:{k:"math",n:"Matematika",col:"#5A2DFF",wall:"#E4EAFF",band:"#A9B9FF",cx:-13,t:"Jasur ustoz",ch:"male-e",lang:"",chair:0x5A2DFF,
+  hi:"Salom! Men Jasur ustozman — matematika bo'yicha AI yordamchingman. Qisqa dars qilamizmi yoki imtihon topshirasanmi?",wave:"Salom! Kel, yaqinroq kel!"},
+ eng:{k:"eng",n:"Ingliz tili",col:"#16A34A",wall:"#E1F5E4",band:"#9FDDAA",cx:0,t:"Miss Lily",ch:"female-e",lang:"en-US",chair:0x16A34A,
+  hi:"Hello! I'm Miss Lily. Men ingliz tili bo'yicha AI ustozingman. Dars yoki imtihon?",say:"Hello! I'm Miss Lily, your English teacher.",wave:"Hello! Come in!"},
+ rus:{k:"rus",n:"Rus tili",col:"#E53935",wall:"#FFE7E4",band:"#FFB4AB",cx:13,t:"Anna ustoz",ch:"female-b",lang:"ru-RU",chair:0xE53935,
+  hi:"Здравствуй! Men Anna ustozman — rus tili bo'yicha AI yordamchingman. Dars yoki imtihon?",say:"Здравствуй! Я Анна, твой учитель.",wave:"Привет! Заходи!"}};
+const MK={built:false,on:false,root:null,exam:null,keep:null,boards:{},teach:{},chars:[],kids:{},seat:{},room:"",greet:{},last:0,note:null,card:0,sub:""};
+const MKG={5:"A'lo",4:"Yaxshi",3:"Qoniqarli",2:"Yana urinib ko'r"};
+if(!SV.exams)SV.exams={};
+const mkW=(x,z)=>[MKO.x+x,MKO.z+z];
+
+/* ---------- textures ---------- */
+function mkTex(w,h,draw){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=tex(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t}
+function mkRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath()}
+function mkWallMat(col,band){return new THREE.MeshLambertMaterial({map:mkTex(256,256,(g,w,h)=>{g.fillStyle=col;g.fillRect(0,0,w,h);const by=Math.round(h*(1-1.05/MKH));g.fillStyle=band;g.fillRect(0,by,w,h-by);
+ g.fillStyle="rgba(0,0,0,.05)";for(let x=0;x<w;x+=32)g.fillRect(x,by,2,h-by);g.fillStyle="#fff";g.fillRect(0,by-7,w,7);g.fillStyle="rgba(0,0,0,.1)";g.fillRect(0,by,w,2);g.fillStyle="rgba(0,0,0,.14)";g.fillRect(0,h-9,w,9)})})}
+const mkWood=()=>new THREE.MeshLambertMaterial({map:mkTex(256,256,(g,w,h)=>{const cs=["#D9A66B","#D19C60","#DEAE76","#CF985C"];for(let i=0;i<8;i++){g.fillStyle=cs[i%4];g.fillRect(0,i*32,w,32);g.fillStyle="rgba(90,50,10,.18)";g.fillRect(0,i*32,w,2);const o=(i*97)%256;g.fillRect(o,i*32,2,32);
+ for(let k=0;k<6;k++){g.fillStyle="rgba(120,70,20,.08)";g.fillRect(Math.random()*w,i*32+4+Math.random()*24,30+Math.random()*60,1.5)}}})});
+const mkTile=()=>new THREE.MeshLambertMaterial({map:mkTex(256,256,(g,w,h)=>{for(let i=0;i<4;i++)for(let j=0;j<4;j++){g.fillStyle=(i+j)%2?"#F4EEE3":"#E3DACB";g.fillRect(i*64,j*64,64,64)}g.strokeStyle="rgba(0,0,0,.07)";g.lineWidth=2;for(let i=0;i<=4;i++){g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64,h);g.moveTo(0,i*64);g.lineTo(w,i*64);g.stroke()}})});
+const mkSky=()=>mkTex(256,160,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#5FB4F5");gr.addColorStop(1,"#CDEBFF");g.fillStyle=gr;g.fillRect(0,0,w,h);g.fillStyle="rgba(255,255,255,.9)";[[60,40],[170,60]].forEach(([x,y])=>{g.beginPath();g.arc(x,y,16,0,7);g.arc(x+18,y-6,20,0,7);g.arc(x+38,y,15,0,7);g.fill()});
+ g.fillStyle="#6CBF5B";g.fillRect(0,h-34,w,34);g.fillStyle="#3E8E41";for(let x=10;x<w;x+=46){g.beginPath();g.arc(x,h-40,18,0,7);g.fill()}});
+function mkPlane(w,h,mat,ur,vr){const g=new THREE.PlaneGeometry(w,h),uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*(ur||1),uv.getY(i)*(vr||1));return new THREE.Mesh(g,mat)}
+
+/* a wall seen from one side only: from outside the camera looks straight through it (dollhouse view) */
+function mkWallP(x,z,len,ry,mat){const m=mkPlane(len,MKH,mat,len/4,1);m.position.set(x,MKH/2,z);m.rotation.y=ry;m.receiveShadow=true;MK.root.add(m);return m}
+/* an inner wall between two rooms: solid, fades when it hides the player */
+function mkPart(x0,z0,x1,z1,y0,y1,mA,mB){const ax=Math.abs(z1-z0)<1e-6,len=ax?x1-x0:z1-z0,h=y1-y0,t=.2,g=new THREE.BoxGeometry(ax?len:t,h,ax?t:len),uv=g.attributes.uv;
+ for(let i=0;i<uv.count;i++)uv.setXY(i,uv.getX(i)*len/4,(y0+uv.getY(i)*h)/MKH);
+ const A=mA.clone(),B=mB.clone(),T=new THREE.MeshLambertMaterial({color:0xF4EFE6}),m=new THREE.Mesh(g,ax?[T,T,T,T,A,B]:[A,B,T,T,T,T]);m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);m.receiveShadow=true;MK.root.add(m);
+ const [wx0,wz0]=mkW(Math.min(x0,x1)-(ax?0:t/2),Math.min(z0,z1)-(ax?t/2:0)),[wx1,wz1]=mkW(Math.max(x0,x1)+(ax?0:t/2),Math.max(z0,z1)+(ax?t/2:0));
+ if(y0<.1)addBox(wx0,wx1,wz0,wz1);BUILD.push({g:m,mats:[A,B,T],box:new THREE.Box3(new THREE.Vector3(wx0-.05,y0,wz0-.05),new THREE.Vector3(wx1+.05,y1,wz1+.05)),fade:1})}
+function mkColl(x0,x1,z0,z1){const [a,b]=mkW(x0,z0),[c,d]=mkW(x1,z1);addBox(a,c,b,d)}
+function mkPoster(txt,sub,bg,x,y,z,ry){const m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.15),new THREE.MeshBasicMaterial({map:mkTex(340,230,(g,w,h)=>{g.fillStyle="#fff";g.fillRect(0,0,w,h);g.fillStyle=bg;mkRR(g,10,10,w-20,h-20,18);g.fill();g.fillStyle="#fff";g.textAlign="center";g.textBaseline="middle";
+ g.font="800 64px 'Baloo 2',Nunito,sans-serif";g.fillText(txt,w/2,h*.42);g.font="800 26px 'Baloo 2',Nunito,sans-serif";g.fillText(sub,w/2,h*.78)})}));m.position.set(x,y,z);m.rotation.y=ry;MK.root.add(m)}
+
+/* ---------- build the school once, on the first visit ---------- */
+function mkBuild(){if(MK.built)return;MK.built=true;const R=MK.root=new THREE.Group();R.position.set(MKO.x,0,MKO.z);scene.add(R);
+ const B=new Bake(),corr=mkWallMat("#FFF4DA","#FFB74D"),wood=mkWood(),tile=mkTile(),sky=new THREE.MeshBasicMaterial({map:mkSky()}),RM={};
+ for(const k in MKS)RM[k]=mkWallMat(MKS[k].wall,MKS[k].band);
+ /* floor around the building hides the grass far away */
+ {const f=new THREE.Mesh(new THREE.PlaneGeometry(140,140),new THREE.MeshBasicMaterial({color:0xEDE4D3}));f.rotation.x=-Math.PI/2;f.position.set(0,.006,-5);R.add(f)}
+ const floor=(w,d,x,z,mat)=>{const m=mkPlane(w,d,mat,w/2,d/2);m.rotation.x=-Math.PI/2;m.position.set(x,.014,z);m.receiveShadow=true;R.add(m)};
+ floor(39,9,0,.5,tile);
+ /* ceiling and lights: they face down, so from above the camera sees into the rooms */
+ {const c=mkPlane(39,21,new THREE.MeshLambertMaterial({color:0xFBF8F2}));c.rotation.x=Math.PI/2;c.position.set(0,MKH,-5.5);R.add(c);
+  const lm=new THREE.MeshBasicMaterial({color:0xFFFFF4});for(const [x,z] of [[-14,0],[-7,0],[0,0],[7,0],[14,0],[-15,-8],[-11,-12],[-2,-8],[2,-12],[11,-8],[15,-12]]){const l=new THREE.Mesh(new THREE.PlaneGeometry(1.6,.6),lm);l.rotation.x=Math.PI/2;l.position.set(x,MKH-.02,z);R.add(l)}}
+ /* corridor walls */
+ mkWallP(0,5,39,Math.PI,corr);mkWallP(-19.5,.5,9,Math.PI/2,corr);mkWallP(19.5,.5,9,-Math.PI/2,corr);
+ const DOORX=4.8;
+ for(const k in MKS){const S=MKS[k],cx=S.cx,M=RM[k];
+  floor(13,12,cx,-10,wood);
+  mkWallP(cx,-16,13,0,M);
+  /* corridor wall with the classroom door */
+  mkPart(cx-6.5,-4,cx+DOORX-1.1,-4,0,MKH,corr,M);mkPart(cx+DOORX+1.1,-4,cx+6.5,-4,0,MKH,corr,M);mkPart(cx+DOORX-1.1,-4,cx+DOORX+1.1,-4,2.6,MKH,corr,M);
+  [-1.15,1.15].forEach(o=>B.box(.16,2.6,.32,cx+DOORX+o,1.3,-4,S.chair));B.box(2.46,.16,.32,cx+DOORX,2.62,-4,S.chair);
+  {const L=new Bake();L.box(.07,2.5,2.1,0,1.25,-1.05,S.chair);L.box(.09,.7,.8,0,1.75,-1.05,0xBFE6FF);L.box(.12,.06,.18,.05,1.15,-1.9,0xE0E0E0);const lm=L.mesh();lm.position.set(cx+DOORX-1.1,0,-4.1);lm.castShadow=true;R.add(lm)}
+  signPlane(S.n.toUpperCase(),S.col,2.3,.52,cx+DOORX,3.1,-3.86,0,R);
+  /* smart board */
+  const bx=cx-1.2;B.box(6.36,2.92,.1,bx,1.95,-15.93,0x232A35);B.box(5.2,.06,.16,bx,.46,-15.86,0xB0BEC5);B.box(1.1,.12,.08,bx,3.46,-15.9,0x37474F);B.ball(.03,bx,3.46,-15.85,0x22D3EE);
+  {const c=document.createElement("canvas");c.width=1024;c.height=444;const t=tex(c),sc=new THREE.Mesh(new THREE.PlaneGeometry(6.05,2.62),new THREE.MeshBasicMaterial({map:t}));sc.position.set(bx,1.95,-15.87);R.add(sc);MK.boards[k]={g:c.getContext("2d"),t}}
+  /* teacher's desk with a laptop */
+  {const tx=cx-4.4,tz=-13;B.box(1.9,.08,.85,tx,.76,tz,0x8D6E63);B.box(1.84,.66,.06,tx,.4,tz+.4,0x795548);[-1,1].forEach(s=>B.box(.06,.72,.8,tx+s*.9,.36,tz,0x6D4C41));
+   B.box(.52,.03,.36,tx+.2,.81,tz-.05,0x455A64);B.box(.52,.34,.025,tx+.2,.98,tz-.25,0x263238,0,-.25);B.box(.46,.28,.01,tx+.2,.98,tz-.235,0x7DD3FC,0,-.25);B.box(.2,.25,.15,tx-.55,.92,tz,S.chair);B.box(.18,.04,.26,tx-.2,.81,tz+.1,0xFFFFFF);
+   B.box(.5,.06,.48,tx,.48,tz-.85,0x37474F);B.box(.5,.55,.06,tx,.8,tz-1.1,0x37474F);B.cyl(.03,.45,tx,.24,tz-.85,0x90A4AE,6);mkColl(tx-.98,tx+.98,tz-1.15,tz+.45)}
+  /* desks and chairs, three rows of three */
+  const seats=[];[-10.4,-8,-5.6].forEach((z,ri)=>[-4.3,-1.7,.9].forEach((ox,ci)=>{const x=cx+ox;
+   B.box(1.32,.05,.62,x,.75,z,0xEFD3A6);B.box(1.24,.03,.5,x,.6,z,0xC9B08A);[[-.6,-.25],[.6,-.25],[-.6,.25],[.6,.25]].forEach(([a,b])=>B.box(.045,.74,.045,x+a,.37,z+b,0x607D8B));
+   const sz=z+.62;B.box(.46,.05,.42,x,.45,sz,S.chair);B.box(.46,.4,.05,x,.72,sz+.22,S.chair);[[-.19,-.17],[.19,-.17],[-.19,.17],[.19,.17]].forEach(([a,b])=>B.box(.035,.45,.035,x+a,.22,sz+b,0x78909C));
+   B.box(.34,.02,.25,x-.25,.785,z,pick([0xFFFFFF,0xFFF59D,0xB3E5FC]));B.box(.16,.015,.015,x+.2,.79,z+.05,0xFF7043,.4);if(Math.random()<.5)B.box(.3,.06,.22,x+.32,.8,z-.12,pick([0xE53935,0x1E88E5,0x43A047]));
+   mkColl(x-.7,x+.7,z-.32,z+.2);seats.push({x,z:sz,ri,ci})}));MK.seat[k]=seats;
+  /* bookshelf, plant, clock, posters, windows */
+  {const sx=cx-6.5+.25;B.box(.42,1.9,1.9,sx,.95,-6.2,0xA1887F);for(let i=0;i<3;i++){B.box(.38,.04,1.8,sx,.45+i*.55,-6.2,0x8D6E63);for(let j=0;j<8;j++)B.box(.26,.36+Math.random()*.1,.14,sx,.66+i*.55,-6.95+j*.2,pick([0xE53935,0x1E88E5,0xFFC531,0x43A047,0x8E24AA,0xFF7043]))}mkColl(sx-.25,sx+.25,-7.2,-5.2)}
+  B.cyl(.28,.5,cx+5.9,.25,-15.3,0xE0E0E0,10);B.ball(.55,cx+5.9,.95,-15.3,0x43A047,1,1.2);B.ball(.4,cx+5.75,1.3,-15.2,0x66BB6A,1);mkColl(cx+5.5,cx+6.3,-15.7,-14.9);
+  {const wx=k==="rus"?cx+6.5-.12:cx+6.5-.12;B.cyl(.32,.05,wx,2.6,-6.5,0xFFFFFF,20,null,0,0,Math.PI/2);B.cyl(.36,.04,wx+.01,2.6,-6.5,0x37474F,20,null,0,0,Math.PI/2);B.box(.02,.22,.03,wx-.03,2.68,-6.5,0x212121);B.box(.02,.03,.17,wx-.03,2.6,-6.43,0x212121)}
+  const P2={math:[["2 × 3 = 6","Ko'paytirish jadvali"],["+ − × :","4 ta amal"]],eng:[["A B C","apple · ball · cat"],["Hello!","Good morning!"]],rus:[["А Б В","арбуз · банан · вода"],["Привет!","Спасибо! Пока!"]]}[k];
+  mkPoster(P2[0][0],P2[0][1],S.col,cx-4.6,2.05,-4.12,Math.PI);mkPoster(P2[1][0],P2[1][1],"#FF6A1A",cx-2.3,2.05,-4.12,Math.PI);
+  if(k!=="eng"){const sx=k==="math"?-19.47:19.47,ry=k==="math"?Math.PI/2:-Math.PI/2;mkWallP(sx,-10,12,ry,M);
+   [-13.5,-9.5].forEach(z=>{const w=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.5),sky);w.position.set(sx+(k==="math"?.02:-.02),1.95,z);w.rotation.y=ry;R.add(w);const d=k==="math"?.06:-.06;
+    B.box(.1,.1,2.6,sx+d,2.75,z,0xFFFFFF);B.box(.16,.08,2.7,sx+d,1.15,z,0xFFFFFF);B.box(.1,1.6,.1,sx+d,1.95,z-1.25,0xFFFFFF);B.box(.1,1.6,.1,sx+d,1.95,z+1.25,0xFFFFFF);B.box(.08,1.5,.06,sx+d,1.95,z,0xFFFFFF)})}}
+ /* walls between classrooms */
+ mkPart(-6.5,-16,-6.5,-4,0,MKH,RM.eng,RM.math);mkPart(6.5,-16,6.5,-4,0,MKH,RM.rus,RM.eng);
+ /* corridor: lockers, exit door, plants, trophy cabinet, grades board */
+ const SB2=new Bake();const LC=[0x5A2DFF,0x16A34A,0xE53935,0xFFC531,0x29B6F6];[[-17.6,-5.2],[5.2,17.6]].forEach(([a,b])=>{let i=0;for(let x=a+.45;x<b;x+=.9,i++){const c=LC[i%5];SB2.box(.86,1.9,.46,x,.95,4.74,c);SB2.box(.8,.02,.01,x,1.55,4.505,shade(c,.75));SB2.box(.8,.02,.01,x,1.45,4.505,shade(c,.75));SB2.box(.05,.16,.04,x+.3,1.05,4.5,0xECEFF1)}mkColl(a,b,4.45,5)});
+ SB2.box(2.6,2.75,.12,0,1.38,4.96,0xE0E0E0);[-.6,.6].forEach(o=>{SB2.box(1.14,2.55,.08,o,1.28,4.92,0x0E7490);SB2.box(.7,1.1,.02,o,1.7,4.87,0xBDEBFF);SB2.box(.06,.5,.06,o*.2+(o>0?.05:-.05),1.1,4.85,0xE0E0E0)});SB2.box(2.4,.02,1.2,0,.02,4.2,0x8D6E63);
+ {const sm=SB2.mesh(VCM.clone());sm.castShadow=true;R.add(sm);const sg=signPlane("CHIQISH",'#16A34A',1.9,.5,0,3.12,4.86,Math.PI,R),sgm=sg.children[0].material;const [a,b]=mkW(-19.5,4.4),[c,d]=mkW(19.5,5.1);BUILD.push({g:sm,mats:[sm.material,sgm],box:new THREE.Box3(new THREE.Vector3(a,0,b),new THREE.Vector3(c,MKH,d)),fade:1})}
+ [[-3,4.4],[3,4.4],[-18.9,-3.4],[18.9,-3.4]].forEach(([x,z])=>{B.cyl(.3,.55,x,.27,z,0xFFFFFF,10);B.ball(.55,x,1,z,0x43A047,1,1.3);mkColl(x-.35,x+.35,z-.35,z+.35)});
+ B.box(.5,1.9,2.6,-19.2,.95,.8,0x6D4C41);B.box(.44,1.7,2.5,-19.16,1,.8,0xD7F0FF);for(let i=0;i<3;i++){B.cyl(.12,.24,-19.15,1.55,0+i*.8,0xFFC531,10);B.cyl(.04,.12,-19.15,1.38,0+i*.8,0xFFC531,6);B.box(.2,.06,.2,-19.15,1.3,0+i*.8,0x5D4037)}mkColl(-19.5,-18.9,-.5,2.1);
+ {const c=document.createElement("canvas");c.width=512;c.height=320;const t=tex(c),m=new THREE.Mesh(new THREE.PlaneGeometry(2.7,1.7),new THREE.MeshBasicMaterial({map:t}));m.position.set(19.45,1.85,.8);m.rotation.y=-Math.PI/2;R.add(m);B.box(.06,1.84,2.84,19.47,1.85,.8,0x8D6E63);MK.note={g:c.getContext("2d"),t}}
+ [[-10,1.6],[10,1.6]].forEach(([x,z])=>{B.box(1.9,.12,.55,x,.5,z,0xFF6A1A);B.box(1.9,.5,.1,x,.82,z+.25,0xFF6A1A,0,.12);[-.8,.8].forEach(o=>B.box(.1,.5,.45,x+o,.25,z,0x455A64));mkColl(x-1,x+1,z-.35,z+.35)});
+ const fm=B.mesh();fm.castShadow=true;fm.receiveShadow=true;R.add(fm);
+ rebuildHash();for(const k in MKS)mkBoard(k);mkNote();
+ /* teachers (AI) and classmates */
+ for(const k in MKS){const S=MKS[k];loadChar(S.ch,{scale:2.25,anim:"idle",shadow:true}).then(C=>{C.g.position.set(S.cx+3.6,0,-14.4);R.add(C.g);MK.chars.push(C);C.onFinish=()=>play(C,"idle");
+   const bb=new THREE.Box3().setFromObject(C.g),h=Math.max(1.4,bb.max.y-bb.min.y);const lab=labelSprite("AI · "+S.t);lab.position.y=h+.62;C.g.add(lab);
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(.26,.03,8,28),new THREE.MeshBasicMaterial({color:0x22D3EE}));ring.rotation.x=Math.PI/2;ring.position.y=h+.2;C.g.add(ring);MK.teach[k]={C,ring}});
+  MK.kids[k]=[];const free=MK.seat[k].filter(s=>!(s.ri===0&&s.ci===1));shuffle(free).slice(0,3).forEach(s=>loadChar(pick(CHS),Object.assign(npcLook(true),{anim:"sit"})).then(C=>{C.g.position.set(s.x,.02,s.z);C.g.rotation.y=Math.PI;C.onFinish=()=>play(C,"sit");R.add(C.g);MK.chars.push(C);MK.kids[k].push(C)}));
+  LIVE.push({x:MKO.x+S.cx+3.6,z:MKO.z-14.4+.4,r:2.8,label:"Ustoz bilan gaplashish",small:S.n+" · AI",ok:()=>MK.on&&!MK.exam,act:()=>mkTalk(k)})}
+ LIVE.push({x:MKO.x,z:MKO.z+3.9,r:2,label:"Chiqish",small:"Shaharga",ok:()=>MK.on&&!MK.exam,act:mkExit});
+ MK.last=performance.now();requestAnimationFrame(mkTick)}
+
+/* ---------- smart board and the grades board ---------- */
+function mkWrap(g,t,mw){const ws=String(t).split(" "),out=[];let cur="";for(const w of ws){const tt=cur?cur+" "+w:w;if(g.measureText(tt).width>mw&&cur){out.push(cur);cur=w}else cur=tt}if(cur)out.push(cur);return out}
+function mkBoard(k){const Bd=MK.boards[k];if(!Bd)return;const g=Bd.g,W=1024,H=444,S=MKS[k],E=MK.exam&&MK.exam.s===k?MK.exam:null,F="'Baloo 2',Nunito,sans-serif";
+ const gr=g.createLinearGradient(0,0,W,H);gr.addColorStop(0,"#0E1A3A");gr.addColorStop(1,"#1C3366");g.fillStyle=gr;g.fillRect(0,0,W,H);
+ g.fillStyle=S.col;g.fillRect(0,0,W,56);g.fillStyle="#fff";g.textBaseline="middle";g.font="800 30px "+F;g.textAlign="left";g.fillText("Kodify maktabi · "+S.n,22,30);g.textAlign="right";g.fillText("AI ustoz: "+S.t,W-22,30);g.textAlign="center";
+ if(E&&E.q){const q=E.q;g.fillStyle="#A9BCFF";g.font="800 28px "+F;g.fillText(`Imtihon · savol ${E.n+1} / ${E.total}`,W/2,88);
+  g.fillStyle="#fff";g.font="800 48px "+F;const ls=mkWrap(g,q.bt||q.t,W-90).slice(0,2);ls.forEach((l,i)=>g.fillText(l,W/2,142+i*54));
+  const top=ls.length>1?262:232,n=q.o.length,cols=n===3?3:2;q.o.forEach((o,i)=>{const bw=cols===3?300:440,bh=74,cxp=cols===3?W/2+(i-1)*320:(i%2?W*.73:W*.27),cyp=top+(cols===3?0:Math.floor(i/2))*88;
+   g.fillStyle=E.pick!=null?(i===q.a?"#16A34A":i===E.pick?"#B71C1C":"rgba(255,255,255,.1)"):"rgba(255,255,255,.14)";mkRR(g,cxp-bw/2,cyp-bh/2,bw,bh,18);g.fill();
+   g.fillStyle="#FFC531";g.font="800 30px "+F;g.textAlign="left";g.fillText("ABCD"[i],cxp-bw/2+16,cyp+2);g.fillStyle="#fff";g.font=(q.pics?"44px ":"800 34px ")+F;g.textAlign="center";g.fillText(String(o).slice(0,24),cxp+10,cyp+2)})}
+ else if(E&&E.done){g.fillStyle="#FFC531";g.font="800 120px "+F;g.fillText(String(E.grade),W/2,175);g.fillStyle="#fff";g.font="800 46px "+F;g.fillText(`${MKG[E.grade]} · ${E.ok}/${E.total} to'g'ri`,W/2,280);g.font="64px "+F;g.fillText("★".repeat(E.grade)+"☆".repeat(5-E.grade),W/2,365)}
+ else{const ex=SV.exams[k];g.fillStyle="#fff";g.font="800 92px "+F;g.fillText(S.n,W/2,165);g.fillStyle="#A9BCFF";g.font="800 36px "+F;g.fillText("Imtihon: 10 ta savol · ustoz yoniga bor",W/2,255);
+  g.fillStyle="#FFC531";g.font="800 40px "+F;g.fillText(ex?`Eng yaxshi baho: ${ex.best} ${"★".repeat(ex.best)}`:"Hali imtihon topshirilmagan",W/2,330);g.fillStyle="#22D3EE";g.font="800 28px "+F;g.fillText("● AI ustoz tayyor",W/2,395)}
+ Bd.t.needsUpdate=true}
+function mkNote(){const N=MK.note;if(!N)return;const g=N.g,W=512,H=320,F="'Baloo 2',Nunito,sans-serif";g.fillStyle="#C8A47A";g.fillRect(0,0,W,H);g.fillStyle="#FFFDF5";mkRR(g,14,14,W-28,H-28,14);g.fill();
+ g.fillStyle="#22106E";g.textAlign="center";g.textBaseline="middle";g.font="800 40px "+F;g.fillText("Mening baholarim",W/2,52);
+ Object.keys(MKS).forEach((k,i)=>{const S=MKS[k],ex=SV.exams[k],y=118+i*64;g.textAlign="left";g.fillStyle=S.col;g.font="800 32px "+F;g.fillText(S.n,40,y);g.textAlign="right";g.fillStyle=ex?"#22106E":"#9E9E9E";g.fillText(ex?`${ex.best}  ${"★".repeat(ex.best)}`:"—",W-40,y)});N.t.needsUpdate=true}
+
+/* ---------- questions: math and English from the shared generator, Russian here ---------- */
+function mkWhyMath(t,a){let m;
+ if(m=t.match(/^(\d+) \+ (\d+) × (\d+)/))return `Avval ko'paytirish: ${m[2]} × ${m[3]} = ${m[2]*m[3]}. Keyin qo'shamiz: ${m[1]} + ${m[2]*m[3]} = ${a}.`;
+ if(m=t.match(/^(\d+) \+ (\d+) =/)){const x=+m[1],y=+m[2];if(x<10&&x+y>10){const k=10-x;return `${x} ni 10 ga to'ldiramiz: ${x} + ${k} = 10, qolgan ${y-k} ni qo'shamiz: 10 + ${y-k} = ${a}.`}return `${x} + ${y} = ${a}. Tekshirib ko'r: ${a} − ${y} = ${x}.`}
+ if(m=t.match(/^(\d+) − (\d+) =/))return `${m[1]} − ${m[2]} = ${a}. Tekshirib ko'r: ${a} + ${m[2]} = ${m[1]}.`;
+ if(m=t.match(/^(\d+) × (\d+) =/)){const x=+m[1],y=+m[2];if(y<=4)return `${x} × ${y} — ${x} ni ${y} marta qo'shamiz: ${Array(y).fill(x).join(" + ")} = ${a}.`;if(x===9||y===9){const o=x===9?y:x;return `9 ga ko'paytirish siri: ${o} × 10 − ${o} = ${o*10} − ${o} = ${a}.`}return `${x} × ${y} = ${a}. O'rnini almashtirsa ham bir xil: ${y} × ${x} = ${a}.`}
+ if(m=t.match(/^(\d+) : (\d+) =/))return `Bo'lish — ko'paytirishning teskarisi: ${m[2]} × ${a} = ${m[1]}, demak ${m[1]} : ${m[2]} = ${a}.`;
+ if(m=t.match(/^x \+ (\d+) = (\d+)/))return `x ni topish uchun ayiramiz: x = ${m[2]} − ${m[1]} = ${a}.`;
+ if(m=t.match(/^(\d+) ning (\d+)% i/))return `${m[2]}% — yuzdan ${m[2]} qism: ${m[1]} : 100 × ${m[2]} = ${a}.`;
+ if(m=t.match(/^(\d+) ning 1\/(\d+)/))return `${m[1]} ni ${m[2]} ta teng qismga bo'lamiz: ${m[1]} : ${m[2]} = ${a}.`;
+ if(/katta/.test(t))return `Sonlarni solishtiramiz: ${a} kattaroq.`;
+ return `To'g'ri javob: ${a}.`}
+function mkEng(n){const q=KQ.next({mix:"eng",d:Math.min(10,2+n),n:4}),a=q.o[q.a];let m;q.bt=q.t;
+ if(m=q.t.match(/^"([^"]+)" o'zbekchasi/)){q.say=m[1];q.why=`«${m[1]}» — «${a}» degani.`;if(Math.random()<.35){q.listen=1;q.t="🔊 Ustozni tingla: bu so'z o'zbekchada nima?";q.bt="🔊 Tingla va tanla!"}}
+ else if(m=q.t.match(/^"([^"]+)" inglizchasi/)){q.say=a;q.why=`«${m[1]}» inglizcha «${a}» bo'ladi.`}
+ else if(m=q.t.match(/^"([^"]+)" fe'lining/)){q.say=m[1]+", "+a;q.why=`«${m[1]}» — noto'g'ri fe'l: o'tgan zamonda «${a}» bo'ladi.`}
+ else if(/___/.test(q.t)){const full=q.t.replace("___",a);q.say=full;q.why=`To'g'ri gap: «${full}».`+(a==="am"?" I bilan doim «am».":a==="is"?" He / She / It bilan «is».":a==="are"?" We / You / They bilan «are».":/s$/.test(a)&&/^(He|She|My|It)/.test(q.t)?" He / She bilan fe'lga -s qo'shiladi.":"")}
+ else q.why=`To'g'ri javob: «${a}».`;return q}
+const RUW=[["мама","ona","👩","f"],["папа","ota","👨","m*"],["кошка","mushuk","🐱","f"],["собака","it","🐶","f"],["дом","uy","🏠","m"],["школа","maktab","🏫","f"],["книга","kitob","📕","f"],["яблоко","olma","🍎","n"],["вода","suv","💧","f"],["хлеб","non","🍞","m"],["солнце","quyosh","☀️","n"],["машина","mashina","🚗","f"],["мяч","to'p","⚽","m"],["птица","qush","🐦","f"],["рыба","baliq","🐟","f"],["молоко","sut","🥛","n"],["цветок","gul","🌸","m"],["дерево","daraxt","🌳","n"],["луна","oy","🌙","f"],["ручка","ruchka","🖊️","f"]];
+const RUN=[["один",1],["два",2],["три",3],["четыре",4],["пять",5],["шесть",6],["семь",7],["восемь",8],["девять",9],["десять",10]];
+const RUC=[["красный","qizil","❤️"],["синий","ko'k","💙"],["зелёный","yashil","💚"],["жёлтый","sariq","💛"],["чёрный","qora","🖤"]];
+const RUP=[["Привет!","Salom!"],["Спасибо!","Rahmat!"],["Пока!","Xayr!"],["Как дела?","Ishlar qalay?"],["Доброе утро!","Xayrli tong!"],["Пожалуйста.","Marhamat."],["Извините.","Kechirasiz."],["Меня зовут Али.","Mening ismim Ali."],["Я люблю маму.","Men onamni yaxshi ko'raman."],["Сколько стоит?","Qancha turadi?"]];
+const RUG=[["Я ___ в школу.","иду",["идёт","идут","идём"],"«Я» bilan fe'l -у/-ю bilan tugaydi: я иду."],["Он ___ книгу.","читает",["читаю","читают","читаем"],"«Он / она» bilan -ет: он читает."],["Мы ___ в футбол.","играем",["играет","играю","играют"],"«Мы» bilan -ем: мы играем."],["Они ___ песню.","поют",["поёт","пою","поём"],"«Они» bilan -ут/-ют: они поют."],["Ты ___ по-русски?","говоришь",["говорю","говорит","говорим"],"«Ты» bilan -шь: ты говоришь."],["Она ___ молоко.","пьёт",["пью","пьют","пьём"],"«Она» bilan -ёт: она пьёт."]];
+function mkOpts(ans,pool,n){const o=[ans];for(const x of shuffle(pool))if(o.length<(n||4)&&x!==ans&&!o.includes(x))o.push(x);const s=shuffle(o);return{o:s,a:s.indexOf(ans)}}
+function mkRus(){const age=KQ.age(),k=pick(age==="6"?["pic","uz2ru","listen","num","pic"]:age==="8"?["pic","ru2uz","uz2ru","listen","num","phr","gen","col"]:["ru2uz","uz2ru","phr","gen","gram","gram","listen","col"]);
+ if(k==="num"){const [w,v]=pick(RUN);return Object.assign({t:`${v} — ruschasi qanday?`,bt:`${v} = ?`,say:w,why:`${v} — «${w}».`},mkOpts(w,RUN.map(x=>x[0])))}
+ if(k==="col"){const c=pick(RUC);return Object.assign({t:`«${c[0]}» qaysi rang?`,bt:c[0],say:c[0],why:`«${c[0]}» — ${c[1]}.`,pics:1},mkOpts(c[2],RUC.map(x=>x[2])))}
+ if(k==="phr"){const p=pick(RUP);return Math.random()<.5?Object.assign({t:`«${p[0]}» — bu nima degani?`,bt:p[0],say:p[0],why:`«${p[0]}» — «${p[1]}».`},mkOpts(p[1],RUP.map(x=>x[1]))):Object.assign({t:`«${p[1]}» — ruscha qanday?`,bt:p[1],say:p[0],why:`«${p[1]}» ruscha «${p[0]}».`},mkOpts(p[0],RUP.map(x=>x[0])))}
+ if(k==="gen"){const w=pick(RUW),g=w[3][0],ans=g==="m"?"мой":g==="f"?"моя":"моё",o=["мой","моя","моё"];
+  const why=w[3]==="m*"?`«${w[0]}» — erkak kishi, shuning uchun «мой ${w[0]}» (oxiri -а bo'lsa ham).`:g==="m"?`«${w[0]}» undosh bilan tugaydi — erkak jins: «мой ${w[0]}».`:g==="f"?`«${w[0]}» -а/-я bilan tugaydi — ayol jins: «моя ${w[0]}».`:`«${w[0]}» -о/-е bilan tugaydi — o'rta jins: «моё ${w[0]}».`;
+  return{t:`Bo'sh joyga mos so'z: ___ ${w[0]} ${w[2]}`,bt:`___ ${w[0]}  ${w[2]}`,o,a:o.indexOf(ans),say:`${ans} ${w[0]}`,why}}
+ if(k==="gram"){const r=pick(RUG);return Object.assign({t:r[0],bt:r[0],say:r[0].replace("___",r[1]),why:r[3]},mkOpts(r[1],r[2]))}
+ const w=pick(RUW);
+ if(k==="pic")return Object.assign({t:`«${w[0]}» — qaysi rasm?`,bt:w[0],say:w[0],why:`«${w[0]}» — ${w[1]} ${w[2]}.`,pics:1},mkOpts(w[2],RUW.map(x=>x[2])));
+ if(k==="listen")return Object.assign({t:"🔊 Ustozni tingla: qaysi rasm?",bt:"🔊 Tingla va tanla!",say:w[0],listen:1,why:`Ustoz «${w[0]}» dedi — ${w[1]} ${w[2]}.`,pics:1},mkOpts(w[2],RUW.map(x=>x[2])));
+ if(k==="ru2uz")return Object.assign({t:`«${w[0]}» o'zbekchasi nima?`,bt:w[0],say:w[0],why:`«${w[0]}» — «${w[1]}».`},mkOpts(w[1],RUW.map(x=>x[1])));
+ return Object.assign({t:`${w[2]} «${w[1]}» — ruschasi qanday?`,bt:`${w[2]} ${w[1]}`,say:w[0],why:`«${w[1]}» ruscha «${w[0]}».`},mkOpts(w[0],RUW.map(x=>x[0])))}
+function mkGen(k,n){if(k==="math"){const q=KQ.next({mix:"math",d:Math.min(10,2+n),n:4});q.bt=q.t;q.why=mkWhyMath(q.t,q.o[q.a]);return q}return k==="eng"?mkEng(n):mkRus()}
+
+/* ---------- short lessons: one card at a time ---------- */
+const SP=(t,l,lab)=>`<button class="mksp" data-act="mksay" data-t="${esc(t)}" data-l="${l}">🔊 ${esc(lab||t)}</button>`;
+const MKL={
+ math:[{h:"O'nlikka to'ldirib qo'sh",b:"<b>8 + 5</b> = 8 + <b>2</b> + 3 = 10 + 3 = <b>13</b><br>Avval 10 ga yetkaz, keyin qolganini qo'sh."},
+  {h:"Ko'paytirish — bir xil sonlarni qo'shish",b:"<b>4 × 3</b> = 4 + 4 + 4 = <b>12</b><br>4 ni 3 marta qo'shdik."},
+  {h:"9 ga ko'paytirish siri",b:"<b>9 × 7</b> = 7 × 10 − 7 = 70 − 7 = <b>63</b>"},
+  {h:"Bo'lish — ko'paytirishning teskarisi",b:"<b>24 : 6</b> = ?<br>6 × <b>4</b> = 24, demak 24 : 6 = <b>4</b>."},
+  {h:"Amallar tartibi",b:"<b>2 + 3 × 4</b> = 2 + 12 = <b>14</b><br>Avval ko'paytirish va bo'lish, keyin qo'shish va ayirish."},
+  {h:"Foizlar oson",b:"<b>50%</b> — yarmi · <b>25%</b> — choragi · <b>10%</b> — o'ndan biri<br>80 ning 25% i = 80 : 4 = <b>20</b>"}],
+ eng:[{h:"Ranglar — Colors",b:["red","blue","green","yellow"].map(w=>SP(w,"en-US")).join("")+"<br>qizil · ko'k · yashil · sariq"},
+  {h:"Hayvonlar — Animals",b:["cat","dog","bird","fish"].map(w=>SP(w,"en-US")).join("")+"<br>mushuk · it · qush · baliq"},
+  {h:"Salomlashish",b:SP("Hello!","en-US")+SP("Good morning!","en-US")+SP("Thank you!","en-US")+SP("Goodbye!","en-US")+"<br>Salom · Xayrli tong · Rahmat · Xayr"},
+  {h:"am · is · are",b:SP("I am a student.","en-US")+SP("She is my sister.","en-US")+SP("They are my friends.","en-US")+"<br>I → <b>am</b>, he/she/it → <b>is</b>, we/you/they → <b>are</b>"},
+  {h:"O'tgan zamon",b:SP("go, went","en-US")+SP("see, saw","en-US")+SP("eat, ate","en-US")+"<br>Kecha nima qilding? <i>I went to school.</i>"}],
+ rus:[{h:"Alifbo — Азбука",b:SP("А — арбуз","ru-RU")+SP("Б — банан","ru-RU")+SP("В — вода","ru-RU")+SP("Г — гора","ru-RU")},
+  {h:"Salomlashish",b:SP("Привет!","ru-RU")+SP("Спасибо!","ru-RU")+SP("Пока!","ru-RU")+SP("Как дела?","ru-RU")+"<br>Salom · Rahmat · Xayr · Ishlar qalay?"},
+  {h:"Sanoq — Счёт",b:SP("один, два, три, четыре, пять","ru-RU","1–5")+SP("шесть, семь, восемь, девять, десять","ru-RU","6–10")},
+  {h:"мой · моя · моё",b:SP("мой папа","ru-RU")+SP("моя мама","ru-RU")+SP("моё яблоко","ru-RU")+"<br>Undosh — <b>мой</b>, -а/-я — <b>моя</b>, -о/-е — <b>моё</b>"},
+  {h:"Ismingni ayt",b:SP("Как тебя зовут?","ru-RU")+SP("Меня зовут Али.","ru-RU")+"<br>Isming nima? — Mening ismim Ali."}]};
+
+/* ---------- voice ---------- */
+function mkSay(t,lang){if(!lang||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF\u2B00-\u2BFF]/gu," "));u.lang=lang;u.rate=.88;const v=speechSynthesis.getVoices().find(v=>(v.lang||"").replace("_","-").toLowerCase().startsWith(lang.slice(0,2)));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function mkAct(k,anim){const T=MK.teach[k];if(!T)return;play(T.C,anim,true)}
+function mkBub(k,txt,ms){const T=MK.teach[k];if(T)bubble("mk_"+k,T.C.g,txt,ms||3200)}
+
+/* ---------- in and out ---------- */
+function mkFade(){const d=document.createElement("div");d.className="mkfade";document.body.appendChild(d);setTimeout(()=>d.remove(),800)}
+function mkEnter(){if(paused||MK.on)return;mkBuild();setRide("");mkFade();MK.keep={fog:[scene.fog.color.getHex(),scene.fog.near,scene.fog.far],bg:scene.background,far:cam.far,pitch,zoom};
+ scene.fog.color.set(0xEDE4D3);scene.fog.near=24;scene.fog.far=62;scene.background=new THREE.Color(0xEDE4D3);cam.far=90;cam.updateProjectionMatrix();if(UY.pano)UY.pano.visible=false;if(UY.clouds)UY.clouds.forEach(c=>c.visible=false);
+ MK.root.visible=true;MK.on=true;MK.greet={};MK.room="";INDOOR={x0:MKO.x-19.08,x1:MKO.x+19.08,z0:MKO.z-15.58,z1:MKO.z+4.58};
+ P.pos.set(MKO.x,0,MKO.z+2);P.ry=Math.PI;P.dir.set(0,0,-1);P.speed=0;P.y=0;P.vy=0;P.ground=true;yaw=0;pitch=.8;zoom=.64;camInit=false;near=null;$("act").hidden=true;document.body.classList.add("mk-in");
+ beep(520,.08);setTimeout(()=>beep(660,.1),110);toast("Maktabga xush kelibsan! Xonani tanla: Matematika, Ingliz tili yoki Rus tili.",3600);if(ONL.on)sendPres(true)}
+function mkExit(){if(!MK.on)return;if(MK.exam)mkStop();mkFade();const k=MK.keep;MK.on=false;MK.root.visible=false;INDOOR=null;document.body.classList.remove("mk-in");
+ if(k){scene.fog.color.setHex(k.fog[0]);scene.fog.near=k.fog[1];scene.fog.far=k.fog[2];scene.background=k.bg;cam.far=k.far;cam.updateProjectionMatrix();pitch=k.pitch;zoom=k.zoom}if(UY.pano)UY.pano.visible=true;if(UY.clouds)UY.clouds.forEach(c=>c.visible=true);
+ const sd=DOORS.find(d=>d.id==="school");P.pos.set(sd?sd.x:-20,0,(sd?sd.z:-9.6)+.6);P.ry=0;P.dir.set(0,0,1);P.speed=0;yaw=Math.PI;camInit=false;near=null;$("act").hidden=true;try{speechSynthesis.cancel()}catch(e){}if(ONL.on)sendPres(true)}
+
+/* ---------- talking to the AI teacher ---------- */
+function mkHead(k,line){const S=MKS[k];return `<div class="cust"><div class="mkav" style="background:${S.col}">🧑‍🏫<i>AI</i></div><div class="bub">${line}</div></div>`}
+function mkTalk(k){const S=MKS[k],ex=SV.exams[k];MK.sub=k;mkAct(k,"emote-yes");mkSay(S.say||"",S.lang);
+ openPop("mk",`<div class="ph"><h2>${S.n} xonasi</h2><span class="pill mkai">● AI ustoz</span></div>${mkHead(k,esc(S.hi))}
+  <button class="big org" data-act="mkexam">📝 Imtihon topshirish<small class="mksm">10 ta savol · o'z fanidan</small></button>
+  <button class="big" data-act="mklesson">📘 Qisqa dars</button>${k==="eng"&&PL.en_school?'<button class="big" data-act="mkspeak" style="background:#0E7490">🎤 Gapirish darsi</button>':""}
+  <p class="mkbest">${ex?`Eng yaxshi bahoing: <b>${ex.best}</b> ${"★".repeat(ex.best)} · ${ex.n} marta topshirding`:"Bu fandan hali imtihon topshirmagansan."}</p><button class="ghost" data-act="close">Yopish</button>`)}
+function mkLesson(k,i){const L=MKL[k],c=L[(i%L.length+L.length)%L.length];MK.card=i;
+ openPop("mk",`<div class="ph"><h2>📘 ${MKS[k].n} · dars</h2><span class="pill">${(i%L.length+L.length)%L.length+1}/${L.length}</span></div>${mkHead(k,esc(c.h))}<div class="mkcard">${c.b}</div>
+  <button class="big" data-act="mknext">Keyingi karta ▶</button><button class="big org" data-act="mkexam">📝 Imtihonga tayyorman</button><button class="ghost" data-act="mkback">Orqaga</button>`)}
+PL.mk={click(act,b){const k=MK.sub;if(act==="mkexam")return mkStart(k);if(act==="mklesson")return mkLesson(k,0);if(act==="mknext")return mkLesson(k,MK.card+1);if(act==="mkback")return mkTalk(k);
+ if(act==="mksay")return mkSay(b.dataset.t,b.dataset.l);if(act==="mkspeak"){closePop();return PL.en_school.open()}if(act==="mkagain")return mkStart(k);if(act==="mkout"){closePop();return}}};
+
+/* ---------- the exam: sit at a desk, questions on the board, answers below ---------- */
+function mkCam(k){const S=MKS[k],bx=MKO.x+S.cx-1.2,bz=MKO.z-15.9,by=1.95,asp=innerWidth/innerHeight,vh=cam.fov*Math.PI/360,hh=Math.atan(Math.tan(vh)*asp),land=asp>1.15;let d,tx=bx,ty=by;
+ let px=bx;if(land){d=Math.min(11.5,Math.max(6.2,7/Math.tan(hh)));px=tx=bx+d*Math.tan(hh)*.5}else{d=Math.min(11.6,Math.max(7,6.8/(2*Math.tan(hh))));ty=by-d*Math.tan(vh)*.42}
+ CAMOVR={p:new THREE.Vector3(px,by+.45,bz+d),t:new THREE.Vector3(tx,ty,bz),l:new THREE.Vector3(tx,ty,bz)}}
+function mkStart(k){closePop();const S=MKS[k],seat=MK.seat[k].find(s=>s.ri===0&&s.ci===1);MK.exam={s:k,n:0,ok:0,total:10,res:[],q:null,pick:null,lock:false};
+ P.pos.set(MKO.x+seat.x,0,MKO.z+seat.z);P.ry=Math.PI;P.dir.set(0,0,-1);P.speed=0;P.anim="idle";if(hero)play(hero,"sit");
+ paused=true;resetInput();near=null;$("act").hidden=true;document.body.classList.add("mk-exam");mkCam(k);
+ const T=MK.teach[k];if(T)T.C.g.rotation.y=0;mkAct(k,"interact-right");mkBub(k,k==="eng"?"Let's start! 10 savol, shoshilma.":k==="rus"?"Начинаем! 10 ta savol, shoshilma.":"Boshladik! 10 ta savol, shoshilma.",2600);
+ let el=$("mkx");if(!el){el=document.createElement("div");el.id="mkx";el.className="mkx";document.body.appendChild(el);el.addEventListener("click",e=>{const b=e.target.closest("[data-mk]");if(!b)return;const a=b.dataset.mk;if(a==="ans")mkAnswer(+b.dataset.i);else if(a==="next")mkNext();else if(a==="quit")mkStop(true);else if(a==="hear"&&MK.exam&&MK.exam.q)mkSay(MK.exam.q.say,MKS[MK.exam.s].lang)})}
+ el.hidden=false;setTimeout(()=>mkAsk(),400)}
+function mkAsk(){const E=MK.exam;if(!E)return;if(E.n>=E.total)return mkEnd();const k=E.s,S=MKS[k],q=E.q=mkGen(k,E.n);E.pick=null;E.lock=false;window.KKXP&&KKXP.ask&&KKXP.ask(k);mkBoard(k);
+ $("mkx").innerHTML=`<div class="mkxh"><b>${S.n} imtihoni</b><span class="pill">${E.n+1}/${E.total}</span><button data-mk="quit" aria-label="Imtihondan chiqish">✕</button></div>
+  <div class="prog">${Array.from({length:E.total},(_,i)=>`<i class="${i<E.res.length?(E.res[i]?"ok":"no"):""}"></i>`).join("")}</div>
+  <p class="mkq">${esc(q.t)}</p>${q.listen?'<button class="mkhear" data-mk="hear">🔊 Yana eshitish</button>':""}
+  <div class="mko ${q.pics?"pics":""} ${q.o.length===3?"three":""}">${q.o.map((o,i)=>`<button data-mk="ans" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="mkfb" id="mkfb"></div>`;
+ if(q.listen)setTimeout(()=>mkSay(q.say,S.lang),350);if(E.n>0&&Math.random()<.4)mkAct(k,"interact-right")}
+function mkAnswer(i){const E=MK.exam;if(!E||E.lock)return;E.lock=true;const k=E.s,S=MKS[k],q=E.q,ok=i===q.a;E.pick=i;E.res.push(ok);mkBoard(k);
+ [...document.querySelectorAll("#mkx .mko button")].forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("ok");else if(j===i)b.classList.add("no")});
+ const fb=$("mkfb");if(S.lang&&q.say)mkSay(q.say,S.lang);
+ if(ok){E.ok++;ding();window.KKXP&&KKXP(1,k);const pr=k==="eng"?pick(["Great job!","Correct!","Well done!"]):k==="rus"?pick(["Молодец!","Правильно!","Отлично!"]):pick(["To'g'ri! Barakalla!","Zo'r!","Ofarin!"]);
+  fb.className="mkfb ok";fb.textContent=S.t+": "+pr;mkAct(k,"emote-yes");mkBub(k,pr,1500);const kid=pick(MK.kids[k]||[]);if(kid&&Math.random()<.5)play(kid,"emote-yes",true);E.n++;setTimeout(()=>{if(MK.exam===E)mkAsk()},1100)}
+ else{buzz();mkAct(k,"emote-no");mkBub(k,k==="eng"?"Almost! Look:":k==="rus"?"Почти! Смотри:":"Deyarli! Qara:",1800);fb.className="mkfb no";
+  fb.innerHTML=`<div class="mkwhy">💡 <b>${esc(S.t)}:</b> ${esc(q.why||("To'g'ri javob: "+q.o[q.a]))}</div><button class="big mknext" data-mk="next">Tushundim ▶</button>`;E.n++}}
+function mkNext(){const E=MK.exam;if(E&&E.lock)mkAsk()}
+function mkEnd(){const E=MK.exam,k=E.s,S=MKS[k],g=E.ok>=9?5:E.ok>=7?4:E.ok>=5?3:2;E.done=true;E.grade=g;E.q=null;mkBoard(k);
+ const old=SV.exams[k]||{best:0,n:0};SV.exams[k]={best:Math.max(old.best,g),last:g,n:(old.n||0)+1,day:today()};save();mkNote();
+ const coins=E.ok*3+(g===5?20:g===4?10:0);if(coins)addCoins(coins);if(g>=3)progress("school");if(g>=4){confetti();[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*120))}
+ mkAct(k,g>=3?"emote-yes":"emote-no");const line=g===5?(k==="eng"?"Excellent! You are a star!":k==="rus"?"Отлично! Ты молодец!":"A'lo! Sen haqiqiy matematiksan!"):g===4?"Yaxshi natija! Yana ozgina mashq qilsang — a'lo bo'ladi.":g===3?"Imtihondan o'tding! Qisqa darsni takrorlab, yana urinib ko'r.":"Hechqisi yo'q! Qisqa darsni ko'rib chiq va qayta topshir.";
+ mkSay(g===5&&S.lang?line:"",S.lang);mkStop();MK.sub=k;
+ openPop("mk",`<div class="ph"><h2>Imtihon natijasi</h2><span class="pill">${S.n}</span></div><div class="mkres" style="--c:${S.col}"><b>${g}</b><span>${MKG[g]}</span><i>${"★".repeat(g)}${"☆".repeat(5-g)}</i><small>${E.ok}/${E.total} to'g'ri javob · +${coins} tanga</small></div>${mkHead(k,esc(line))}
+  <button class="big org" data-act="mkagain">🔁 Qayta topshirish</button><button class="big" data-act="mklesson">📘 Qisqa dars</button><button class="ghost" data-act="mkout">Boshqa xonaga borish</button>`)}
+function mkStop(quit){const E=MK.exam;MK.exam=null;CAMOVR=null;document.body.classList.remove("mk-exam");const el=$("mkx");if(el)el.hidden=true;
+ if(E){const S=MKS[E.s];P.pos.set(MKO.x+S.cx+2.6,0,MKO.z-9.6);P.ry=Math.PI;if(hero)play(hero,"idle");P.anim="idle";if(!E.done)mkBoard(E.s);if(quit){toast("Imtihon to'xtatildi. Tayyor bo'lsang, ustoz yoniga qayt.",2600);paused=!started}}
+ yaw=0;pitch=.8;zoom=.64;camInit=false}
+
+/* ---------- life inside: teachers turn to you, wave when you come in, AI rings spin ---------- */
+function mkTick(){const now=performance.now(),dt=Math.min(.05,(now-MK.last)/1000);MK.last=now;requestAnimationFrame(mkTick);if(!MK.on)return;
+ for(const C of MK.chars)if(C.mixer)C.mixer.update(dt);
+ const lx=P.pos.x-MKO.x,lz=P.pos.z-MKO.z,room=lz<-4.1?(lx<-6.5?"math":lx>6.5?"rus":"eng"):"";
+ if(room!==MK.room){MK.room=room;if(room&&!MK.greet[room]&&!MK.exam){MK.greet[room]=1;mkAct(room,"emote-yes");mkBub(room,MKS[room].wave,2600);mkSay(MKS[room].wave,MKS[room].lang);if(!SV.mkHint){SV.mkHint=1;save();toast("Ustoz yoniga borib «Ustoz bilan gaplashish» tugmasini bos.",3200)}}}
+ for(const k in MK.teach){const T=MK.teach[k];T.ring.rotation.z+=dt*2;T.ring.position.y+=Math.sin(now/400)*.0015;if(!MK.exam&&room===k){const g=T.C.g;g.rotation.y=lerpAng(g.rotation.y,Math.atan2(lx-g.position.x,lz-g.position.z),Math.min(1,dt*5))}}}
+
+if(TEST)window.__mk={enter:()=>mkEnter(),exit:()=>mkExit(),talk:k=>mkTalk(k),start:k=>mkStart(k),ans:i=>mkAnswer(i),next:()=>mkNext(),lesson:k=>{MK.sub=k;mkLesson(k,0)},st:()=>({on:MK.on,built:MK.built,exam:MK.exam&&{s:MK.exam.s,n:MK.exam.n,ok:MK.exam.ok,a:MK.exam.q&&MK.exam.q.a,t:MK.exam.q&&MK.exam.q.t},teach:Object.keys(MK.teach).length,chars:MK.chars.length,P:[+(P.pos.x-MKO.x).toFixed(2),+(P.pos.z-MKO.z).toFixed(2)],ex:SV.exams}),gen:(k,n)=>mkGen(k,n||0)};
 if(TEST)window.__city={P,ev:c=>eval(c),scene:()=>scene,cam:()=>cam.position.toArray().map(v=>+v.toFixed(2)),camIn:()=>{const out=[],bb=new THREE.Box3();scene.traverse(o=>{if(o.isMesh&&!o.isInstancedMesh&&o.geometry){bb.setFromObject(o);if(bb.containsPoint(cam.position)&&bb.max.x-bb.min.x<60)out.push({n:o.name,col:o.material&&o.material.color&&o.material.color.getHexString(),op:o.material.opacity,tr:o.material.transparent,min:bb.min.toArray().map(v=>+v.toFixed(1)),max:bb.max.toArray().map(v=>+v.toFixed(1))})}});return out},SV:()=>SV,tp:(x,z)=>{P.pos.set(x,0,z);P.speed=0},doors:()=>DOORS.map(d=>({id:d.id,num:d.num,x:d.x,z:d.z})),act:()=>{const n=near&&near.id;if(near)doAction(near);return n},
  cur:()=>CUR?CUR.a:-1,letter:()=>LETTER&&{num:LETTER.num,expr:LETTER.expr},kind:()=>popKind,begin,remotes:()=>[...REM.values()].map(r=>({name:r.name,x:r.cur.x,z:r.cur.z,anim:r.anim,v:r.vk,loaded:!!r.C})),
  onl:()=>({on:ONL.on,host:ONL.host,code:ONL.code,n:ONL.n}),say,hero:()=>!!(hero&&hero.mixer),ride:()=>P.ride,near:()=>near&&near.id,key:(n,v)=>{K[n]=v},setYaw:v=>{yaw=v},setPitch:(v,z)=>{pitch=v;if(z)zoom=z},setFP,npcs:()=>NPCS.length,cars:()=>CARS.map(c=>({k:c.kind,x:+c.x.toFixed(1),z:+c.z.toFixed(1),v:+c.v.toFixed(2)})),light:()=>LIGHT.ph,fps:()=>FPS,lowq:()=>LOWQ,ball:()=>({x:BALL.x,z:BALL.z}),
