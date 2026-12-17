@@ -1,6 +1,20 @@
 /* Kodify Kids loading screen ("Raketa"): logo drops in, letters pop, a rocket flies along the bar.
    Put <script src="/splash.js"></script> at the top of <head>. It stays until the page has loaded
    (at least ~1.6 s so the animation can play, at most 9 s). On app.html it shows once per visit. */
+/* no pinch / double-tap zoom, like a real app (Instagram, Telegram) */
+(function () {
+  var d = document, m = d.querySelector('meta[name="viewport"]');
+  if (!m) { m = d.createElement("meta"); m.name = "viewport"; (d.head || d.documentElement).appendChild(m); }
+  m.content = "width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover";
+  var st = d.createElement("style");
+  st.textContent = "html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}";
+  (d.head || d.documentElement).appendChild(st);
+  var o = { passive: false };
+  ["gesturestart", "gesturechange", "gestureend"].forEach(function (t) { d.addEventListener(t, function (e) { e.preventDefault(); }, o); });
+  d.addEventListener("touchmove", function (e) { if (e.touches.length > 1 || (e.scale && e.scale !== 1)) e.preventDefault(); }, o);
+  addEventListener("wheel", function (e) { if (e.ctrlKey) e.preventDefault(); }, o);
+  addEventListener("keydown", function (e) { if ((e.ctrlKey || e.metaKey) && /^(\+|-|=|0)$/.test(e.key)) e.preventDefault(); });
+})();
 /* device settings from the Settings tab, applied on every page before it draws */
 (function () {
   function g(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
