@@ -54,7 +54,7 @@
           var all = {}; pres.forEach(function (p, id) { all[id] = p; });
           conns.forEach(function (c) { try { if (c.open) c.send({ t: "all", all: all }); } catch (e) {} });
         }
-        function bcast() { if (bt) return; bt = setTimeout(function () { bt = 0; sendAll(); }, conns.size > 8 ? 250 : 120); }
+        function bcast() { if (bt) return; bt = setTimeout(function () { bt = 0; sendAll(); }, conns.size > 8 ? 160 : 70); }
         function dropOthers() { Array.from(pres.keys()).forEach(function (k) { if (k !== me) pres.delete(k); }); notify(); }
         var room = {
           peers: list,

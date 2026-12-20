@@ -144,8 +144,12 @@
       '<li><span>Telefon so\'rasa: <b>«Sozlamalar»</b> → <b>«Shu manbadan ruxsat berish»</b> ni yoqing (bir marta)</span></li>' +
       '<li><span><b>«O\'rnatish»</b> ni bosing. «Play Protect» ogohlantirsa: <b>«Batafsil» → «Baribir o\'rnatish»</b></span></li></ol>' +
       '<p style="margin:0 0 4px;font-size:14px">«Ilova o\'rnatilmadi» chiqsa: eski Kodify Kids ilovasini o\'chirib, qayta o\'rnating. Fayl ochilmasa, saytni <b>Chrome</b>\'da oching.</p>' +
+      '<div style="background:#FFF4E5;border-radius:14px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.4"><b>Samsung</b>da «Заблокировано неизвестное приложение» (<b>Автоблокировщик</b>) chiqsa:<br>' +
+      '<b>Sozlamalar → Xavfsizlik va maxfiylik → Avtoblokirovka</b> (Настройки → Безопасность и конфиденциальность → Автоблокировщик) ni vaqtincha o\'chiring, ilovani o\'rnating va keyin qayta yoqing.<br>' +
+      'Yoki o\'chirmasdan pastdagi <b>«Brauzer orqali o\'rnatish»</b> ni tanlang.</div>' +
       '<a class="bt or" href="' + APK + '" download>Qayta yuklab olish</a>' +
-      (deferred ? '<button class="bt sf" data-kki-pwa>Yoki brauzer orqali o\'rnatish</button>' : ''));
+      (deferred ? '<button class="bt sf" data-kki-pwa>Brauzer orqali o\'rnatish (APK\'siz)</button>'
+                : '<p style="margin:8px 0 0;font-size:14px"><b>Brauzer orqali o\'rnatish (APK\'siz):</b> Chrome menyusi <b>⋮</b> → <b>«Ilovani o\'rnatish»</b> yoki <b>«Bosh ekranga qo\'shish»</b>. Samsung Internet\'da: <b>☰ → «Добавить страницу на» → «Главный экран»</b>.</p>'));
     var b = bg && bg.querySelector("[data-kki-pwa]");
     if (b) b.onclick = function () { var d = deferred; deferred = null; close(); if (d) d.prompt(); };
   }

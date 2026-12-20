@@ -108,6 +108,9 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0}
  .spd{bottom:calc(214px + env(safe-area-inset-bottom,0px));font-size:38px}.tb{width:70px;height:70px}.tb.steer{width:72px;height:72px}.ped{width:58px;height:84px}.ped.brake{width:70px;height:62px}.tb.fire{width:90px;height:90px;margin-top:-22px}.ctl{gap:7px}.pos{font-size:44px}.mm{width:112px;height:112px}}
 .mute{position:fixed;z-index:12;right:max(150px,calc(env(safe-area-inset-right,0px) + 150px));top:calc(10px + env(safe-area-inset-top,0px));width:42px;height:42px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
 .mute{left:max(14px,env(safe-area-inset-left,0px));right:auto!important;top:calc(102px + env(safe-area-inset-top,0px))!important}.mute:not(.cam){left:max(112px,calc(env(safe-area-inset-left,0px) + 112px))}
+.mute.cam.rear{top:calc(152px + env(safe-area-inset-top,0px))!important}
+.reartag{position:fixed;z-index:12;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));background:#FFC531;color:#22106E;font:800 14px Nunito,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
+.warn{position:fixed;z-index:13;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top,0px));background:#E53935;color:#fff;font:800 17px Nunito,sans-serif;padding:8px 16px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 8px 24px rgba(229,57,53,.5);pointer-events:none;text-align:center;animation:wblink .5s steps(2) infinite}@keyframes wblink{50%{opacity:.55}}.warn small{display:block;font-size:13px;opacity:.95}
 .mute.cam{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font:800 15px 'Nunito',sans-serif}.mute.cam.on{background:#FFC531;color:#22106E}
 .res table{width:100%;border-collapse:collapse;font-weight:800}.res td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.12)}.res tr.me td{color:var(--yel)}
 .res td:first-child{font:800 26px/1 'Baloo 2',sans-serif;width:52px}
@@ -180,6 +183,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0}
  <div class="slots"><div class="slot" id="sl0"></div><div class="slot" id="sl1"></div></div>
  <div class="msg" id="hMsg"></div><div class="toast" id="hToast" hidden></div>
 </div>
+<button class="mute cam rear" id="bRear" hidden aria-label="Orqani ko'rish (V)" aria-pressed="false"><svg class="ic" style="transform:rotate(-90deg)"><use href="/icons/ui.svg#arrow-left"/></svg><span>Orqa</span></button><div class="reartag" id="rearTag" hidden>ORQA KO'RINISH · qurol orqaga otiladi</div><div class="warn" id="warn" hidden></div>
 <button class="mute cam" id="bCam" hidden aria-label="Kamera: mashina ko'zi" aria-pressed="false"><svg class="ic"><use href="/icons/ui.svg#eye"/></svg><span>Ko'z</span></button>
 <button class="mute" id="bMute" hidden aria-label="Ovoz"><svg class="ic"><use href="/icons/ui.svg#smiley"/></svg></button>
 <div class="ctl l" id="ctlL" hidden><button class="tb steer" id="tL" aria-label="Chapga"><svg><use href="/icons/ui.svg#arrow-left"/></svg></button><button class="tb steer" id="tR" aria-label="O'ngga"><svg><use href="/icons/ui.svg#arrow-right"/></svg></button></div>
@@ -464,11 +468,12 @@ let EVN=0;const EV=[],SEEN=new Set(),MIS=[],BOLTS=[],MINES=[],SHOCKS=[];
 function giveItem(c,it){if(c.items.length>=2)return false;c.items.push(it);if(c===ME){drawSlots(true);beep(880,.08);setTimeout(()=>beep(1320,.1),70)}return true}
 function emit(e){e.id=++EVN;e.at=Date.now();EV.push(e);if(EV.length>24)EV.shift();applyEvent(myPeer(),e,true)}
 const myPeer=()=>NET.me||"me";
-function useItem(c,k){const it=c.items[k];if(!it||c.spin>0||!RACE.on)return;c.items.splice(k,1);if(c===ME)drawSlots();
+function useItem(c,k){const it=c.items[k];if(!it||c.spin>0||!RACE.on)return;c.items.splice(k,1);if(c===ME)drawSlots();const back=c===ME&&REAR;
+ if(back&&(it==="rocket"||it==="bolt")){const inc=incoming();if(inc&&inc.back&&inc.d<140){emit({k:"mkill",mid:inc.m.id});toast(IC("target","#FFC531")+" Raketani urib tushirding!",1600);beep(880,.1,"square",.05);setTimeout(()=>beep(1320,.14,"square",.05),90);window.KKXP&&KKXP(1);return}}
  if(it==="nitro"){c.boost=2.6;if(c===ME){beep(300,.3,"sawtooth",.05);toast(IC("fire","#39C6FF")+" Nitro!")}}
  else if(it==="shield"){c.shield=6;if(c===ME)toast(IC("shield-check","#7CF2B0")+" Qalqon yoqildi")}
- else if(it==="rocket"){const ord=order(),p=ord.indexOf(c),tgt=p>0?ord[p-1]:ord[p+1]||null;if(c===ME&&tgt)toast(IC("rocket-launch","#FF3D3D")+" Raketa: "+esc(tgt.nm),1400);emit({k:"mis",from:c.id,tgt:tgt?tgt.id:"",i:c.idx,lat:c.lat});if(c===ME)beep(520,.25,"sawtooth",.05)}
- else if(it==="bolt"){let h=c.h,bd=90;for(const o of CARS){if(o===c||o.fin)continue;const dx=o.x-c.x,dz=o.z-c.z,d=Math.hypot(dx,dz);if(d>bd||d<1)continue;let a=Math.atan2(dx,dz)-c.h;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<.6){bd=d;h=Math.atan2(dx+Math.sin(o.h)*o.v*d/110,dz+Math.cos(o.h)*o.v*d/110)}}emit({k:"bolt",from:c.id,x:c.x,z:c.z,h});if(c===ME)[0,90,180].forEach(t=>setTimeout(()=>beep(1100,.05,"square",.04),t))}
+ else if(it==="rocket"){const ord=order(),p=ord.indexOf(c),bk=back&&ord[p+1]?ord[p+1]:null,tgt=bk||(p>0?ord[p-1]:ord[p+1]||null);if(c===ME&&tgt)toast(IC("rocket-launch","#FF3D3D")+(bk?" Orqaga raketa: ":" Raketa: ")+esc(tgt.nm),1400);emit(bk?{k:"mis",from:c.id,tgt:bk.id,i:wrap(c.idx-4),lat:c.lat,dir:-1}:{k:"mis",from:c.id,tgt:tgt?tgt.id:"",i:c.idx,lat:c.lat});if(c===ME)beep(520,.25,"sawtooth",.05)}
+ else if(it==="bolt"){const fh=back?c.h+Math.PI:c.h;let h=fh,bd=90;for(const o of CARS){if(o===c||o.fin)continue;const dx=o.x-c.x,dz=o.z-c.z,d=Math.hypot(dx,dz);if(d>bd||d<1)continue;let a=Math.atan2(dx,dz)-fh;a=Math.atan2(Math.sin(a),Math.cos(a));if(Math.abs(a)<.6){bd=d;h=Math.atan2(dx+Math.sin(o.h)*o.v*d/110,dz+Math.cos(o.h)*o.v*d/110)}}emit({k:"bolt",from:c.id,x:c.x,z:c.z,h});if(c===ME)[0,90,180].forEach(t=>setTimeout(()=>beep(1100,.05,"square",.04),t))}
  else if(it==="mine"){const[x,z]=[c.x-Math.sin(c.h)*3.2,c.z-Math.cos(c.h)*3.2];emit({k:"mine",from:c.id,x,z});if(c===ME)beep(220,.15,"triangle",.06)}
  else if(it==="shock"){const lead=order()[0],pts=[];for(let n=0;n<3;n++){const i=wrap(lead.idx+60+n*28);pts.push(posAt(i,rnd(-HALF+2,HALF-2)))}emit({k:"shock",from:c.id,pts});if(c===ME)toast(IC("sparkle","#FFC531")+" Zarba birinchining oldida!")}}
 /* an event from anyone (including this device) */
@@ -479,7 +484,7 @@ function applyEvent(peer,e,local){const key=peer+":"+e.id;if(SEEN.has(key))retur
   for(let k=0;k<4;k++){const fin=new THREE.Mesh(new THREE.BoxGeometry(.05,.5,.5),new THREE.MeshStandardMaterial({color:0xFF2E4D}));const a=k*Math.PI/2;fin.position.set(Math.cos(a)*.32,Math.sin(a)*.32,-.7);fin.rotation.z=a;m.add(fin)}
   const fl=new THREE.Mesh(new THREE.ConeGeometry(.24,1.4,12,1,true),ADD(0xFF9A3C));fl.rotation.x=-Math.PI/2;fl.position.z=-1.55;m.add(fl);const core=new THREE.Mesh(new THREE.ConeGeometry(.12,.8,10,1,true),ADD(0xFFF1B8));core.rotation.x=-Math.PI/2;core.position.z=-1.2;m.add(core);
   const gl=glow(0xFF6A3C,2.4,.85);gl.position.z=-1;m.add(gl);m.userData.fl=fl;m.scale.setScalar(1.25);scene.add(m);
-  const[x,z]=posAt(e.i,e.lat);MIS.push({m,i:e.i,lat:e.lat,x,z,tgt:e.tgt,from:e.from,t:0})}
+  const[x,z]=posAt(e.i,e.lat);MIS.push({m,i:e.i,lat:e.lat,x,z,tgt:e.tgt,from:e.from,t:0,dir:e.dir||1,id:key})}
  else if(e.k==="bolt"){for(let n=0;n<3;n++){const g=new THREE.Group(),core=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,2.2,8),ADD(0xF3E6FF));core.rotation.x=Math.PI/2;g.add(core);
   const sh=new THREE.Mesh(new THREE.CylinderGeometry(.32,.05,3.2,10,1,true),ADD(0xA45CFF));sh.rotation.x=-Math.PI/2;sh.position.z=-.4;sh.material.opacity=.6;g.add(sh);const gl=glow(0xB57BFF,2.6);g.add(gl);g.visible=false;scene.add(g);BOLTS.push({g,i:nearestFull(e.x,e.z),x:e.x,z:e.z,h:e.h,t:-n*.12,from:e.from})}}
  else if(e.k==="mine"){const g=new THREE.Group(),dark=new THREE.MeshStandardMaterial({color:0x2B2F3A,metalness:.6,roughness:.35}),led=new THREE.MeshBasicMaterial({color:0xFF3D3D});
@@ -493,19 +498,24 @@ function applyEvent(peer,e,local){const key=peer+":"+e.id;if(SEEN.has(key))retur
   const ring=new THREE.Mesh(G_RING,ADD(0x7FE7FF));ring.rotation.x=-Math.PI/2;ring.position.set(x,.08+dy,z);ring.scale.setScalar(3.4);scene.add(ring);
   const arcs=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xE6FBFF,transparent:true,blending:THREE.AdditiveBlending}));arcs.position.set(x,dy,z);scene.add(arcs);return{d,x,z,ring,arcs}});SHOCKS.push({domes,t:0,from:e.from})}
  else if(e.k==="got"&&e.by===(ME&&ME.id)){toast(IC("target","#FF3D7F")+` Tegdi! ${esc(e.nm||"")}`);window.KKXP&&KKXP(1)}
- else if(e.k==="fx"){explode(e.x,e.z,e.c||0xFF6A1A)}}
+ else if(e.k==="fx"){explode(e.x,e.z,e.c||0xFF6A1A)}
+ else if(e.k==="mkill"){const m=MIS.find(q=>q.id===e.mid);if(m){explode(m.x,m.z,0xFFC531);scene.remove(m.m);MIS.splice(MIS.indexOf(m),1)}}}
 /* hits are decided by the device that owns the car (players: their own phone; bots: the lobby owner) */
 const owns=c=>c===ME||(c.bot&&NET.isHost);
 function hit(c,kind,by,what){if(!owns(c)||c.fin)return;if(c.shield>0){c.sh.material.uniforms.hit.value=1;if(c===ME)toast(IC("shield-check","#7CF2B0")+" Qalqon saqladi!");return}
  if(kind==="spin"){c.spin=1.3;c.v*=.3}else{c.slow=1.6;c.v*=.6}
  emit({k:"fx",x:c.x,z:c.z,c:kind==="spin"?0xFF3D3D:0x39C6FF});const att=CARS.find(o=>o.id===by);emit({k:"got",by,nm:c.nm,w:what});
  if(c===ME){$("flash").style.opacity=1;setTimeout(()=>$("flash").style.opacity=0,350);beep(120,.35,"sawtooth",.08);shake=.6;toast(`${att?esc(att.nm):"Kimdir"}: ${ITEMS[what]?ITEMS[what].n:""} tegdi!`)}}
+function incoming(){if(!ME)return null;let best=null;for(const m of MIS){if(m.tgt!==ME.id)continue;const d=m.dir<0?((m.i-ME.idx)+N)%N:((ME.idx-m.i)+N)%N;if(d<N/2&&(!best||d<best.d))best={m,d,back:m.dir>=0}}return best}
+let WARNB=0;function warnTick(){const w=$("warn"),inc=RACE.on&&!ME.fin?incoming():null;if(!inc){if(!w.hidden)w.hidden=true;return}
+ const has=k=>ME.items.includes(k),tip=has("shield")?"Qalqonni yoq!":inc.back&&(has("rocket")||has("bolt"))?(REAR?"Hozir ot — urib tushir!":"«Orqa» (V) ni bos va ot — urib tushir!"):"Chetga qoch!";
+ const html=`${inc.back?"⬇ Orqadan":"⬆ Oldindan"} raketa kelyapti!<small>${tip}</small>`;if(w._h!==html){w.innerHTML=html;w._h=html}w.hidden=false;const now=performance.now();if(now-WARNB>600){WARNB=now;beep(inc.d<25?1240:980,.07,"square",.04)}}
 function updateWeapons(dt){
  for(let k=MIS.length-1;k>=0;k--){const m=MIS[k],tgt=CARS.find(c=>c.id===m.tgt);m.t+=dt;
-  if(tgt){const ahead=((tgt.idx-m.i)+N)%N;m.i=wrap(m.i+Math.max(1,Math.round((MAXV*1.7)*dt/DS)));m.lat+=(tgt.lat-m.lat)*Math.min(1,dt*3);const[x,z]=posAt(m.i,m.lat);
+  const st=m.dir<0?-1:1;if(tgt){const ahead=st>0?((tgt.idx-m.i)+N)%N:((m.i-tgt.idx)+N)%N;m.i=wrap(m.i+st*Math.max(1,Math.round((MAXV*1.7)*dt/DS)));m.lat+=(tgt.lat-m.lat)*Math.min(1,dt*3);const[x,z]=posAt(m.i,m.lat);
    if(ahead<6||Math.hypot(tgt.x-x,tgt.z-z)<3.2){explode(tgt.x,tgt.z,0xFF3D3D);hit(tgt,"spin",m.from,"rocket");scene.remove(m.m);MIS.splice(k,1);continue}m.x=x;m.z=z}
-  else{m.i=wrap(m.i+Math.round(MAXV*1.7*dt/DS));[m.x,m.z]=posAt(m.i,m.lat)}
-  m.m.position.set(m.x,1.1+H[m.i]+Math.sin(m.t*14)*.08,m.z);m.m.rotation.y=headAt(m.i);m.m.rotation.z+=dt*9;m.m.userData.fl.scale.set(1,.8+Math.random()*.5,1);
+  else{m.i=wrap(m.i+st*Math.round(MAXV*1.7*dt/DS));[m.x,m.z]=posAt(m.i,m.lat)}
+  m.m.position.set(m.x,1.1+H[m.i]+Math.sin(m.t*14)*.08,m.z);m.m.rotation.y=headAt(m.i)+(st<0?Math.PI:0);m.m.rotation.z+=dt*9;m.m.userData.fl.scale.set(1,.8+Math.random()*.5,1);
   puff(m.x,1.1+H[m.i],m.z,0xB9B4C8,.7,rnd(-.5,.5),rnd(.3,1),rnd(-.5,.5),.9,0,-.4);if(Math.random()<.6)puff(m.x,1.1+H[m.i],m.z,0xFF8A3C,.5,0,0,0,.25,1,0);if(m.t>9){scene.remove(m.m);MIS.splice(k,1)}}
  for(let k=BOLTS.length-1;k>=0;k--){const b=BOLTS[k];b.t+=dt;if(b.t<0)continue;b.g.visible=true;b.x+=Math.sin(b.h)*110*dt;b.z+=Math.cos(b.h)*110*dt;b.i=nearest(b.x,b.z,b.i);const by=1+H[b.i];b.g.position.set(b.x,by,b.z);b.g.rotation.y=b.h;b.g.rotation.z+=dt*20;if(Math.random()<.7)puff(b.x,by,b.z,0x9B5CFF,.45,rnd(-1,1),rnd(-1,1),rnd(-1,1),.3,1,0);
   let done=b.t>1.1;for(const c of CARS){if(c.id===b.from||c.fin)continue;if(Math.hypot(c.x-b.x,c.z-b.z)<3){done=true;hit(c,"slow",b.from,"bolt");zap(b.x,b.z,0xB57BFF);break}}if(done){scene.remove(b.g);BOLTS.splice(k,1)}}
@@ -578,7 +588,7 @@ function boxes(dt){for(const b of BOXES){b.ph+=dt;const g=b.g;g.position.y=b.by+
    if(giveItem(c,it)&&c===ME)toast(IC(ITEMS[it].ic,ITEMS[it].c)+" "+ITEMS[it].n+" oldingiz!");break}}}}
 
 /* ---------- input ---------- */
-const K={};addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;K[e.code]=1;if(e.code==="Space"&&ME){fire(0);e.preventDefault()}if((e.code==="ShiftLeft"||e.code==="ShiftRight")&&ME)fire(1);if(e.code.startsWith("Arrow"))e.preventDefault();if((e.code==="KeyC"||e.code==="KeyV")&&!e.repeat)setCam(!FPV)});addEventListener("keyup",e=>{K[e.code]=0});
+const K={};addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;K[e.code]=1;if(e.code==="Space"&&ME){fire(0);e.preventDefault()}if((e.code==="ShiftLeft"||e.code==="ShiftRight")&&ME)fire(1);if(e.code.startsWith("Arrow"))e.preventDefault();if(e.code==="KeyC"&&!e.repeat)setCam(!FPV);if(e.code==="KeyV"&&!e.repeat)setRear(!REAR)});addEventListener("keyup",e=>{K[e.code]=0});
 const TB={};[["tL","l"],["tR","r"],["tB","b"],["tG","g"]].forEach(([id,k])=>{const el=$(id);const on=v=>e=>{TB[k]=v;el.classList.toggle("on",!!v);e.preventDefault();ac()};el.addEventListener("pointerdown",on(1));el.addEventListener("pointerup",on(0));el.addEventListener("pointercancel",on(0));el.addEventListener("pointerleave",on(0))});
 function fire(k){if(!ME)return;const b=$("tF");b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),140);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
  if(!ME.items[k]){toast(IC("target","#FFC531")+" Qurol yo'q: savol darvozasidan to'g'ri o'ting",1400);return}
@@ -589,11 +599,11 @@ function myInput(){let s=0;if(K.ArrowLeft||K.KeyA||TB.l)s-=1;if(K.ArrowRight||K.
 
 /* ---------- race flow ---------- */
 const RACE={on:false,count:0,laps:3,t0:0,done:false,endAt:0};let shake=0;
-function startRace(grid,laps,rid,map){if(map!=null)loadMap(map);BOXSEED=(rid||Date.now())%100000;BOXES.forEach(b=>{b.gen=0;b.t=0;b.g.visible=true;setBox(b)});if(KKToy.ready)return startRace0(grid,laps,rid);Promise.race([KKToy.load(),new Promise(r=>setTimeout(r,5000))]).catch(()=>{}).then(()=>startRace0(grid,laps,rid))}
+function startRace(grid,laps,rid,map){if(typeof setRear==="function")setRear(false);if(map!=null)loadMap(map);BOXSEED=(rid||Date.now())%100000;BOXES.forEach(b=>{b.gen=0;b.t=0;b.g.visible=true;setBox(b)});if(KKToy.ready)return startRace0(grid,laps,rid);Promise.race([KKToy.load(),new Promise(r=>setTimeout(r,5000))]).catch(()=>{}).then(()=>startRace0(grid,laps,rid))}
 function startRace0(grid,laps,rid){clearCars();RACE.id=rid||0;EV.length=0;SEEN.clear();[MIS,BOLTS,MINES,SHOCKS].forEach(a=>{a.forEach(o=>{if(o.m)scene.remove(o.m);if(o.g)scene.remove(o.g);if(o.domes)o.domes.forEach(d=>scene.remove(d.d))});a.length=0});
  RACE.laps=laps;RACE.on=false;RACE.done=false;RACE.endAt=0;
  grid.forEach((p,slot)=>{const c=makeCar(p.id,p);c.base=c.skill;placeOnGrid(c,slot);if(p.id===myPeer())ME=c});
- show("hud");$("hud").hidden=false;$("bMute").hidden=false;$("bCam").hidden=false;if(coarse){$("ctlL").hidden=false;$("ctlR").hidden=false}
+ show("hud");$("hud").hidden=false;$("bMute").hidden=false;$("bCam").hidden=false;$("bRear").hidden=false;if(coarse){$("ctlL").hidden=false;$("ctlR").hidden=false}
  drawSlots();RACE.count=3.6;engine(true);$("hLap").textContent=`Davra 1/${laps}`;
  if(NET.on&&NET.rm)NET.rm.presence({s:null,fin:0,ev:[],it:[],rid:RACE.id}).catch(()=>{})}
 /* after the finish: roll to a stop, spin donuts in smoke, fireworks overhead; the camera circles the car */
@@ -649,14 +659,25 @@ function onPeers(list){NET.peers=list;if(!NET.me){const m=list.find(p=>p.isMe);i
  else if(NET.phase==="race"||NET.phase==="end"){for(const p of list){if(p.isMe||!p.presence)continue;const pr=p.presence;
    const cur=pr.rid===RACE.id;
    if(cur&&pr.ev)for(const e of pr.ev)applyEvent(p.peer,e);
-   const c=CARS.find(x=>x.id===p.peer);if(cur&&c&&pr.s){c.remote=true;c.rx=pr.s[0];c.rz=pr.s[1];c.rh=pr.s[2];c.rv=pr.s[3];c.lap=pr.s[4];c.idx=pr.s[5];c.prog=c.lap*LEN+c.idx*DS;c.shield=pr.s[6];c.boost=pr.s[7];c.fin=pr.fin||0;c.items=pr.it||[];c.rt=performance.now()}
-   if(cur&&pr.host&&pr.bots&&!NET.isHost)for(const b of pr.bots){const c2=CARS.find(x=>x.id===b[0]);if(c2){c2.remote=true;c2.rx=b[1];c2.rz=b[2];c2.rh=b[3];c2.rv=b[4];c2.lap=b[5];c2.idx=b[6];c2.prog=c2.lap*LEN+c2.idx*DS;c2.shield=b[7];c2.boost=b[8];c2.fin=b[9]||0;c2.rt=performance.now()}}
+   const c=CARS.find(x=>x.id===p.peer);if(cur&&c&&pr.s){c.remote=true;netSnap(c,pr.t,pr.s[0],pr.s[1],pr.s[2],pr.s[3]);c.lap=pr.s[4];c.idx=pr.s[5];c.prog=c.lap*LEN+c.idx*DS;c.shield=pr.s[6];c.boost=pr.s[7];c.fin=pr.fin||0;c.items=pr.it||[]}
+   if(cur&&pr.host&&pr.bots&&!NET.isHost)for(const b of pr.bots){const c2=CARS.find(x=>x.id===b[0]);if(c2){c2.remote=true;netSnap(c2,pr.t,b[1],b[2],b[3],b[4]);c2.lap=b[5];c2.idx=b[6];c2.prog=c2.lap*LEN+c2.idx*DS;c2.shield=b[7];c2.boost=b[8];c2.fin=b[9]||0}}
    if(pr.host&&pr.ph==="end"&&pr.res&&!RACE.done&&!NET.isHost)endRace(pr.res);
    if(pr.host&&pr.ph==="race"&&pr.grid&&pr.go!==RACE.id&&NET.phase==="end"&&!NET.isHost&&pr.grid.some(g=>g.id===NET.me)){NET.phase="race";startRace(pr.grid,pr.laps||3,pr.go,pr.map);return}
    if(pr.host&&pr.ph==="lobby"&&NET.phase==="end"&&!NET.isHost){NET.phase="lobby";showLobby()}}
   if(NET.isHost&&NET.phase==="race")hostCheckEnd()}}
+/* remote cars: every update carries the sender's clock; we play them back ~0.18 s in the past and blend between updates, so they glide instead of jumping */
+const NET_DELAY=180;
+function netSnap(c,t,x,z,h,v){const now=performance.now(),B=c.buf||(c.buf=[]),L=B[B.length-1];
+ if(t==null){if(L&&L.x===x&&L.z===z&&L.h===h)return;t=now-(c.off||0)}else if(L&&t<=L.t)return;
+ const off=now-t;if(c.off==null||off<c.off)c.off=off;else c.off+=(off-c.off)*.02;
+ B.push({t,x,z,h,v});if(B.length>14)B.shift();c.rx=x;c.rz=z;c.rh=h;c.rv=v;c.rt=now}
+function netPose(c,dt){const B=c.buf;if(!B||!B.length)return;const rt=performance.now()-c.off-NET_DELAY;let a=null,b=null;
+ for(let i=B.length-1;i>=0;i--)if(B[i].t<=rt){a=B[i];b=B[i+1]||null;break}
+ let x,z,h,v;if(a&&b){const f=(rt-a.t)/Math.max(1,b.t-a.t);x=a.x+(b.x-a.x)*f;z=a.z+(b.z-a.z)*f;h=lerpAng(a.h,b.h,f);v=a.v+(b.v-a.v)*f}
+ else{const L=a||B[0],age=a?Math.min(.35,(rt-L.t)/1000):0;x=L.x+Math.sin(L.h)*L.v*age;z=L.z+Math.cos(L.h)*L.v*age;h=L.h;v=L.v}
+ if(!c.pz||Math.hypot(x-c.x,z-c.z)>25){c.x=x;c.z=z;c.h=h;c.pz=1}else{const k=Math.min(1,dt*20);c.x+=(x-c.x)*k;c.z+=(z-c.z)*k;c.h=lerpAng(c.h,h,k)}c.v=v}
 function sendState(force){if(!NET.on||!NET.rm||!ME)return;const now=performance.now();if(!force&&now-NET.lastSend<100)return;NET.lastSend=now;const r=v=>Math.round(v*100)/100;
- const p={rid:RACE.id,s:[r(ME.x),r(ME.z),r(ME.h),r(ME.v),ME.lap,ME.idx,ME.shield>0?1:0,ME.boost>0?1:0],fin:ME.fin,it:ME.items,ev:EV.slice(-12)};
+ const p={rid:RACE.id,t:Math.round(now),s:[r(ME.x),r(ME.z),r(ME.h),r(ME.v),ME.lap,ME.idx,ME.shield>0?1:0,ME.boost>0?1:0],fin:ME.fin,it:ME.items,ev:EV.slice(-12)};
  if(NET.isHost)p.bots=CARS.filter(c=>c.bot).map(c=>[c.id,r(c.x),r(c.z),r(c.h),r(c.v),c.lap,c.idx,c.shield>0?1:0,c.boost>0?1:0,c.fin]);
  NET.rm.presence(p).catch(()=>{})}
 function hostCheckEnd(){if(RACE.done||!RACE.on||!CARS.length)return;const humans=CARS.filter(c=>!c.bot),allDone=humans.every(c=>c.fin),first=CARS.filter(c=>c.fin).map(c=>c.fin);
@@ -674,7 +695,7 @@ function step(){const dt=Math.min(.05,clock.getDelta());tt+=dt;fT+=dt;fN++;if(fT
  if(RACE.count>0){RACE.count-=dt;const n=Math.ceil(RACE.count-.6);if(n!==RACE.last){RACE.last=n;if(n>0){bigMsg(String(n),"#FFC531");beep(440,.15)}else{bigMsg("START!","#7CF2B0");beep(880,.35);RACE.on=true;RACE.t0=Date.now()}}}
  if(ME){
   for(const c of CARS){
-   if(c.remote){const age=Math.min(.4,(performance.now()-c.rt)/1000),tx=c.rx+Math.sin(c.rh)*c.rv*age,tz=c.rz+Math.cos(c.rh)*c.rv*age,k=Math.min(1,dt*10);c.x+=(tx-c.x)*k;c.z+=(tz-c.z)*k;c.h=lerpAng(c.h,c.rh,k);c.v=c.rv;continue}
+   if(c.remote){netPose(c,dt);continue}
    if(!RACE.on)continue;
    if(c===ME){if(c.fin)celebrate(c,dt);else drive(c,myInput(),dt)}else if(c.bot&&NET.isHost)drive(c,botThink(c,dt),dt);
    gateLogic(c)}
@@ -685,20 +706,23 @@ function step(){const dt=Math.min(.05,clock.getDelta());tt+=dt;fT+=dt;fN++;if(fT
    if(c.dirt&&Math.abs(c.v)>8&&Math.random()<(c===ME?.55:.35)&&Math.hypot(c.x-cam.position.x,c.z-cam.position.z)<70){const bx=c.x-Math.sin(c.h)*2.6,bz=c.z-Math.cos(c.h)*2.6;puff(bx+rnd(-1,1),.4+hy,bz+rnd(-1,1),DUSTC,1.1,rnd(-1.5,1.5),rnd(.6,2),rnd(-1.5,1.5),.9,0,-.3)}c.tag.visible=c!==ME&&(!ME||Math.hypot(c.x-ME.x,c.z-ME.z)>7)}
   /* chase camera */
   const back=FPV?-1.95:6.4,up=FPV?.95:2.5,sp=Math.abs(ME.v)/MAXV;const cy=FPV?(ME.gy||0):Math.max(ME.gy||0,H[wrap((ME.idx|0)-5)]);_v.set(ME.x-Math.sin(ME.h)*back,cy+up+(shake>0?(Math.random()-.5)*shake*(FPV?.4:1):0),ME.z-Math.cos(ME.h)*back);
-  if(ME.fin&&RACE.cel&&!RACE.done){const a=tt*.45,gy=ME.gy||0;_v.set(ME.x+Math.cos(a)*11,gy+4.2,ME.z+Math.sin(a)*11);cam.position.lerp(_v,Math.min(1,dt*2.5));_l.set(ME.x,gy+2.4,ME.z)}
+  if(REAR&&!ME.fin){_v.set(ME.x+Math.sin(ME.h)*5.4,(ME.gy||0)+2.4,ME.z+Math.cos(ME.h)*5.4);cam.position.lerp(_v,Math.min(1,dt*12));_l.set(ME.x-Math.sin(ME.h)*12,1+H[wrap((ME.idx|0)-10)],ME.z-Math.cos(ME.h)*12)}
+  else if(ME.fin&&RACE.cel&&!RACE.done){const a=tt*.45,gy=ME.gy||0;_v.set(ME.x+Math.cos(a)*11,gy+4.2,ME.z+Math.sin(a)*11);cam.position.lerp(_v,Math.min(1,dt*2.5));_l.set(ME.x,gy+2.4,ME.z)}
   else if(FPV){cam.position.copy(_v);_l.set(ME.x+Math.sin(ME.h)*16,.85+H[wrap((ME.idx|0)+13)],ME.z+Math.cos(ME.h)*16)}
   else{cam.position.lerp(_v,Math.min(1,dt*(RACE.on?7:3)));_l.set(ME.x+Math.sin(ME.h)*7,1.1+H[wrap((ME.idx|0)+6)],ME.z+Math.cos(ME.h)*7)}cam.lookAt(_l);
   const fov=(FPV?74:68)+sp*10+(ME.boost>0?10:0);cam.fov+=(fov-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();if(shake>0)shake-=dt;
   sun.position.set(ME.x+30,60,ME.z+20);sun.target.position.set(ME.x,ME.gy||0,ME.z);sun.position.y=60+(ME.gy||0);
   /* HUD */
   const pl=place(ME);$("hPos").innerHTML=`${pl}<small>/${CARS.length}</small>`;$("hLap").textContent=`Davra ${clamp(ME.lap+1,1,RACE.laps)}/${RACE.laps}`;$("hSpd").innerHTML=`${Math.round(Math.abs(ME.v)*4.4)}<small>km/soat</small>`;
-  $("bfx").style.opacity=ME.boost>0?1:0;if((tt*10|0)%2===0)minimap();
+  $("bfx").style.opacity=ME.boost>0?1:0;warnTick();if((tt*10|0)%2===0)minimap();
   if(ENG&&!MUTE){const f=50+Math.abs(ME.v)*4.2+(ME.boost>0?40:0);ENG.o.frequency.value=f;ENG.o2.frequency.value=f*.5;ENG.g.gain.value=RACE.on?.035:.015}}
  else{const a=tt*.05;cam.position.set(Math.cos(a)*260+30,110,Math.sin(a)*260+140);cam.lookAt(30,0,140)}
  updatePuffs(dt);updateFX(dt);if(SNOW){const a=SNOW.geometry.attributes.position.array;SNOW.position.set(cam.position.x,cam.position.y-18,cam.position.z);for(let k=1;k<a.length;k+=3){a[k]-=dt*(4+(k%7));if(a[k]<0)a[k]+=40}SNOW.geometry.attributes.position.needsUpdate=true}R.render(scene,cam)}
 let FPV=false;try{FPV=localStorage.getItem("kk-maydon-cam")==="1"}catch(e){}
 function setCam(v){FPV=!!v;try{localStorage.setItem("kk-maydon-cam",FPV?"1":"0")}catch(e){}$("bCam").classList.toggle("on",FPV);$("bCam").setAttribute("aria-pressed",FPV);if(ME&&RACE.on)toast(FPV?"Mashina ko'zi":"Orqadan ko'rinish")}
 $("bCam").onclick=()=>{ac();setCam(!FPV)};setCam(FPV);
+let REAR=false;function setRear(v){REAR=!!v&&!!ME;$("bRear").classList.toggle("on",REAR);$("bRear").setAttribute("aria-pressed",REAR);$("rearTag").hidden=!REAR;if(REAR&&ME)beep(700,.05,"square",.03)}
+$("bRear").onclick=()=>{ac();setRear(!REAR)};
 requestAnimationFrame(frame);
 /* solo: results when the player and everyone else are done or 25s after the player */
 setInterval(()=>{if(!RACE.on||NET.on||RACE.done||!ME)return;if(ME.fin){if(!RACE.endAt)RACE.endAt=performance.now()+20000;if(CARS.every(c=>c.fin)||performance.now()>RACE.endAt)endRace()}for(const c of CARS){if(c.bot&&!c.fin&&c.lap>=RACE.laps)c.fin=Date.now()-RACE.t0}},500);
