@@ -95,6 +95,13 @@
     g.add(inner);
     var wheels = [], front = [];
     inner.traverse(function (o) { if (/^wheel/.test(o.name)) { wheels.push(o); if (/front/.test(o.name)) front.push(o); } });
+    /* front wheels turn around their own centre: put each one in a pivot at the wheel's middle */
+    g.updateMatrixWorld(true);
+    front = front.map(function (o) {
+      var p = o.parent, c = new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());
+      p.worldToLocal(c); var pv = new THREE.Group(); pv.position.copy(c); p.add(pv);
+      o.position.sub(c); pv.add(o); return pv;
+    });
     g.userData = { wheels: wheels, front: front, L: LEN, W: size.x * s, H: size.y * s, kind: kind, r: .3 * s };
     return g;
   }
@@ -102,8 +109,8 @@
   function animate(g, v, steer, dt) {
     var u = g.userData; if (!u || !u.wheels) return;
     var a = v * dt / (u.r || .4);
-    for (var i = 0; i < u.wheels.length; i++) u.wheels[i].rotation.x += a;
-    for (var j = 0; j < u.front.length; j++) u.front[j].rotation.y = -steer * .45;
+    for (var i = 0; i < u.wheels.length; i++) u.wheels[i].rotation.x = (u.wheels[i].rotation.x + a) % (Math.PI * 2);
+    for (var j = 0; j < u.front.length; j++) u.front[j].rotation.y = -steer * .4;
   }
   window.KKToy = { load: load, build: build, animate: animate, ready: false, COLORS: COLORS, LEN: LEN, ALIAS: ALIAS,
     pic: function (kind) { kind = ALIAS[kind] || kind; return "/thumbs/cars/" + (KINDS[kind] || "sedan") + ".png"; } };
