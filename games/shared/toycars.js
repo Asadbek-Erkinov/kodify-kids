@@ -1,5 +1,5 @@
 /* Kodify Kids: Kenney "Car Kit" cars (CC0, kenney.nl) for the games.
-   KKToy.load() -> Promise; KKToy.ready; KKToy.build(kind, color) -> THREE.Group facing +Z, about KKToy.LEN long,
+   KKToy.load() -> Promise; KKToy.ready; KKToy.build(kind, color) (kind "race" is the procedural F1 from f1bolide.js) -> THREE.Group facing +Z, about KKToy.LEN long,
    with userData.wheels (spin on x) / userData.front (steer on y) / userData.L (length).
    The body colour comes from a palette texture, so a colour is made by moving the paint UVs to another palette cell. */
 (function () {
@@ -68,8 +68,22 @@
     });
     return loading;
   }
+  /* the Formula car is the procedural APEX-26 F1 model (f1bolide.js), scaled to the same length as the other cars */
+  function buildF1(col) {
+    var lod = window.matchMedia && matchMedia("(pointer:coarse)").matches ? "mobile" : "game";
+    var f1 = window.createF1Bolide(THREE, { livery: "ferrari", tyre: "soft", lod: lod, metalness: .08, srgb: true, color: col != null ? col : 0xd4001f });
+    var g = new THREE.Group(), inner = f1.group;
+    var box = new THREE.Box3().setFromObject(inner), size = box.getSize(new THREE.Vector3()), s = LEN / Math.max(size.z, .01);
+    inner.scale.setScalar(s);
+    inner.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
+    g.add(inner);
+    g.userData = { wheels: f1.parts.wheelSpinGroups, front: f1.parts.frontSteerPivots, L: LEN, W: size.x * s, H: size.y * s, kind: "race", r: .358 * s, f1: f1, s: s };
+    return g;
+  }
   function build(kind, col) {
-    kind = ALIAS[kind] || kind; if (!src[kind]) kind = "sedan";
+    kind = ALIAS[kind] || kind;
+    if (kind === "race" && window.createF1Bolide) return buildF1(col);
+    if (!src[kind]) kind = "sedan";
     var g = new THREE.Group(), inner = src[kind].clone(true);
     /* recolour: move paint UVs from the model's own cell to the chosen cell */
     var from = paintOf[kind];
@@ -106,8 +120,9 @@
     return g;
   }
   /* spin wheels by speed, turn the front ones by steering */
-  function animate(g, v, steer, dt) {
+  function animate(g, v, steer, dt, braking) {
     var u = g.userData; if (!u || !u.wheels) return;
+    if (u.f1) { u.f1.update(dt, { speedKmh: v / u.s * 3.6, steerRad: -steer * .4, braking: !!braking }); return; }
     var a = v * dt / (u.r || .4);
     for (var i = 0; i < u.wheels.length; i++) u.wheels[i].rotation.x = (u.wheels[i].rotation.x + a) % (Math.PI * 2);
     for (var j = 0; j < u.front.length; j++) u.front[j].rotation.y = -steer * .4;
