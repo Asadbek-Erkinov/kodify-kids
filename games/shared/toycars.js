@@ -1,5 +1,5 @@
 /* Kodify Kids: Kenney "Car Kit" cars (CC0, kenney.nl) for the games.
-   KKToy.load() -> Promise; KKToy.ready; KKToy.build(kind, color) (kind "race" is the procedural F1 from f1bolide.js) -> THREE.Group facing +Z, about KKToy.LEN long,
+   KKToy.load() -> Promise; KKToy.ready; KKToy.build(kind, color) (kind "race" is the procedural F1 from f1bolide.js, kind "future" the NOVA-2080 from futurecar.js) -> THREE.Group facing +Z, about KKToy.LEN long,
    with userData.wheels (spin on x) / userData.front (steer on y) / userData.L (length).
    The body colour comes from a palette texture, so a colour is made by moving the paint UVs to another palette cell. */
 (function () {
@@ -80,9 +80,22 @@
     g.userData = { wheels: f1.parts.wheelSpinGroups, front: f1.parts.frontSteerPivots, L: LEN, W: size.x * s, H: size.y * s, kind: "race", r: .358 * s, f1: f1, s: s };
     return g;
   }
+  /* the Kelajak car is the procedural NOVA-2080 concept car (futurecar.js) */
+  function buildFuture(col) {
+    var lod = window.matchMedia && matchMedia("(pointer:coarse)").matches ? "mobile" : "game";
+    var car = window.createFutureCar(THREE, { livery: "neon", lod: lod, metalness: .1, srgb: true, color: col != null ? col : 0x0ea5e9 });
+    var g = new THREE.Group(), inner = car.group;
+    var box = new THREE.Box3().setFromObject(inner), size = box.getSize(new THREE.Vector3()), s = LEN / Math.max(size.z, .01);
+    inner.scale.setScalar(s);
+    inner.position.set(-(box.min.x + box.max.x) / 2 * s, -box.min.y * s, -(box.min.z + box.max.z) / 2 * s);
+    g.add(inner);
+    g.userData = { wheels: car.parts.wheelSpinGroups, front: car.parts.frontSteerPivots, L: LEN, W: size.x * s, H: size.y * s, kind: "future", r: .36 * s, proc: car, s: s };
+    return g;
+  }
   function build(kind, col) {
     kind = ALIAS[kind] || kind;
     if (kind === "race" && window.createF1Bolide) return buildF1(col);
+    if (kind === "future" && window.createFutureCar) return buildFuture(col);
     if (!src[kind]) kind = "sedan";
     var g = new THREE.Group(), inner = src[kind].clone(true);
     /* recolour: move paint UVs from the model's own cell to the chosen cell */
@@ -120,9 +133,10 @@
     return g;
   }
   /* spin wheels by speed, turn the front ones by steering */
-  function animate(g, v, steer, dt, braking) {
+  function animate(g, v, steer, dt, braking, boost) {
     var u = g.userData; if (!u || !u.wheels) return;
-    if (u.f1) { u.f1.update(dt, { speedKmh: v / u.s * 3.6, steerRad: -steer * .4, braking: !!braking }); return; }
+    var car = u.f1 || u.proc;
+    if (car) { car.update(dt, { speedKmh: v / u.s * 3.6, steerRad: -steer * .4, braking: !!braking, boost: !!boost }); return; }
     var a = v * dt / (u.r || .4);
     for (var i = 0; i < u.wheels.length; i++) u.wheels[i].rotation.x = (u.wheels[i].rotation.x + a) % (Math.PI * 2);
     for (var j = 0; j < u.front.length; j++) u.front[j].rotation.y = -steer * .4;
