@@ -274,6 +274,8 @@ function terrH(x,z){const i=nearestFull(x,z),d=Math.hypot(CX[i]-x,CZ[i]-z),t=Mat
 /* left of the driver is (tz,-tx) */
 const NX=i=>TZ[i],NZ=i=>-TX[i];
 const wrap=i=>((i%N)+N)%N;
+/* track height at a fractional sample index (smooth between samples) */
+const HS=s=>{const i=Math.floor(s),t=s-i;return H[wrap(i)]*(1-t)+H[wrap(i+1)]*t};
 function nearest(x,z,i0){let best=i0,bd=1e9;for(let k=-36;k<=36;k++){const i=wrap(i0+k),d=(CX[i]-x)**2+(CZ[i]-z)**2;if(d<bd){bd=d;best=i}}return best}
 function nearestFull(x,z){let best=0,bd=1e9;for(let i=0;i<N;i+=4){const d=(CX[i]-x)**2+(CZ[i]-z)**2;if(d<bd){bd=d;best=i}}return nearest(x,z,best)}
 const latOf=(x,z,i)=>(x-CX[i])*NX(i)+(z-CZ[i])*NZ(i);
@@ -703,7 +705,7 @@ function step(){const dt=Math.min(.05,clock.getDelta());tt+=dt;fT+=dt;fN++;if(fT
    gateLogic(c)}
   if(RACE.on){collideCars();updateWeapons(dt);boxes(dt);sendState();if(NET.isHost&&NET.on)hostCheckEnd();
    if(!NET.on&&!RACE.done&&ME.fin&&CARS.filter(c=>c.fin).length>=1&&performance.now()-(RACE.solo||0)>0){}}
-  for(const c of CARS){if(c.remote)c.idx=nearest(c.x,c.z,c.idx|0);const hi=c.idx|0,slp=(H[wrap(hi+4)]-H[wrap(hi-4)])/(8*DS);c.gy=(c.gy==null?H[hi]:c.gy+(H[hi]-c.gy)*Math.min(1,dt*12));c.g.rotation.order="YXZ";c.g.position.set(c.x,c.gy+(c.spin>0?Math.abs(Math.sin(c.spin*9))*.3:0),c.z);c.g.rotation.y=c.h;c.g.rotation.x=-Math.atan(slp)*Math.cos(c.h-headAt(hi));c.g.rotation.z=-c.steer*.03*Math.min(1,Math.abs(c.v)/20);c.brk=c.v>2&&(c.remote?c.pv!=null&&dt>0&&(c.pv-c.v)/dt>26:!!c.inBrk);c.pv=c.v;KKToy.animate(c.g,c.v,c.steer,dt,c.brk,c.boost>0);c.sh.visible=c.shield>0;if(c.shield>0){const u=c.sh.material.uniforms;u.t.value=tt;u.op.value=c.shield<1?(Math.sin(tt*30)*.5+.5):1;u.hit.value=Math.max(0,u.hit.value-dt*3)}
+  for(const c of CARS){if(c.remote)c.idx=nearest(c.x,c.z,c.idx|0);const hi=c.idx|0,ax=(c.g.userData.L||3.9)*.35,ca=Math.cos(c.h-headAt(hi)),f=clamp(((c.x-CX[hi])*TX[hi]+(c.z-CZ[hi])*TZ[hi])/DS,-1,1),hF=HS(hi+f+ax*ca/DS),hR=HS(hi+f-ax*ca/DS),gy=(hF+hR)/2+(onDirt(hi)?.06:.02);c.gy=(c.gy==null||Math.abs(gy-c.gy)>1.5?gy:c.gy+(gy-c.gy)*Math.min(1,dt*30));c.g.rotation.order="YXZ";c.g.position.set(c.x,c.gy+(c.spin>0?Math.abs(Math.sin(c.spin*9))*.3:0),c.z);c.g.rotation.y=c.h;c.g.rotation.x=-Math.atan((hF-hR)/(2*ax));c.g.rotation.z=-c.steer*.03*Math.min(1,Math.abs(c.v)/20);c.brk=c.v>2&&(c.remote?c.pv!=null&&dt>0&&(c.pv-c.v)/dt>26:!!c.inBrk);c.pv=c.v;KKToy.animate(c.g,c.v,c.steer,dt,c.brk,c.boost>0);c.sh.visible=c.shield>0;if(c.shield>0){const u=c.sh.material.uniforms;u.t.value=tt;u.op.value=c.shield<1?(Math.sin(tt*30)*.5+.5):1;u.hit.value=Math.max(0,u.hit.value-dt*3)}
    c.fl.visible=c.boost>0;c.fl.scale.set(1+Math.random()*.15,1,.8+Math.random()*.6);const hy=c.gy||0;if(c.boost>0){const bx=c.x-Math.sin(c.h)*2.3,bz=c.z-Math.cos(c.h)*2.3;puff(bx,.45+hy,bz,0x39C6FF,.9,rnd(-.5,.5),rnd(.2,1),rnd(-.5,.5),.35,1,0);if(Math.random()<.4)puff(bx,.45+hy,bz,0xFFFFFF,.4,rnd(-2,2),rnd(1,3),rnd(-2,2),.25,1,4)}
    if(c.dirt&&Math.abs(c.v)>8&&Math.random()<(c===ME?.55:.35)&&Math.hypot(c.x-cam.position.x,c.z-cam.position.z)<70){const bx=c.x-Math.sin(c.h)*2.6,bz=c.z-Math.cos(c.h)*2.6;puff(bx+rnd(-1,1),.4+hy,bz+rnd(-1,1),DUSTC,1.1,rnd(-1.5,1.5),rnd(.6,2),rnd(-1.5,1.5),.9,0,-.3)}c.tag.visible=c!==ME&&(!ME||Math.hypot(c.x-ME.x,c.z-ME.z)>7)}
   /* chase camera */
