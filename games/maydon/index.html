@@ -109,6 +109,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0}
 .mute{position:fixed;z-index:12;right:max(150px,calc(env(safe-area-inset-right,0px) + 150px));top:calc(10px + env(safe-area-inset-top,0px));width:42px;height:42px;border-radius:12px;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center}
 .mute{left:max(14px,env(safe-area-inset-left,0px));right:auto!important;top:calc(102px + env(safe-area-inset-top,0px))!important}.mute:not(.cam){left:max(112px,calc(env(safe-area-inset-left,0px) + 112px))}
 .mute.cam.rear{top:calc(152px + env(safe-area-inset-top,0px))!important}
+.mute.cam.zoom{top:calc(202px + env(safe-area-inset-top,0px))!important;min-width:52px;justify-content:center}
 .reartag{position:fixed;z-index:12;left:50%;transform:translateX(-50%);top:calc(64px + env(safe-area-inset-top,0px));background:#FFC531;color:#22106E;font:800 14px Nunito,sans-serif;padding:6px 14px;border-radius:999px;box-shadow:0 4px 0 rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
 .warn{position:fixed;z-index:13;left:50%;transform:translateX(-50%);top:calc(150px + env(safe-area-inset-top,0px));background:#E53935;color:#fff;font:800 17px Nunito,sans-serif;padding:8px 16px;border-radius:16px;box-shadow:0 0 0 4px rgba(255,255,255,.25),0 8px 24px rgba(229,57,53,.5);pointer-events:none;text-align:center;animation:wblink .5s steps(2) infinite}@keyframes wblink{50%{opacity:.55}}.warn small{display:block;font-size:13px;opacity:.95}
 .mute.cam{width:auto;padding:0 12px;gap:6px;display:flex;align-items:center;font:800 15px 'Nunito',sans-serif}.mute.cam.on{background:#FFC531;color:#22106E}
@@ -184,6 +185,7 @@ h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.05;margin:0}
  <div class="msg" id="hMsg"></div><div class="toast" id="hToast" hidden></div>
 </div>
 <button class="mute cam rear" id="bRear" hidden aria-label="Orqani ko'rish (V)" aria-pressed="false"><svg class="ic" style="transform:rotate(-90deg)"><use href="/icons/ui.svg#arrow-left"/></svg><span>Orqa</span></button><div class="reartag" id="rearTag" hidden>ORQA KO'RINISH · qurol orqaga otiladi</div><div class="warn" id="warn" hidden></div>
+<button class="mute cam zoom" id="bZoom" hidden aria-label="Kamerani 2x yaqinlashtirish (Z)" aria-pressed="false"><span>2x</span></button>
 <button class="mute cam" id="bCam" hidden aria-label="Kamera: mashina ko'zi" aria-pressed="false"><svg class="ic"><use href="/icons/ui.svg#eye"/></svg><span>Ko'z</span></button>
 <button class="mute" id="bMute" hidden aria-label="Ovoz"><svg class="ic"><use href="/icons/ui.svg#smiley"/></svg></button>
 <div class="ctl l" id="ctlL" hidden><button class="tb steer" id="tL" aria-label="Chapga"><svg><use href="/icons/ui.svg#arrow-left"/></svg></button><button class="tb steer" id="tR" aria-label="O'ngga"><svg><use href="/icons/ui.svg#arrow-right"/></svg></button></div>
@@ -592,7 +594,7 @@ function boxes(dt){for(const b of BOXES){b.ph+=dt;const g=b.g;g.position.y=b.by+
    if(giveItem(c,it)&&c===ME)toast(IC(ITEMS[it].ic,ITEMS[it].c)+" "+ITEMS[it].n+" oldingiz!");break}}}}
 
 /* ---------- input ---------- */
-const K={};addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;K[e.code]=1;if(e.code==="Space"&&ME){fire(0);e.preventDefault()}if((e.code==="ShiftLeft"||e.code==="ShiftRight")&&ME)fire(1);if(e.code.startsWith("Arrow"))e.preventDefault();if(e.code==="KeyC"&&!e.repeat)setCam(!FPV);if(e.code==="KeyV"&&!e.repeat)setRear(!REAR)});addEventListener("keyup",e=>{K[e.code]=0});
+const K={};addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;K[e.code]=1;if(e.code==="Space"&&ME){fire(0);e.preventDefault()}if((e.code==="ShiftLeft"||e.code==="ShiftRight")&&ME)fire(1);if(e.code.startsWith("Arrow"))e.preventDefault();if(e.code==="KeyC"&&!e.repeat)setCam(!FPV);if(e.code==="KeyV"&&!e.repeat)setRear(!REAR);if(e.code==="KeyZ"&&!e.repeat)setZoom(!ZOOM)});addEventListener("keyup",e=>{K[e.code]=0});
 const TB={};[["tL","l"],["tR","r"],["tB","b"],["tG","g"]].forEach(([id,k])=>{const el=$(id);const on=v=>e=>{TB[k]=v;el.classList.toggle("on",!!v);e.preventDefault();ac()};el.addEventListener("pointerdown",on(1));el.addEventListener("pointerup",on(0));el.addEventListener("pointercancel",on(0));el.addEventListener("pointerleave",on(0))});
 function fire(k){if(!ME)return;const b=$("tF");b.classList.add("hit");setTimeout(()=>b.classList.remove("hit"),140);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
  if(!ME.items[k]){toast(IC("target","#FFC531")+" Qurol yo'q: savol darvozasidan to'g'ri o'ting",1400);return}
@@ -607,7 +609,7 @@ function startRace(grid,laps,rid,map){if(typeof setRear==="function")setRear(fal
 function startRace0(grid,laps,rid){clearCars();RACE.id=rid||0;EV.length=0;SEEN.clear();[MIS,BOLTS,MINES,SHOCKS].forEach(a=>{a.forEach(o=>{if(o.m)scene.remove(o.m);if(o.g)scene.remove(o.g);if(o.domes)o.domes.forEach(d=>scene.remove(d.d))});a.length=0});
  RACE.laps=laps;RACE.on=false;RACE.done=false;RACE.endAt=0;
  grid.forEach((p,slot)=>{const c=makeCar(p.id,p);c.base=c.skill;placeOnGrid(c,slot);if(p.id===myPeer())ME=c});
- show("hud");$("hud").hidden=false;$("bMute").hidden=false;$("bCam").hidden=false;$("bRear").hidden=false;if(coarse){$("ctlL").hidden=false;$("ctlR").hidden=false}
+ show("hud");$("hud").hidden=false;$("bMute").hidden=false;$("bCam").hidden=false;$("bRear").hidden=false;$("bZoom").hidden=false;if(coarse){$("ctlL").hidden=false;$("ctlR").hidden=false}
  drawSlots();RACE.count=3.6;engine(true);$("hLap").textContent=`Davra 1/${laps}`;
  if(NET.on&&NET.rm)NET.rm.presence({s:null,fin:0,ev:[],it:[],rid:RACE.id}).catch(()=>{})}
 /* after the finish: roll to a stop, spin donuts in smoke, fireworks overhead; the camera circles the car */
@@ -709,12 +711,12 @@ function step(){const dt=Math.min(.05,clock.getDelta());tt+=dt;fT+=dt;fN++;if(fT
    c.fl.visible=c.boost>0;c.fl.scale.set(1+Math.random()*.15,1,.8+Math.random()*.6);const hy=c.gy||0;if(c.boost>0){const bx=c.x-Math.sin(c.h)*2.3,bz=c.z-Math.cos(c.h)*2.3;puff(bx,.45+hy,bz,0x39C6FF,.9,rnd(-.5,.5),rnd(.2,1),rnd(-.5,.5),.35,1,0);if(Math.random()<.4)puff(bx,.45+hy,bz,0xFFFFFF,.4,rnd(-2,2),rnd(1,3),rnd(-2,2),.25,1,4)}
    if(c.dirt&&Math.abs(c.v)>8&&Math.random()<(c===ME?.55:.35)&&Math.hypot(c.x-cam.position.x,c.z-cam.position.z)<70){const bx=c.x-Math.sin(c.h)*2.6,bz=c.z-Math.cos(c.h)*2.6;puff(bx+rnd(-1,1),.4+hy,bz+rnd(-1,1),DUSTC,1.1,rnd(-1.5,1.5),rnd(.6,2),rnd(-1.5,1.5),.9,0,-.3)}c.tag.visible=c!==ME&&(!ME||Math.hypot(c.x-ME.x,c.z-ME.z)>7)}
   /* chase camera */
-  const back=FPV?-1.95:6.4,up=FPV?.95:2.5,sp=Math.abs(ME.v)/MAXV;const cy=FPV?(ME.gy||0):Math.max(ME.gy||0,H[wrap((ME.idx|0)-5)]);_v.set(ME.x-Math.sin(ME.h)*back,cy+up+(shake>0?(Math.random()-.5)*shake*(FPV?.4:1):0),ME.z-Math.cos(ME.h)*back);
-  if(REAR&&!ME.fin){_v.set(ME.x+Math.sin(ME.h)*5.4,(ME.gy||0)+2.4,ME.z+Math.cos(ME.h)*5.4);cam.position.lerp(_v,Math.min(1,dt*12));_l.set(ME.x-Math.sin(ME.h)*12,1+H[wrap((ME.idx|0)-10)],ME.z-Math.cos(ME.h)*12)}
+  const zk=ZOOM?(cam.aspect<1?.4:1):0,back=FPV?-1.95:6.4-2.5*zk,up=FPV?.95:2.5-.9*zk,sp=Math.abs(ME.v)/MAXV;const cy=FPV?(ME.gy||0):Math.max(ME.gy||0,H[wrap((ME.idx|0)-5)]);_v.set(ME.x-Math.sin(ME.h)*back,cy+up+(shake>0?(Math.random()-.5)*shake*(FPV?.4:1):0),ME.z-Math.cos(ME.h)*back);
+  if(REAR&&!ME.fin){const rb=5.4-1.8*zk;_v.set(ME.x+Math.sin(ME.h)*rb,(ME.gy||0)+2.4-.8*zk,ME.z+Math.cos(ME.h)*rb);cam.position.lerp(_v,Math.min(1,dt*12));_l.set(ME.x-Math.sin(ME.h)*12,1+H[wrap((ME.idx|0)-10)],ME.z-Math.cos(ME.h)*12)}
   else if(ME.fin&&RACE.cel&&!RACE.done){const a=tt*.45,gy=ME.gy||0;_v.set(ME.x+Math.cos(a)*11,gy+4.2,ME.z+Math.sin(a)*11);cam.position.lerp(_v,Math.min(1,dt*2.5));_l.set(ME.x,gy+2.4,ME.z)}
   else if(FPV){cam.position.copy(_v);_l.set(ME.x+Math.sin(ME.h)*16,.85+H[wrap((ME.idx|0)+13)],ME.z+Math.cos(ME.h)*16)}
-  else{cam.position.lerp(_v,Math.min(1,dt*(RACE.on?7:3)));_l.set(ME.x+Math.sin(ME.h)*7,1.1+H[wrap((ME.idx|0)+6)],ME.z+Math.cos(ME.h)*7)}cam.lookAt(_l);
-  const fov=(FPV?74:68)+sp*10+(ME.boost>0?10:0);cam.fov+=(fov-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();if(shake>0)shake-=dt;
+  else{cam.position.lerp(_v,Math.min(1,dt*(RACE.on?7:3)));_l.set(ME.x+Math.sin(ME.h)*7,(1.1-.35*zk)+H[wrap((ME.idx|0)+6)],ME.z+Math.cos(ME.h)*7)}cam.lookAt(_l);
+  const fov=(FPV?74:68-8*zk)+sp*10+(ME.boost>0?10:0);cam.fov+=(fov-cam.fov)*Math.min(1,dt*4);cam.updateProjectionMatrix();if(shake>0)shake-=dt;
   sun.position.set(ME.x+30,60,ME.z+20);sun.target.position.set(ME.x,ME.gy||0,ME.z);sun.position.y=60+(ME.gy||0);
   /* HUD */
   const pl=place(ME);$("hPos").innerHTML=`${pl}<small>/${CARS.length}</small>`;$("hLap").textContent=`Davra ${clamp(ME.lap+1,1,RACE.laps)}/${RACE.laps}`;$("hSpd").innerHTML=`${Math.round(Math.abs(ME.v)*4.4)}<small>km/soat</small>`;
@@ -727,6 +729,10 @@ function setCam(v){FPV=!!v;try{localStorage.setItem("kk-maydon-cam",FPV?"1":"0")
 $("bCam").onclick=()=>{ac();setCam(!FPV)};setCam(FPV);
 let REAR=false;function setRear(v){REAR=!!v&&!!ME;$("bRear").classList.toggle("on",REAR);$("bRear").setAttribute("aria-pressed",REAR);$("rearTag").hidden=!REAR;if(REAR&&ME)beep(700,.05,"square",.03)}
 $("bRear").onclick=()=>{ac();setRear(!REAR)};
+/* 2x camera: the chase camera comes about twice as close, less on a portrait phone where the car is already big (saved on this device) */
+let ZOOM=false;try{ZOOM=localStorage.getItem("kk-maydon-zoom")==="1"}catch(e){}
+function setZoom(v){ZOOM=!!v;try{localStorage.setItem("kk-maydon-zoom",ZOOM?"1":"0")}catch(e){}$("bZoom").classList.toggle("on",ZOOM);$("bZoom").setAttribute("aria-pressed",ZOOM);if(ME&&RACE.on)toast(ZOOM?"Kamera 2x yaqin":"Oddiy kamera")}
+$("bZoom").onclick=()=>{ac();setZoom(!ZOOM)};setZoom(ZOOM);
 requestAnimationFrame(frame);
 /* solo: results when the player and everyone else are done or 25s after the player */
 setInterval(()=>{if(!RACE.on||NET.on||RACE.done||!ME)return;if(ME.fin){if(!RACE.endAt)RACE.endAt=performance.now()+20000;if(CARS.every(c=>c.fin)||performance.now()>RACE.endAt)endRace()}for(const c of CARS){if(c.bot&&!c.fin&&c.lap>=RACE.laps)c.fin=Date.now()-RACE.t0}},500);
