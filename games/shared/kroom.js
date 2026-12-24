@@ -40,6 +40,9 @@
     });
     return turnP;
   }
+  /* new clients say v:2 and then get only the players that changed ("d"); old pages keep getting the full list */
+  function un(d) { if (typeof d === "string") { try { return JSON.parse(d); } catch (e) { return null; } } return d; }
+  function put(c, o) { if (c && c.open) c.send(o); }
   function peerOpts() { var o = {}, k; for (k in ICE) o[k] = ICE[k]; var x = window.KROOM_PEER || {}; for (k in x) o[k] = x[k]; return o; }
   function join(name, opts) {
     opts = opts || {};
@@ -47,14 +50,24 @@
       return new Promise(function (resolve, reject) {
         var hubId = PFX + String(name).replace(/[^a-zA-Z0-9-]/g, "-");
         var me = null, hub = false, peer = null, hubConn = null, closed = false, tries = 0, bt = 0, done = false, retryT = 0, lastAll = 0, hb = 0;
-        var pres = new Map(), conns = new Set(), subs = new Set(), mine = {};
+        var pres = new Map(), conns = new Set(), subs = new Set(), mine = {}, dirty = new Set(), left = new Set(), nt = 0;
         function list() { var out = []; pres.forEach(function (p, id) { out.push({ peer: id, isMe: id === me, sameTab: id === me, presence: p }); }); return out; }
-        function notify() { var L = list(); subs.forEach(function (f) { try { f(L); } catch (e) {} }); }
+        /* many updates can arrive in one moment: tell the game once */
+        function notify() { if (nt) return; nt = setTimeout(function () { nt = 0; var L = list(); subs.forEach(function (f) { try { f(L); } catch (e) {} }); }, 0); }
+        function allMsg() { var all = {}; pres.forEach(function (p, id) { all[id] = p; }); return { t: "all", all: all }; }
+        /* full state: every few seconds and to newcomers */
         function sendAll() {
-          var all = {}; pres.forEach(function (p, id) { all[id] = p; });
-          conns.forEach(function (c) { try { if (c.open) c.send({ t: "all", all: all }); } catch (e) {} });
+          var o = allMsg(); dirty.clear(); left.clear();
+          conns.forEach(function (c) { try { put(c, o); } catch (e) {} });
         }
-        function bcast() { if (bt) return; bt = setTimeout(function () { bt = 0; sendAll(); }, conns.size > 8 ? 160 : 70); }
+        /* in between, only the players whose state changed */
+        function sendDelta() {
+          if (!dirty.size && !left.size) return;
+          var d = {}; dirty.forEach(function (id) { if (pres.has(id)) d[id] = pres.get(id); });
+          var o = { t: "d", d: d, x: Array.from(left) }, full = null; dirty.clear(); left.clear();
+          conns.forEach(function (c) { try { if (c._v2) put(c, o); else put(c, full || (full = allMsg())); } catch (e) {} });
+        }
+        function bcast() { if (bt) return; bt = setTimeout(function () { bt = 0; sendDelta(); }, conns.size > 8 ? 120 : 80); }
         function dropOthers() { Array.from(pres.keys()).forEach(function (k) { if (k !== me) pres.delete(k); }); notify(); }
         var room = {
           peers: list,
@@ -62,7 +75,7 @@
           presence: function (patch) {
             mine = Object.assign({}, mine, patch);
             if (me) pres.set(me, mine);
-            if (hub) bcast(); else if (hubConn && hubConn.open) { try { hubConn.send({ t: "p", p: mine }); } catch (e) {} }
+            if (hub) { dirty.add(me); bcast(); } else if (hubConn && hubConn.open) { try { put(hubConn, { t: "p", p: mine, v: 2 }); } catch (e) {} }
             notify(); return Promise.resolve();
           },
           leave: function () { closed = true; clearInterval(hb); clearTimeout(retryT); try { if (peer) peer.destroy(); } catch (e) {} pres.clear(); notify(); return Promise.resolve(); },
@@ -78,11 +91,12 @@
             function gone() {
               if (!conns.has(c)) return; conns.delete(c);
               var still = false; conns.forEach(function (o) { if (o.peer === c.peer) still = true; });
-              if (!still) pres.delete(c.peer);
+              if (!still) { pres.delete(c.peer); dirty.delete(c.peer); left.add(c.peer); }
               bcast(); notify();
             }
             c._gone = gone;
-            c.on("data", function (d) { c._seen = Date.now(); if (d && d.t === "p") { pres.set(c.peer, d.p); bcast(); notify(); } });
+            c.on("open", function () { try { put(c, allMsg()); } catch (e) {} });
+            c.on("data", function (d) { c._seen = Date.now(); d = un(d); if (d && d.t === "p") { if (d.v === 2) c._v2 = true; pres.set(c.peer, d.p); dirty.add(c.peer); left.delete(c.peer); bcast(); notify(); } });
             c.on("close", gone); c.on("error", gone);
           });
           peer.on("error", function (e) {
@@ -102,10 +116,16 @@
           if (hubConn) { var old = hubConn; hubConn = null; try { old.close(); } catch (e) {} }
           var c = peer.connect(hubId, { reliable: true });
           hubConn = c;
-          c.on("open", function () { if (c !== hubConn) return; tries = 0; lastAll = Date.now(); try { c.send({ t: "p", p: mine }); } catch (e) {} });
+          c.on("open", function () { if (c !== hubConn) return; tries = 0; lastAll = Date.now(); try { put(c, { t: "p", p: mine, v: 2 }); } catch (e) {} });
           c.on("data", function (d) {
             if (c !== hubConn) return;
-            if (d && d.t === "all") {
+            d = un(d);
+            if (d && d.t === "d") {
+              lastAll = Date.now();
+              Object.keys(d.d || {}).forEach(function (k) { if (k !== me) pres.set(k, d.d[k]); });
+              (d.x || []).forEach(function (k) { if (k !== me) pres.delete(k); });
+              notify();
+            } else if (d && d.t === "all") {
               lastAll = Date.now();
               pres.clear();
               Object.keys(d.all).forEach(function (k) { pres.set(k, d.all[k]); });
@@ -123,7 +143,7 @@
             conns.forEach(function (c) { if (now - (c._seen || now) > DEAD) { try { c.close(); } catch (e) {} if (c._gone) c._gone(); } });
             sendAll();
           } else if (hubConn) {
-            if (hubConn.open) { try { hubConn.send({ t: "ping" }); } catch (e) {} }
+            if (hubConn.open) { try { put(hubConn, { t: "ping" }); } catch (e) {} }
             if (lastAll && now - lastAll > DEAD) { lastAll = 0; dropOthers(); retry(); }
           }
         }, BEAT);

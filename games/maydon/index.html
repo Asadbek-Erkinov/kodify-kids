@@ -675,7 +675,7 @@ function onPeers(list){NET.peers=list;if(!NET.me){const m=list.find(p=>p.isMe);i
    if(pr.host&&pr.ph==="lobby"&&NET.phase==="end"&&!NET.isHost){NET.phase="lobby";showLobby()}}
   if(NET.isHost&&NET.phase==="race")hostCheckEnd()}}
 /* remote cars: every update carries the sender's clock; we play them back ~0.18 s in the past and blend between updates, so they glide instead of jumping */
-const NET_DELAY=180;
+const NET_DELAY=220;
 function netSnap(c,t,x,z,h,v){const now=performance.now(),B=c.buf||(c.buf=[]),L=B[B.length-1];
  if(t==null){if(L&&L.x===x&&L.z===z&&L.h===h)return;t=now-(c.off||0)}else if(L&&t<=L.t)return;
  const off=now-t;if(c.off==null||off<c.off)c.off=off;else c.off+=(off-c.off)*.02;
@@ -686,7 +686,7 @@ function netPose(c,dt){const B=c.buf;if(!B||!B.length)return;const rt=performanc
  else{const L=a||B[0],age=a?Math.min(.35,(rt-L.t)/1000):0;x=L.x+Math.sin(L.h)*L.v*age;z=L.z+Math.cos(L.h)*L.v*age;h=L.h;v=L.v}
  if(!c.pz||Math.hypot(x-c.x,z-c.z)>25){c.x=x;c.z=z;c.h=h;c.pz=1}else{const k=Math.min(1,dt*20);c.x+=(x-c.x)*k;c.z+=(z-c.z)*k;c.h=lerpAng(c.h,h,k)}c.v=v}
 function sendState(force){if(!NET.on||!NET.rm||!ME)return;const now=performance.now();if(!force&&now-NET.lastSend<100)return;NET.lastSend=now;const r=v=>Math.round(v*100)/100;
- const p={rid:RACE.id,t:Math.round(now),s:[r(ME.x),r(ME.z),r(ME.h),r(ME.v),ME.lap,ME.idx,ME.shield>0?1:0,ME.boost>0?1:0],fin:ME.fin,it:ME.items,ev:EV.slice(-12)};
+ const p={rid:RACE.id,t:Math.round(now),s:[r(ME.x),r(ME.z),r(ME.h),r(ME.v),ME.lap,ME.idx,ME.shield>0?1:0,ME.boost>0?1:0],fin:ME.fin,it:ME.items,ev:EV.filter(e=>Date.now()-e.at<1500).slice(-8)};
  if(NET.isHost)p.bots=CARS.filter(c=>c.bot).map(c=>[c.id,r(c.x),r(c.z),r(c.h),r(c.v),c.lap,c.idx,c.shield>0?1:0,c.boost>0?1:0,c.fin]);
  NET.rm.presence(p).catch(()=>{})}
 function hostCheckEnd(){if(RACE.done||!RACE.on||!CARS.length)return;const humans=CARS.filter(c=>!c.bot),allDone=humans.every(c=>c.fin),first=CARS.filter(c=>c.fin).map(c=>c.fin);
