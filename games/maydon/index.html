@@ -452,8 +452,10 @@ function drive(c,inp,dt){
  if(c.wallT>0)c.wallT-=dt;
  /* laps: crossing the line forwards after passing the far half */
  if(c.idx>N*.45&&c.idx<N*.55)c.half=true;
- if(old>N*.85&&c.idx<N*.15){if(c.lap<0||c.half){c.lap++;c.half=false;if(c===ME)onLap()}}
- else if(old<N*.15&&c.idx>N*.85&&c.lap>=0){c.lap--}
+ if(!c.fin){
+  if(old>N*.85&&c.idx<N*.15){if(c.lap<0||c.half){c.lap++;c.half=false;if(c===ME)onLap()}}
+  /* pushed back over the line (spin, wall, reversing): take the lap back, and give it again when the car crosses forward */
+  else if(old<N*.15&&c.idx>N*.85&&c.lap>=0){c.lap--;c.half=true}}
  c.prog=c.lap*LEN+c.idx*DS}
 function collideCars(){for(let a=0;a<CARS.length;a++)for(let b=a+1;b<CARS.length;b++){const A=CARS[a],B=CARS[b];if(A.remote&&B.remote)continue;const dx=B.x-A.x,dz=B.z-A.z,d=Math.hypot(dx,dz);if(d<2.5&&d>.01){const p=(2.5-d)/2,nx=dx/d,nz=dz/d;
  if(!A.remote){A.x-=nx*p;A.z-=nz*p;A.v*=.985}if(!B.remote){B.x+=nx*p;B.z+=nz*p;B.v*=.985}if((A===ME||B===ME)&&Math.random()<.2){beep(140,.06,"square",.04)}}}}
@@ -623,7 +625,7 @@ function celebrate(c,dt){const C=RACE.cel||(RACE.cel={t:0,fw:0,place:place(c)});
   if(Math.random()<.8)puff(c.x-Math.sin(c.h)*1.6+rnd(-.6,.6),.4+(c.gy||0),c.z-Math.cos(c.h)*1.6+rnd(-.6,.6),0xE8E6F0,1.7,rnd(-1,1),rnd(.5,1.6),rnd(-1,1),1.1,0,-.3)}
  C.fw-=dt;if(C.fw<=0&&C.t>.8){C.fw=C.place===1?.45:.9;const col=pick([0xFFC531,0xFF3D7F,0x39C6FF,0x7CF2B0,0xFF6A1A]),fx2=c.x+rnd(-10,10),fz=c.z+rnd(-10,10),fy=(c.gy||0)+rnd(7,12);
   fireball(fx2,fy,fz,col,1.3);for(let n=0;n<26;n++){const a=Math.random()*6.283,e=rnd(-1,1),v=rnd(7,12);puff(fx2,fy,fz,n%3?col:0xffffff,.55,Math.cos(a)*v*Math.sqrt(1-e*e),e*v,Math.sin(a)*v*Math.sqrt(1-e*e),1.1,1,3)}beep(rnd(500,900),.12,"triangle",.03)}}
-function onLap(){const L=ME.lap;if(L>=RACE.laps){ME.fin=Date.now()-RACE.t0;ME.finAt=performance.now();RACE.cel=null;{const pl=place(ME);bigMsg(pl===1?"G'OLIB!":pl+"-o'rin!","#FFC531")}beep(784,.4);sendState(true);finishMe()}else if(L>0){bigMsg(L===RACE.laps-1?"Oxirgi davra!":`${L+1}-davra`,"#fff");beep(660,.15)}}
+function onLap(){const L=ME.lap;if(ME.fin)return;if(L>=RACE.laps){ME.fin=Date.now()-RACE.t0;ME.finAt=performance.now();RACE.cel=null;{const pl=place(ME);bigMsg(pl===1?"G'OLIB!":pl+"-o'rin!","#FFC531")}beep(784,.4);sendState(true);finishMe()}else if(L>0){bigMsg(L===RACE.laps-1?"Oxirgi davra!":`${L+1}-davra`,"#fff");beep(660,.15)}}
 function finishMe(){window.KKXP&&KKXP(3);setTimeout(()=>{if(!RACE.done&&!NET.on)endRace()},2500)}
 function endRace(results){if(ME&&ME.finAt&&!RACE.done){const w=4800-(performance.now()-ME.finAt);if(w>0){if(!RACE.endWait){RACE.endWait=1;setTimeout(()=>{RACE.endWait=0;endRace(results)},w)}return}}RACE.done=true;RACE.on=false;if(NET.on)NET.phase="end";engine(false);if(ENG)ENG.g.gain.value=0;hideQ();
  const res=results||order().map(c=>({nm:c.nm,id:c.id,t:c.fin||0,col:c.col,kind:c.kind}));const myPos=res.findIndex(r=>r.id===myPeer())+1;
