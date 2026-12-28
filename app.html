@@ -361,6 +361,7 @@ function league(j){
   $("tiers").innerHTML=j.tiers.map((n,i)=>`<div class="${i===j.tier?"on":""}"><i>${TI[i]}</i>${esc(n)}</div>`).join("");
   const left=Math.max(0,Math.round((Date.parse(j.weekEnds+"T00:00:00Z")-t0)/864e5)+1);
   $("lgInfo").innerHTML=`<b>${TI[j.tier]} ${esc(j.tierName)} ligasi</b>${j.rank?`Sen ${j.rank}-o'rindasan · ${j.weekXp} XP`:"Bu hafta hali XP yo'q — birinchi to'g'ri javob seni ro'yxatga qo'shadi"} · tugashiga ${left} kun${j.moved==="up"?"<br><svg class='ic' style='color:#FFC531' aria-hidden='true'><use href='/icons/ui.svg#confetti'/></svg> O'tgan hafta zo'r o'ynading — yangi ligaga ko'tarilding!":j.moved==="down"?"<br>Bu hafta ko'proq o'ynab, ligangni qaytar!":""}`;
+  if(j.nick)$("lgInfo").innerHTML+=`<br>${T("Ligadagi taxallusing")}: <b style="display:inline">${esc(j.nick)}</b>`;
   const rows=j.top.map((r,i)=>{const n=i+1,up=n<=j.up&&j.tier<3,dn=j.down&&n>j.size-j.down;return (n===j.up+1&&j.tier<3&&j.top.length>j.up?`<div class="lgSep">▲ Yuqoridagilar keyingi ligaga o'tadi</div>`:"")+`<div class="lgRow${r.me?" me":""}${up?" up":dn?" dn":""}"><span class="n">${n<=3?[TI[2],TI[1],TI[0]][n-1]:n}</span><span class="nm">${esc(r.name)}${r.me?" (sen)":""}</span><span class="xp">${r.xp} XP</span></div>`}).join("");
   const meIn=j.top.some(r=>r.me);
   $("lgList").innerHTML=(rows||`<div class="lgRow"><span class="nm">Bu hafta hali hech kim o'ynamadi. Birinchi bo'l!</span></div>`)+(!meIn&&j.rank?`<div class="lgRow me"><span class="n">${j.rank}</span><span class="nm">Sen</span><span class="xp">${j.weekXp} XP</span></div>`:"");

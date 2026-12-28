@@ -16,7 +16,7 @@
     "Yakka": ["Один", "Solo"], "Online": ["Онлайн", "Online"], "Sinf bilan": ["С классом", "With class"], "Hammasi": ["Все", "All"], "Hammasi →": ["Все →", "All →"],
     "Eng sevimli": ["Самые любимые", "Favourites"], "Barcha o'yinlar": ["Все игры", "All games"],
     "Ilovani yuklang": ["Установи приложение", "Get the app"], "Bir bosishda ochiladi": ["Открывается одним касанием", "Opens with one tap"], "Yuklab olish": ["Скачать", "Download"],
-    "Haftalik liga": ["Недельная лига", "Weekly league"], "Liga yuklanmoqda...": ["Загрузка лиги...", "Loading league..."],
+    "Haftalik liga": ["Недельная лига", "Weekly league"], "Ligadagi taxallusing": ["Твой ник в лиге", "Your league nickname"], "Liga yuklanmoqda...": ["Загрузка лиги...", "Loading league..."],
     "Seriyani boshlash uchun bugun bitta o'yin o'yna!": ["Сыграй сегодня, чтобы начать серию!", "Play today to start a streak!"],
     "Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!": ["Ответь сегодня правильно хотя бы на один вопрос, чтобы начать серию!", "Answer one question correctly today to start a streak!"],
     "Har to'g'ri javob — 10 XP. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.": ["Каждый правильный ответ — 10 XP. Лучшие 10 за неделю переходят в следующую лигу. Неделя обновляется в понедельник.", "Every correct answer is 10 XP. The week's top 10 move up a league. The week resets on Monday."],

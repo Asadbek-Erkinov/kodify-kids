@@ -121,7 +121,8 @@ export default {
       }
       if (b.a === "delete") {
         await killSessions(u.phone);
-        await pipe([["DEL", "u:" + u.phone], ["SREM", "users", u.phone], ["SREM", "requests", u.phone]]);
+        await pipe([["DEL", "u:" + u.phone], ["SREM", "users", u.phone], ["SREM", "requests", u.phone],
+          ["HDEL", "lgk", u.phone], ["HDEL", "lgn", u.phone], ["DEL", "cl:" + u.phone], ["DEL", "cri:" + u.phone], ["DEL", "cr:" + u.phone]]);
         return json({ ok: true });
       }
       return json({ error: "unknown" }, 400);
