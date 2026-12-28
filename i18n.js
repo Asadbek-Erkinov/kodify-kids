@@ -19,7 +19,7 @@
     "Haftalik liga": ["Недельная лига", "Weekly league"], "Ligadagi taxallusing": ["Твой ник в лиге", "Your league nickname"], "Liga yuklanmoqda...": ["Загрузка лиги...", "Loading league..."],
     "Seriyani boshlash uchun bugun bitta o'yin o'yna!": ["Сыграй сегодня, чтобы начать серию!", "Play today to start a streak!"],
     "Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!": ["Ответь сегодня правильно хотя бы на один вопрос, чтобы начать серию!", "Answer one question correctly today to start a streak!"],
-    "Har to'g'ri javob — 10 XP. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.": ["Каждый правильный ответ — 10 XP. Лучшие 10 за неделю переходят в следующую лигу. Неделя обновляется в понедельник.", "Every correct answer is 10 XP. The week's top 10 move up a league. The week resets on Monday."],
+    "Har to'g'ri javob — 10 XP, kuniga 300 XP gacha. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.": ["Каждый правильный ответ — 10 XP, до 300 XP в день. Лучшие 10 за неделю переходят в следующую лигу. Неделя обновляется в понедельник.", "Every correct answer is 10 XP, up to 300 XP a day. The week's top 10 move up a league. The week resets on Monday."],
     "Ism": ["Имя", "Name"], "Telefon": ["Телефон", "Phone"], "Obuna": ["Подписка", "Subscription"],
     "Ota-ona kabineti": ["Кабинет родителей", "Parents' area"], "Natijalar, fanlar bo'yicha o'sish, o'yin vaqti chegarasi": ["Результаты, рост по предметам, лимит игрового времени", "Results, progress by subject, play-time limit"],
     "Hisobdan chiqish": ["Выйти из аккаунта", "Log out"], "Kirish": ["Войти", "Log in"], "Yordam kerakmi?": ["Нужна помощь?", "Need help?"],

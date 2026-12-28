@@ -249,7 +249,7 @@ main{margin-top:40px;position:relative;z-index:2;display:block}
     <div class="lgTiers" id="tiers"></div>
     <div class="lgInfo" id="lgInfo"><b>Liga yuklanmoqda...</b></div>
     <div class="lgList" id="lgList"></div>
-    <p style="margin:0;font-weight:700;color:var(--mut);font-size:14px">Har to'g'ri javob — 10 XP. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.</p>
+    <p style="margin:0;font-weight:700;color:var(--mut);font-size:14px">Har to'g'ri javob — 10 XP, kuniga 300 XP gacha. Haftaning eng yaxshi 10 tasi keyingi ligaga o'tadi. Hafta dushanba kuni yangilanadi.</p>
   </section>
   <section class="view" id="v-me" aria-label="Hisob">
     <h1 class="page-h">Hisob</h1>
@@ -352,12 +352,12 @@ const MI=(c,n)=>`<svg class="ic" style="color:${c};--ic2:#fff;--ic2o:.5" aria-hi
 const FIRE='<svg class="ic" style="color:#FF6A1A;--ic2:#FFC531;--ic2o:1" aria-hidden="true"><use href="/icons/ui.svg#d-fire"/></svg>';
 const TI=[MI("#CD7F32","medal"),MI("#9CA3AF","medal"),MI("#E8A400","medal"),MI("#38B6FF","diamond")],DN=["Du","Se","Ch","Pa","Ju","Sh","Ya"];
 function league(j){
-  $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=T(j.playedToday?"kunlik seriya":"bugun o'ynab saqla!");
+  $("streak").innerHTML=FIRE+" "+j.streak;$("streakTxt").textContent=T(j.playedToday||j.canRest?"kunlik seriya":"bugun o'ynab saqla!");
   $("played").textContent=j.weekXp;$("playedTxt").textContent=T("XP bu hafta");goal(j.todayXp);
   $("lgPill").innerHTML=TI[j.tier]+(j.rank?" "+j.rank:"");$("lgPillTxt").textContent=j.tierName+" ligasi";
-  $("skTitle").innerHTML=j.streak?(j.playedToday?`${FIRE} ${j.streak} kunlik seriya! Ertaga ham qayt.`:`${FIRE} ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
-  const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]);
-  $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?'<svg class="ic" style="color:#fff" aria-hidden="true"><use href="/icons/ui.svg#fire"/></svg>':""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
+  $("skTitle").innerHTML=j.streak?(j.playedToday?`${FIRE} ${j.streak} kunlik seriya! Barakalla.`:`${FIRE} ${j.streak} kunlik seriya. Bugun o'ynasang, ${j.streak+1} bo'ladi!${j.canRest?" Dam olsang ham seriya saqlanadi.":""}`):"Seriyani boshlash uchun bugun bitta savolga to'g'ri javob ber!";
+  const t0=Date.parse(j.today+"T00:00:00Z"),days=new Set(j.last7||[]),rest=new Set(j.rest||[]);
+  $("week").innerHTML=Array.from({length:7},(_,k)=>{const d=new Date(t0-(6-k)*864e5),ds=d.toISOString().slice(0,10);return `<span class="${days.has(ds)?"on":""}${k===6?" today":""}"><i>${days.has(ds)?'<svg class="ic" style="color:#fff" aria-hidden="true"><use href="/icons/ui.svg#fire"/></svg>':rest.has(ds)?'<svg class="ic" style="color:#8A84AD" role="img" aria-label="Dam olish kuni"><use href="/icons/ui.svg#d-moon"/></svg>':""}</i>${DN[(d.getUTCDay()+6)%7]}</span>`}).join("");
   $("tiers").innerHTML=j.tiers.map((n,i)=>`<div class="${i===j.tier?"on":""}"><i>${TI[i]}</i>${esc(n)}</div>`).join("");
   const left=Math.max(0,Math.round((Date.parse(j.weekEnds+"T00:00:00Z")-t0)/864e5)+1);
   $("lgInfo").innerHTML=`<b>${TI[j.tier]} ${esc(j.tierName)} ligasi</b>${j.rank?`Sen ${j.rank}-o'rindasan · ${j.weekXp} XP`:"Bu hafta hali XP yo'q — birinchi to'g'ri javob seni ro'yxatga qo'shadi"} · tugashiga ${left} kun${j.moved==="up"?"<br><svg class='ic' style='color:#FFC531' aria-hidden='true'><use href='/icons/ui.svg#confetti'/></svg> O'tgan hafta zo'r o'ynading — yangi ligaga ko'tarilding!":j.moved==="down"?"<br>Bu hafta ko'proq o'ynab, ligangni qaytar!":""}`;

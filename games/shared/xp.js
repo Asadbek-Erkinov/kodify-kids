@@ -27,7 +27,7 @@
     clearTimeout(t); t = null;
     if (!q) return;
     var n = q, c = corr; q = 0; corr = {};
-    post({ a: "xp", n: n, g: game, c: c }, keep).then(function (j) { if (j && j.streakUp) toast(j.streak > 1 ? "🔥 " + j.streak + " kunlik seriya! Barakalla!" : "🔥 Bugungi seriya boshlandi!"); });
+    post({ a: "xp", n: n, g: game, c: c }, keep).then(function (j) { if (j && j.streakUp) toast(j.streak > 1 ? "🔥 " + j.streak + " kunlik seriya! Barakalla!" : "🔥 Bugungi seriya boshlandi!"); else if (j && j.full) toast("⭐ Bugungi " + j.dayCap + " XP yig'ildi. Zo'r!"); });
   }
   window.KKXP = function (n, subj) {
     var k = Math.max(1, Math.min(5, (n | 0) || 1)), s = SUBJ[subj] ? subj : lastSubj;

@@ -169,4 +169,8 @@ export async function sessionUser(req) {
   return { sid, user: await getUser(phone) };
 }
 
+/* parents' consent to keep the child's data; the version changes when the text of /maxfiylik.html changes in substance */
+export const CONSENT_V = "2026-12-28";
+export const newConsent = () => ({ v: CONSENT_V, at: new Date().toISOString() });
+
 export const publicUser = (u) => u && ({ phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", surname: u.surname || "", child: u.child || "", childAge: u.childAge || null, until: u.until, days: daysLeft(u.until), status: status(u) });
