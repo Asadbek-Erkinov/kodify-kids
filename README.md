@@ -32,6 +32,8 @@ Sayt Vercel'ga GitHub orqali ulangan: `main` tarmog'iga yuklangan har bir o'zgar
 - `kirish.html` — mijozlar telefon raqam va parol bilan kiradi.
 - `admin/` — boshqaruv paneli: mijozga login yaratish, obunani uzaytirish, parolni yangilash, to'xtatish, o'chirish.
 - `middleware.js` — `/games/*` sahifalarini faqat faol obunasi bor mijozlarga ochadi.
+- `api/_lib/seriya.js` — seriya qoidasi: istalgan 7 kunda 2 kungacha dam olish seriyani uzmaydi. Kunlik XP chegarasi `api/xp.js` da (300).
+- `maxfiylik.html` — maxfiylik siyosati. Matn mazmunan o'zgarsa, `api/_lib/kv.js` dagi `CONSENT_V` ni yangilang.
 - `api/class.js` — sinflar va dars hisobotlari (bir yildan eski hisobot o'chiriladi).
 - `api/_lib/taxallus.js` — haftalik ligadagi tasodifiy taxalluslar. Ligada bolaning ismi va yoshi ko'rsatilmaydi.
 - `api/auth.js`, `api/admin.js` — Vercel Functions; ma'lumotlar Upstash Redis'da (parollar scrypt bilan xeshlanadi).

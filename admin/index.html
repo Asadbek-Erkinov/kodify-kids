@@ -245,7 +245,7 @@ $("fNew").onsubmit=async e=>{e.preventDefault();$("eNew").textContent="";const b
   catch(err){$("eNew").textContent=err.message}b.disabled=false};
 function openUser(p){CUR=USERS.find(u=>u.phone===p);if(!CUR)return;const u=CUR;$("eUser").textContent="";
   $("uTitle").textContent=(u.name+" "+(u.surname||"")).trim()||u.child||u.phoneFmt;$("uBadge").className="badge b-"+kind(u);$("uBadge").textContent=badge(u);
-  $("uMeta").textContent=`${u.phoneFmt} · ${u.devices??0}/${u.maxDev} qurilmada kirgan · ${u.logins} marta kirgan · oxirgi: ${ago(u.lastLogin)}`;
+  $("uMeta").textContent=`${u.phoneFmt} · ${u.devices??0}/${u.maxDev} qurilmada kirgan · ${u.logins} marta kirgan · oxirgi: ${ago(u.lastLogin)} · ota-ona roziligi: ${u.consent?day(u.consent.at.slice(0,10)):"yo'q"}`;
   $("uName").value=u.name;$("uSur").value=u.surname||"";$("uAge").value=u.childAge||"";$("uChild").value=u.child;$("uApprove").hidden=!u.pending;$("uUntil").value=u.until;$("uDev").value=String(u.maxDev);$("uNote").value=u.note;
   $("bBlock").textContent=u.blocked?"Qayta faollashtirish":"To'xtatish";$("mUser").classList.add("on")}
 async function act(body,msg){$("eUser").textContent="";try{const j=await api({phone:CUR.phone,...body});if(j.user){upsert(j.user);CUR=j.user;openUser(j.user.phone)}if(msg)toast(msg);return j}catch(err){$("eUser").textContent=err.message}}

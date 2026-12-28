@@ -15,7 +15,7 @@ async function isAdmin(req) {
 
 const view = (u, devices) => ({
   phone: u.phone, phoneFmt: fmtPhone(u.phone), name: u.name || "", surname: u.surname || "", child: u.child || "", childAge: u.childAge || null, note: u.note || "",
-  pending: !!u.pending, requested: u.requested || null, source: u.source || "admin",
+  pending: !!u.pending, requested: u.requested || null, source: u.source || "admin", consent: u.consent || null,
   until: u.until, days: daysLeft(u.until), status: status(u), blocked: !!u.blocked, maxDev: u.maxDev || 2,
   created: u.created, lastLogin: u.lastLogin || null, logins: u.logins || 0, devices: devices ?? null,
 });
@@ -121,8 +121,12 @@ export default {
       }
       if (b.a === "delete") {
         await killSessions(u.phone);
-        await pipe([["DEL", "u:" + u.phone], ["SREM", "users", u.phone], ["SREM", "requests", u.phone],
-          ["HDEL", "lgk", u.phone], ["HDEL", "lgn", u.phone], ["DEL", "cl:" + u.phone], ["DEL", "cri:" + u.phone], ["DEL", "cr:" + u.phone]]);
+        const p = u.phone, ago = (n) => new Date(Date.parse(today() + "T00:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+        const days = Array.from({ length: 72 }, (_, i) => ago(i)), monday = (new Date(today() + "T00:00:00Z").getUTCDay() + 6) % 7;
+        await pipe([["DEL", "u:" + p], ["SREM", "users", p], ["SREM", "requests", p], ["HDEL", "lgk", p], ["HDEL", "lgn", p],
+          ...["cl:", "cri:", "cr:", "qz:", "pg:", "pp:", "sk:", "lgu:"].map((k) => ["DEL", k + p]),
+          ...days.map((d) => ["DEL", `st:${p}:${d}`]), ...days.slice(0, 5).map((d) => ["DEL", `xd:${p}:${d}`]),
+          ...[0, 7, 14, 21].flatMap((w) => [0, 1, 2, 3].map((t) => ["ZREM", `lg:${ago(monday + w)}:${t}`, p]))]);
         return json({ ok: true });
       }
       return json({ error: "unknown" }, 400);

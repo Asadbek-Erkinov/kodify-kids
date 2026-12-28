@@ -1,9 +1,10 @@
 // Parents' page data and settings.
 //   GET  /api/parent                         -> { days: [{d, xp, t, c:{subj}, a:{subj}, g:{game}}] (last 14 days, oldest first), limit, hasPin, child }
 //   POST /api/parent {a:"limit", pin, minutes} -> sets the daily play-time limit (0 = no limit); the first call also sets the PIN
+//   POST /api/parent {a:"consent", yes:true}   -> records the parent's consent (accounts opened before the consent box existed)
 //   POST /api/parent {a:"pin", old, pin}       -> changes the PIN
 // The PIN keeps children from changing the limit themselves. It is stored hashed (scrypt).
-import { configured, cmd, pipe, json, sessionUser, status, today, limited, hashPassword, checkPassword } from "./_lib/kv.js";
+import { configured, cmd, pipe, json, sessionUser, status, today, limited, hashPassword, checkPassword, saveUser, newConsent } from "./_lib/kv.js";
 
 const dayNum = (d) => Math.floor(Date.parse(d + "T00:00:00Z") / 864e5);
 const dayStr = (n) => new Date(n * 864e5).toISOString().slice(0, 10);
@@ -37,10 +38,15 @@ export default {
           return o;
         });
         const p = await settings(phone);
-        return json({ configured: true, today: day, days, limit: Number(p.limit) || 0, hasPin: !!p.pin, child: user.child || "", childAge: user.childAge || null });
+        return json({ configured: true, today: day, days, limit: Number(p.limit) || 0, hasPin: !!p.pin, consent: user.consent || null, child: user.child || "", childAge: user.childAge || null });
       }
       if (req.method !== "POST") return json({ error: "method" }, 405);
       const b = await req.json().catch(() => ({}));
+      if (b.a === "consent") {
+        if (b.yes !== true) return json({ error: "Rozilikni belgilang" }, 400);
+        if (!user.consent) { user.consent = newConsent(); await saveUser(user); }
+        return json({ ok: true, consent: user.consent });
+      }
       if (await limited("pin:" + phone, 8, 600)) return json({ error: "Juda ko'p urinish. 10 daqiqadan keyin qayta urinib ko'ring." }, 429);
       const p = await settings(phone);
       if (b.a === "limit") {

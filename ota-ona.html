@@ -57,6 +57,7 @@ main{display:flex;flex-direction:column;gap:18px;padding-top:18px}
 .msg{font-weight:800;min-height:22px;margin-top:10px}.msg.ok{color:var(--grn)}.msg.no{color:var(--red)}
 .now{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:16px;padding:12px 14px;font-weight:800;color:var(--deep);margin-bottom:14px}
 .ring{width:52px;height:52px;flex:none}
+.btn:disabled{opacity:.5}
 .empty{text-align:center;padding:26px 10px;color:var(--mut);font-weight:700}
 .link{color:var(--brand);font-weight:800;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-decoration:underline}
 .skel{color:var(--mut);font-weight:700}
@@ -75,6 +76,14 @@ main{display:flex;flex-direction:column;gap:18px;padding-top:18px}
 </div></header>
 
 <main class="in">
+ <section class="card" id="agreeBox" aria-labelledby="h-agree" hidden>
+  <h2 id="h-agree"><svg class="ic" style="color:#5A2DFF"><use href="/icons/ui.svg#d-shield-check"/></svg>Ota-ona roziligi</h2>
+  <p class="sub">Bola ma'lumotlarini saqlash uchun roziligingiz kerak. <a href="/maxfiylik.html" target="_blank" rel="noopener">Maxfiylik siyosati</a></p>
+  <label style="display:flex;gap:12px;align-items:flex-start;font-weight:700;margin:6px 0 14px"><input type="checkbox" id="agree" style="flex:none;width:24px;height:24px;margin:0"><span>Men bolaning ota-onasi yoki qonuniy vasiysiman, siyosatni o'qidim va roziman.</span></label>
+  <button class="btn org" id="agreeGo" disabled>Tasdiqlash</button>
+  <div class="msg" id="agreeMsg" role="status"></div>
+ </section>
+
  <section class="card" aria-labelledby="h-week">
   <h2 id="h-week"><svg class="ic" style="color:#5A2DFF"><use href="/icons/ui.svg#d-chart-bar"/></svg>Haftalik hisobot</h2>
   <p class="sub" id="weekRange">Oxirgi 7 kun, oldingi hafta bilan solishtirib</p>
@@ -122,7 +131,8 @@ const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>(
 const SUBJ=[["math","Matematika","#5A2DFF","math-operations"],["eng","Ingliz tili","#FF6A1A","translate"],["rus","Rus tili","#16A34A","book-open"],["logic","Mantiq","#E85D8F","puzzle-piece"]];
 const GAMES={eshiklar:["Bilim eshiklari","eshiklar.jpg"],oyin:["Kodify oroli","oyin.png"],shahar:["Bilim shahri","shahar.jpg"],duel:["Sehrli duel","duel.jpg"],bog:["Bilim bog'i","bog.jpg"],obby:["Lava obby","obby.jpg"],qala:["Qal'a himoyasi","qala.jpg"],poyga:["Sinf poygasi","poyga.png"],minora:["Minora jangi","minora.png"],sinf:["Sinf jangi","sinf.jpg"],maydon:["Poyga maydoni","maydon.jpg"]};
 const mins=s=>Math.round((s||0)/60),fmtMin=s=>{const m=mins(s);return m<60?`${m} daq`:`${Math.floor(m/60)} soat ${m%60?m%60+" daq":""}`.trim()};
-const ans=d=>Math.round((d.xp||0)/10);
+/* XP has a daily limit, so answers are counted from the subject totals */
+const ans=d=>Math.max(Object.values(d.c||{}).reduce((a,b)=>a+b,0),Math.round((d.xp||0)/10));
 const sumObj=(days,f)=>days.reduce((o,d)=>{for(const k in d[f])o[k]=(o[k]||0)+d[f][k];return o},{});
 const pct=(a,b)=>b?Math.round((a-b)/b*100):(a?100:0);
 const trend=(a,b)=>{if(!b)return a?`<em class="up">yangi</em>`:`<em class="flat">—</em>`;const p=pct(a,b);return p>4?`<em class="up">▲ ${p}%</em>`:p<-4?`<em class="down">▼ ${Math.abs(p)}%</em>`:`<em class="flat">≈</em>`};
@@ -140,10 +150,11 @@ function load(){Promise.all([fetch("/api/parent",{credentials:"same-origin"}).th
  render(p,x)})}
 
 function render(p,x){const days=p.days,t=days[days.length-1],w1=days.slice(-7),w0=days.slice(0,7);
+ $("agreeBox").hidden=!!p.consent;
  LIMIT=p.limit;HASPIN=p.hasPin;SEL=LIMIT;USED=t.t;
  $("kAns").textContent=ans(t);$("kTime").textContent=fmtMin(t.t);$("kStreak").textContent=x&&x.streak!=null?x.streak:"—";$("kLeague").textContent=x&&x.tierName?x.tierName:"—";
  /* weekly report */
- const A1=w1.reduce((s,d)=>s+ans(d),0),A0=w0.reduce((s,d)=>s+ans(d),0),T1=w1.reduce((s,d)=>s+d.t,0),T0=w0.reduce((s,d)=>s+d.t,0),P1=w1.filter(d=>d.xp>0||d.t>60).length,P0=w0.filter(d=>d.xp>0||d.t>60).length;
+ const A1=w1.reduce((s,d)=>s+ans(d),0),A0=w0.reduce((s,d)=>s+ans(d),0),T1=w1.reduce((s,d)=>s+d.t,0),T0=w0.reduce((s,d)=>s+d.t,0),P1=w1.filter(d=>ans(d)>0||d.t>60).length,P0=w0.filter(d=>ans(d)>0||d.t>60).length;
  $("cmp").innerHTML=`<div><small>To'g'ri javoblar</small><b>${A1}</b>${trend(A1,A0)}</div><div><small>O'yin vaqti</small><b>${fmtMin(T1)}</b>${trend(T1,T0)}</div><div><small>Faol kunlar</small><b>${P1}/7</b>${trend(P1,P0)}</div>`;
  const c1=sumObj(w1,"c"),a1=sumObj(w1,"a"),c0=sumObj(w0,"c");
  const scored=SUBJ.map(([k,n])=>({k,n,c:c1[k]||0,a:a1[k]||0,acc:a1[k]?Math.min(1,(c1[k]||0)/a1[k]):null,prev:c0[k]||0})).filter(s=>s.c||s.a);
@@ -154,7 +165,7 @@ function render(p,x){const days=p.days,t=days[days.length-1],w1=days.slice(-7),w
   txt+=!A0?"":A1>A0?`Bu oldingi haftadan <b class="up">${pct(A1,A0)}% ko'p</b> — barakalla! `:A1<A0?`Bu oldingi haftadan biroz kam. `:"";
   if(best)txt+=`Eng yaxshi fani — <b>${best.n}</b> (aniqlik ${Math.round(best.acc*100)}%). `;
   if(weak&&weak!==best&&weak.acc<.75)txt+=`<b>${weak.n}ga</b> ko'proq e'tibor bering (aniqlik ${Math.round(weak.acc*100)}%). `;
-  if(P1<4)txt+=`Har kuni ozgina o'ynash uzoq o'ynashdan foydaliroq: seriyani uzmaslikka harakat qiling.`}
+  if(P1<4)txt+=`Har kuni ozgina o'ynash uzoq o'ynashdan foydaliroq. Haftada 2 kun dam olish seriyani uzmaydi.`}
  $("summary").innerHTML=txt;
  const fd=d=>{const x0=new Date(d+"T00:00:00Z");return `${x0.getUTCDate()}.${String(x0.getUTCMonth()+1).padStart(2,"0")}`};$("weekRange").textContent=`${fd(w1[0].d)} – ${fd(t.d)}, oldingi 7 kun bilan solishtirib`;
  /* 14-day chart */
@@ -185,6 +196,9 @@ function post(body){return fetch("/api/parent",{method:"POST",credentials:"same-
 const msg=(t,ok)=>{const m=$("lMsg");m.textContent=t;m.className="msg "+(ok?"ok":"no")};
 $("save").onclick=()=>{const pin=$("pin").value.trim();if(!/^\d{4}$/.test(pin)){msg("PIN-kod 4 ta raqamdan iborat bo'lishi kerak.");return}
  $("save").disabled=true;post({a:"limit",pin,minutes:SEL}).then(({ok,j})=>{if(!ok){msg(j.error||"Saqlab bo'lmadi");return}LIMIT=j.limit;HASPIN=true;$("pin").value="";drawLimit();msg(LIMIT?`Saqlandi: kuniga ${LIMIT} daqiqa.`:"Saqlandi: cheklov olib tashlandi.",true)}).catch(()=>msg("Internetni tekshiring")).finally(()=>$("save").disabled=false)};
+$("agree").onchange=()=>{$("agreeGo").disabled=!$("agree").checked};
+$("agreeGo").onclick=()=>{const m=(t,ok)=>{$("agreeMsg").textContent=t;$("agreeMsg").className="msg "+(ok?"ok":"no")};$("agreeGo").disabled=true;
+ post({a:"consent",yes:true}).then(({ok,j})=>{if(!ok){$("agreeGo").disabled=false;return m(j.error||"Saqlab bo'lmadi")}m("Rahmat, roziligingiz saqlandi.",true);$("agree").disabled=true}).catch(()=>{$("agreeGo").disabled=false;m("Internetni tekshiring")})};
 $("chgPin").onclick=()=>{$("pinBox").hidden=!$("pinBox").hidden};
 $("savePin").onclick=()=>{const o=$("oldPin").value.trim(),n=$("newPin").value.trim();if(!/^\d{4}$/.test(n)){msg("Yangi PIN 4 ta raqam bo'lishi kerak.");return}
  post({a:"pin",old:o,pin:n}).then(({ok,j})=>{if(!ok){msg(j.error||"O'zgartirib bo'lmadi");return}$("oldPin").value=$("newPin").value="";$("pinBox").hidden=true;msg("PIN-kod o'zgartirildi.",true)}).catch(()=>msg("Internetni tekshiring"))};

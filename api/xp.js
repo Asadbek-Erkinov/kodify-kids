@@ -6,6 +6,7 @@
 // one tier, and the bottom 5 (when at least 15 played) move down.
 import { configured, cmd, pipe, json, sessionUser, status, today, limited } from "./_lib/kv.js";
 import { nicks } from "./_lib/taxallus.js";
+import { played, seriya } from "./_lib/seriya.js";
 
 /* per-day stats for the parents' page: st:<phone>:<day> hash
    c:<subj> correct answers, a:<subj> questions shown, g:<game> correct answers in a game, t seconds played, t:<game> */
@@ -19,7 +20,7 @@ async function timeInfo(phone, day) {
 }
 
 const XP_PER_ANSWER = 10;
-const DAY_CAP = 3000;            // XP per day, so a stuck auto-clicker can't run away with the league
+const DAY_CAP = 300;             // XP per day: about one good session, so long grinding does not win the league
 const TIERS = ["Bronza", "Kumush", "Oltin", "Brilliant"];
 const UP = 10, DOWN = 5, DOWN_MIN = 15, TOP = 30;
 
@@ -57,13 +58,13 @@ async function view(u, day) {
     ["GET", "sk:" + u.phone], ["GET", `xd:${u.phone}:${day}`], ["ZSCORE", key, u.phone],
     ["ZREVRANK", key, u.phone], ["ZCARD", key], ["ZREVRANGE", key, 0, TOP - 1, "WITHSCORES"]]);
   const sk = skRaw ? JSON.parse(skRaw) : { s: 0, best: 0, last: "" };
-  const alive = sk.last === day || sk.last === dayStr(dayNum(day) - 1);
+  const sr = seriya(sk, day);
   const ids = []; for (let i = 0; i < (top || []).length; i += 2) ids.push([top[i], Number(top[i + 1])]);
   const names = await nicks([u.phone, ...ids.map((x) => x[0])]), nick = names.shift();
   return {
     configured: true, today: day, nick,
-    streak: alive ? sk.s : 0, best: sk.best || 0, playedToday: sk.last === day, last7: sk.days || [],
-    todayXp: Number(td) || 0, weekXp: Number(wk) || 0,
+    streak: sr.streak, canRest: sr.canRest, rest: sr.rest, best: sk.best || 0, playedToday: sk.last === day, last7: sk.days || [],
+    todayXp: Number(td) || 0, dayCap: DAY_CAP, weekXp: Number(wk) || 0,
     tier: st.tier, tierName: TIERS[st.tier], tiers: TIERS, moved: st.moved || "",
     rank: rank == null ? null : Number(rank) + 1, size: Number(size) || 0,
     up: UP, down: Number(size) >= DOWN_MIN ? DOWN : 0,
@@ -103,14 +104,12 @@ export default {
       const had = Number(await cmd("GET", dk)) || 0;
       const add = Math.max(0, Math.min(n * XP_PER_ANSWER, DAY_CAP - had));
 
-      // streak: first activity of the day extends it (or restarts it after a missed day)
+      // streak: first activity of the day extends it (rules in _lib/seriya.js)
       const skRaw = await cmd("GET", "sk:" + user.phone);
-      const sk = skRaw ? JSON.parse(skRaw) : { s: 0, best: 0, last: "", days: [] };
+      let sk = skRaw ? JSON.parse(skRaw) : { s: 0, best: 0, last: "", days: [] };
       let streakUp = false;
       if (sk.last !== day) {
-        sk.s = sk.last === dayStr(dayNum(day) - 1) ? sk.s + 1 : 1;
-        sk.best = Math.max(sk.best || 0, sk.s); sk.last = day;
-        sk.days = [...(sk.days || []).filter((d) => dayNum(day) - dayNum(d) < 7), day];
+        sk = played(sk, day);
         streakUp = true;
         await cmd("SET", "sk:" + user.phone, JSON.stringify(sk));
       }
@@ -129,7 +128,7 @@ export default {
         cmds.push(["EXPIRE", k, ST_TTL]);
         await pipe(cmds);
       }
-      return json({ ok: true, added: add, streak: sk.s, streakUp, todayXp: had + add });
+      return json({ ok: true, added: add, streak: sk.s, streakUp, todayXp: had + add, dayCap: DAY_CAP, full: had < DAY_CAP && had + add >= DAY_CAP });
     } catch (e) {
       console.error(e);
       return json({ error: "Server xatosi" }, 500);
