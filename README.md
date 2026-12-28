@@ -11,6 +11,7 @@
 - `games/qala/` — Qal'a himoyasi: tanga yig'ib minoralar qurish, 10 to'lqin
 - `games/poyga/` — Sinf poygasi (ustoz + o'quvchilar, online)
 - `games/minora/` — Minora jangi (ustoz + o'quvchilar, online)
+- `games/sinf/` — Sinf jangi (4 rejim). Ustoz "Sinflarim"da o'quvchilar ro'yxatini tuzadi, o'yindan keyin dars hisoboti saqlanadi
 - `games/shared/savol.js` — umumiy savol generatori: 3 yosh guruhi (6–7, 8–10, 11–12), matematika, ingliz tili, mantiq
 - `games/shared/kroom.js` — online ulanish: PeerJS (WebRTC) orqali qurilmalarni to'g'ridan-to'g'ri ulaydi. Xona ochgan qurilma "hub" bo'ladi, qolganlar 4 xonali kod bilan kiradi. Har 2.5 soniyada "tirikman" signali yuboriladi.
 
@@ -31,6 +32,8 @@ Sayt Vercel'ga GitHub orqali ulangan: `main` tarmog'iga yuklangan har bir o'zgar
 - `kirish.html` — mijozlar telefon raqam va parol bilan kiradi.
 - `admin/` — boshqaruv paneli: mijozga login yaratish, obunani uzaytirish, parolni yangilash, to'xtatish, o'chirish.
 - `middleware.js` — `/games/*` sahifalarini faqat faol obunasi bor mijozlarga ochadi.
+- `api/class.js` — sinflar va dars hisobotlari (bir yildan eski hisobot o'chiriladi).
+- `api/_lib/taxallus.js` — haftalik ligadagi tasodifiy taxalluslar. Ligada bolaning ismi va yoshi ko'rsatilmaydi.
 - `api/auth.js`, `api/admin.js` — Vercel Functions; ma'lumotlar Upstash Redis'da (parollar scrypt bilan xeshlanadi).
 
 Yoqish uchun Vercel'da: (1) Storage → Upstash for Redis bazasini loyihaga ulang (`KV_REST_API_URL`, `KV_REST_API_TOKEN`);

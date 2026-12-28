@@ -5,6 +5,7 @@
 // for the week (Monday–Sunday, Tashkent time). In the first activity of a new week the top 10 of last week move up
 // one tier, and the bottom 5 (when at least 15 played) move down.
 import { configured, cmd, pipe, json, sessionUser, status, today, limited } from "./_lib/kv.js";
+import { nicks } from "./_lib/taxallus.js";
 
 /* per-day stats for the parents' page: st:<phone>:<day> hash
    c:<subj> correct answers, a:<subj> questions shown, g:<game> correct answers in a game, t seconds played, t:<game> */
@@ -50,11 +51,6 @@ async function league(phone, week) {
   return st;
 }
 
-function childName(u) {
-  const n = String(u.child || u.name || "O'quvchi").trim().split(/\s+/)[0].slice(0, 14);
-  return u.childAge ? `${n}, ${u.childAge}` : n;
-}
-
 async function view(u, day) {
   const week = weekOf(day), st = await league(u.phone, week), key = lgKey(week, st.tier);
   const [skRaw, td, wk, rank, size, top] = await pipe([
@@ -63,16 +59,16 @@ async function view(u, day) {
   const sk = skRaw ? JSON.parse(skRaw) : { s: 0, best: 0, last: "" };
   const alive = sk.last === day || sk.last === dayStr(dayNum(day) - 1);
   const ids = []; for (let i = 0; i < (top || []).length; i += 2) ids.push([top[i], Number(top[i + 1])]);
-  const names = ids.length ? await cmd("HMGET", "lgn", ...ids.map((x) => x[0])) : [];
+  const names = await nicks([u.phone, ...ids.map((x) => x[0])]), nick = names.shift();
   return {
-    configured: true, today: day,
+    configured: true, today: day, nick,
     streak: alive ? sk.s : 0, best: sk.best || 0, playedToday: sk.last === day, last7: sk.days || [],
     todayXp: Number(td) || 0, weekXp: Number(wk) || 0,
     tier: st.tier, tierName: TIERS[st.tier], tiers: TIERS, moved: st.moved || "",
     rank: rank == null ? null : Number(rank) + 1, size: Number(size) || 0,
     up: UP, down: Number(size) >= DOWN_MIN ? DOWN : 0,
     weekEnds: dayStr(dayNum(week) + 6),
-    top: ids.map(([p, xp], i) => ({ name: (names && names[i]) || "O'quvchi", xp, me: p === u.phone })),
+    top: ids.map(([p, xp], i) => ({ name: names[i] || "O'quvchi", xp, me: p === u.phone })),
   };
 }
 
@@ -122,7 +118,7 @@ export default {
         const week = weekOf(day), st = await league(user.phone, week);
         await pipe([["INCRBY", dk, add], ["EXPIRE", dk, 3 * 86400],
           ["ZINCRBY", lgKey(week, st.tier), add, user.phone], ["EXPIRE", lgKey(week, st.tier), 21 * 86400],
-          ["HSET", "lgn", user.phone, childName(user)]]);
+          ["HDEL", "lgn", user.phone]]);       // "lgn" held real names in the first version of the league
       }
       /* subjects of the correct answers (sent by the page), for the parents' page */
       {
